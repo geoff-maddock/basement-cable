@@ -1,0 +1,182 @@
+/**
+ * The channels, in the order they appear. To add one, add an entry here and a
+ * 1200x630 cover in covers/. The first channel is on the TV when the page opens.
+ *
+ *   number    Unique. Games are 2 to 19, music is 20 to 39, tools are 40 and up.
+ *   kind      Two to five words under the title.
+ *   blurb     One or two sentences, shown on the TV.
+ *   href      Where it plays: a file in this repo, or a full URL.
+ *   post      Optional. A page about it.
+ *   isNew     Optional. Shows a "New" badge.
+ */
+const channelGroups = [
+  {
+    id: 'games',
+    name: 'Games',
+    channels: [
+      {
+        number: 2,
+        title: 'The Mailman',
+        kind: 'Point and click comedy',
+        blurb:
+          "Al has six letters to deliver and can't stop daydreaming. Meet the neighbors, solve their problems, and play the daydreams for a high score.",
+        href: 'games/the-mailman.html',
+        cover: 'covers/the-mailman.jpg',
+        coverAlt:
+          'The Mailman: a mail carrier with long curly brown hair and glasses waves in front of a rising sun, with a small dog and a mail truck',
+        isNew: true,
+      },
+      {
+        number: 3,
+        title: 'Champions of the Realm',
+        kind: 'Open-world monster sports RPG',
+        blurb:
+          'Found a team of monsters and take it on the road. Walk the towns, wilds and dungeons, and settle every fight as a game.',
+        href: 'https://geoff-maddock.github.io/sudden-death/',
+        cover: 'covers/champions-of-the-realm.jpg',
+        coverAlt:
+          'Champions of the Realm: a dwarf, an elf, a minotaur, a gorgon and a goblin in team jerseys stand in a town square',
+        isNew: true,
+      },
+      {
+        number: 4,
+        title: 'The Run-Out Groove',
+        kind: 'Point and click mystery',
+        blurb:
+          'A party started in 2011 and nobody has managed to leave. Explore the ILLUSIONS mixes room by room before the record runs out.',
+        href: 'https://geoffreymaddock.com/games/run-out-groove.html',
+        cover: 'covers/run-out-groove.jpg',
+        coverAlt:
+          'The Run-Out Groove: a guest in a fox mask and a very tall Usher with a flashlight in front of a giant black record',
+        post: 'https://geoffreymaddock.com/blog/run-out-groove/',
+      },
+      {
+        number: 5,
+        title: 'Sudden Death',
+        kind: 'Dungeon deckbuilder',
+        blurb:
+          'Draft three monsters, build a deck, and fight down through three acts of a sports-mad dungeon to the Commissioner of the Pit.',
+        href: 'https://geoffreymaddock.com/games/sudden-death.html',
+        cover: 'covers/sudden-death.jpg',
+        coverAlt: 'Sudden Death: A Brimstone League Dungeon',
+        post: 'https://geoffreymaddock.com/blog/sudden-death/',
+      },
+      {
+        number: 6,
+        title: 'Brimstone Diamond',
+        kind: 'Monster-league baseball',
+        blurb:
+          'Baseball under torchlight. Pitch, swing and cast spells with goblins, witches and werewolves, for one game or a full season.',
+        href: 'https://geoffreymaddock.com/games/brimstone-diamond.html',
+        cover: 'covers/brimstone-diamond.jpg',
+        coverAlt: 'Brimstone Diamond: Monster-League Baseball',
+        post: 'https://geoffreymaddock.com/blog/brimstone-diamond/',
+      },
+      {
+        number: 7,
+        title: 'Terra Chimera',
+        kind: 'Monster-splicing RPG',
+        blurb: 'Catch wild chimeras, splice their parts, feed them up, and fight your way through four regional cups to the Championship.',
+        href: 'https://geoffreymaddock.com/games/terra-chimera.html',
+        cover: 'covers/terra-chimera.jpg',
+        coverAlt: 'Terra Chimera: a pixel-art town square with houses, market stalls and a green chimera on the road',
+        post: 'https://geoffreymaddock.com/blog/terra-chimera/',
+      },
+    ],
+  },
+  {
+    id: 'music',
+    name: 'Music and visuals',
+    channels: [
+      {
+        number: 20,
+        title: 'critter.rave',
+        kind: 'ASCII warehouse party',
+        blurb:
+          'A rave drawn entirely in text. Twelve animals, three on stage at a time, and the faster it gets the harder they dance.',
+        href: 'https://geoffreymaddock.com/visualizers/critter-rave.html',
+        cover: 'covers/critter-rave.jpg',
+        coverAlt: 'critter.rave: animals drawn in text characters dancing on a stage',
+        post: 'https://geoffreymaddock.com/blog/critter-rave/',
+      },
+      {
+        number: 21,
+        title: 'Illusions',
+        kind: '24 mixes, 24 visualizers',
+        blurb:
+          'My ILLUSIONS mixes from the dark side, 2011 to 2026. Each one gets its own scene that moves to the music.',
+        href: 'https://geoffreymaddock.com/visualizers/illusions.html',
+        cover: 'covers/illusions.jpg',
+        coverAlt: 'Illusions: selections on the dark side, mixed by Cutups',
+        post: 'https://geoffreymaddock.com/blog/illusions/',
+      },
+      {
+        number: 22,
+        title: 'Breakcore / Hardsound',
+        kind: '12 mixes, 12 visualizers',
+        blurb: 'Breakcore, gabber, jungle and industrial, 2001 to 2026, with a visualizer for every mix.',
+        href: 'https://geoffreymaddock.com/visualizers/breakcore-hardsound.html',
+        cover: 'covers/breakcore-hardsound.jpg',
+        coverAlt: 'Breakcore / Hardsound mixes by Cutups',
+        post: 'https://geoffreymaddock.com/blog/breakcore-and-electro-visualizers/',
+      },
+      {
+        number: 23,
+        title: 'Electro / Techno / Italo / EBM',
+        kind: '11 mixes, 11 visualizers',
+        blurb: 'Electro, techno, italo, EBM and darkwave, 2004 to 2023, with a visualizer for every mix.',
+        href: 'https://geoffreymaddock.com/visualizers/electro-techno-italo-ebm.html',
+        cover: 'covers/electro-techno-italo-ebm.jpg',
+        coverAlt: 'Electro, techno, italo and EBM mixes by Cutups',
+        post: 'https://geoffreymaddock.com/blog/breakcore-and-electro-visualizers/',
+      },
+      {
+        number: 24,
+        title: 'Stackin Paper',
+        kind: '8 mixes, 8 visualizers',
+        blurb: 'Electro crunk, bloghouse, bassline, rave and club, 2007 to 2014, with a visualizer for every mix.',
+        href: 'https://geoffreymaddock.com/visualizers/stackin-paper.html',
+        cover: 'covers/stackin-paper.jpg',
+        coverAlt: 'Stackin Paper mixes by Cutups',
+      },
+    ],
+  },
+  {
+    id: 'make',
+    name: 'Make something',
+    channels: [
+      {
+        number: 40,
+        title: 'Pulse Grid Rytm',
+        kind: 'Drum machine',
+        blurb: 'A 16-step drum machine with pads, scenes and performance effects. Press play and start toggling steps.',
+        href: 'https://geoffreymaddock.com/drum-machine/pulse-grid-rytm.html',
+        cover: 'covers/pulse-grid-rytm.jpg',
+        coverAlt: 'Pulse Grid Rytm drum machine',
+        post: 'https://geoffreymaddock.com/blog/pulse-grid-rytm/',
+      },
+      {
+        number: 41,
+        title: 'Plate',
+        kind: 'Flyer and video maker',
+        blurb:
+          'Make event flyers, promo images and looping videos from a few simple parameters, then set them moving to a track.',
+        href: 'https://geoffreymaddock.com/tools/plate.html',
+        cover: 'covers/plate.jpg',
+        coverAlt: 'Plate: a generative image and video maker',
+        post: 'https://geoffreymaddock.com/blog/plate/',
+      },
+      {
+        number: 42,
+        title: 'Gradient Forms',
+        kind: 'Looping visuals studio',
+        blurb:
+          'Pick one of 113 looping visualizers, bend it, layer it, and take it away as a video, a GIF or an animated flyer.',
+        href: 'https://geoff-maddock.github.io/gradient-forms/',
+        cover: 'covers/gradient-forms.jpg',
+        coverAlt: 'Gradient Forms: a spiral of glowing blue and orange petals',
+        isNew: true,
+      },
+    ],
+  },
+];

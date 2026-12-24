@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Basement Cable: games and toys by Cutups</title>
+    <meta
+      name="description"
+      content="A channel guide to silly games, music visualizers and creative tools. Pick a channel and play it free in your browser."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Basement Cable" />
+    <meta property="og:description" content="Silly games, music visualizers and creative tools. Pick a channel and play." />
+    <meta property="og:url" content="https://geoff-maddock.github.io/basement-cable/" />
+    <meta property="og:image" content="https://geoff-maddock.github.io/basement-cable/covers/basement-cable.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Basement Cable: a TV showing The Mailman beside a grid of game covers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://geoff-maddock.github.io/basement-cable/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="guide">
+      <div>
+        <div class="stay">
+          <h1>Basement Cable</h1>
+          <p class="intro">Games, music toys and other silly things I make. Pick a cover to play it in your browser.</p>
+          <button type="button" id="surprise" class="button" hidden>Surprise me</button>
+
+          <section class="tv" aria-label="Now showing">
+            <a class="screen" id="tv-link" tabindex="-1" aria-hidden="true">
+              <img id="tv-cover" alt="" width="1200" height="630" />
+              <span class="osd" id="tv-number"></span>
+            </a>
+            <h2 id="tv-title"></h2>
+            <p id="tv-kind"></p>
+            <p id="tv-blurb"></p>
+            <div class="actions">
+              <a id="tv-play" class="button main">Play</a>
+              <a id="tv-post" class="more" hidden>Read about it</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="channels">
+        <noscript><p>Basement Cable needs JavaScript, and so do the games.</p></noscript>
+      </div>
+    </main>
+
+    <footer>
+      <p class="keys">
+        On a keyboard, type a channel number to jump to it, move with the arrow keys, and press Enter to play.
+      </p>
+      <p>
+        Made by <a href="https://geoffreymaddock.com/">Cutups</a>.
+        <a href="https://github.com/geoff-maddock/basement-cable">See the code</a>
+      </p>
+    </footer>
+
+    <script src="channels.js"></script>
+    <script src="guide.js"></script>
+  </body>
+</html>

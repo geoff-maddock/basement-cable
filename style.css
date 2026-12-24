@@ -1,0 +1,356 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  color: #f4f4f5;
+  font: 400 1rem/1.5 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.intro {
+  margin-top: 0.75rem;
+  color: #a1a1aa;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: none;
+  color: #d4d4d8;
+  font: 500 1rem/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: #ff2d55;
+  color: #ff5b7a;
+}
+
+.button.main {
+  border-color: #ff2d55;
+  background: #ff2d55;
+  color: #16060a;
+  font-weight: 600;
+}
+
+.button.main:hover {
+  background: #ff5b7a;
+}
+
+.button:focus-visible,
+.more:focus-visible,
+footer a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+#surprise {
+  margin-top: 1.25rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+/* The TV repeats whichever channel is picked. Small screens go without it. */
+.tv {
+  display: none;
+  margin-top: 1.5rem;
+}
+
+.tv h2 {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+}
+
+#tv-kind {
+  margin-top: 0.25rem;
+  color: #00e8ff;
+  font-size: 0.875rem;
+}
+
+#tv-blurb {
+  min-height: 4.9rem;
+  margin-top: 0.75rem;
+  color: #a1a1aa;
+  line-height: 1.625;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.more {
+  color: #a1a1aa;
+  font-size: 0.875rem;
+}
+
+.more:hover,
+footer a:hover {
+  color: #ff5b7a;
+}
+
+#channels {
+  margin-top: 2.5rem;
+}
+
+#channels section {
+  margin-bottom: 3rem;
+}
+
+#channels h2 {
+  margin-bottom: 1rem;
+  color: #d4d4d8;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+.caption {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 0.625rem;
+}
+
+.kind {
+  display: block;
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.keys {
+  display: none;
+  color: #8b8b94;
+  font-size: 0.875rem;
+}
+
+footer {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  color: #8b8b94;
+  font-size: 0.875rem;
+}
+
+footer a {
+  color: #d4d4d8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 12px solid #1c1c21;
+  border-radius: 26px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px #34343c,
+    0 24px 60px -20px rgb(0 0 0 / 0.9);
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Scan lines */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+.osd {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 1px 8px;
+  background: rgb(0 0 0 / 0.6);
+  color: #7dff8a;
+  font: 500 1.25rem/1.4 'JetBrains Mono', monospace;
+}
+
+.channel {
+  display: block;
+  outline: none;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #2c2c32;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.channel:hover .cover,
+.channel.picked .cover {
+  box-shadow:
+    0 0 0 3px #09090b,
+    0 0 0 6px #ff2d55;
+}
+
+.channel:focus-visible .cover {
+  box-shadow:
+    0 0 0 3px #09090b,
+    0 0 0 6px #fff;
+}
+
+.channel:active .cover {
+  transform: scale(0.98);
+}
+
+.badge {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #ff2d55;
+  color: #16060a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.number {
+  color: #7dff8a;
+  font: 500 0.875rem/1.5rem 'JetBrains Mono', monospace;
+}
+
+.name {
+  display: block;
+  color: #f4f4f5;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keys {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen.tuning img {
+    animation: tune 0.22s steps(4);
+  }
+}
+
+@keyframes tune {
+  0% {
+    transform: translateY(-14%) scaleY(1.3);
+    filter: brightness(2) grayscale(1);
+  }
+  60% {
+    transform: translateX(3%);
+    filter: brightness(1.4) grayscale(0.6);
+  }
+}
+@media (min-width: 640px) {
+  main,
+  footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .grid {
+    column-gap: 1.25rem;
+  }
+
+  .kind {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem;
+  }
+
+  .stay {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .tv {
+    display: block;
+  }
+
+  #channels {
+    margin-top: 0.25rem;
+  }
+}
