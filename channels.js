@@ -82,6 +82,18 @@ const channelGroups = [
         coverAlt: 'Terra Chimera: a pixel-art town square with houses, market stalls and a green chimera on the road',
         post: 'https://geoffreymaddock.com/blog/terra-chimera/',
       },
+      {
+        number: 8,
+        title: 'Toward the Wrong Light',
+        kind: 'Dark point and click comedy',
+        blurb:
+          'A guru made of spare parts and his fed-up lantern help people who were doing fine. Two episodes, with commercial breaks.',
+        href: 'games/toward-the-wrong-light/index.html',
+        cover: 'covers/toward-the-wrong-light.jpg',
+        coverAlt:
+          'Toward the Wrong Light: a purple moth-headed guru with an antler, a lobster claw and an odd pair of legs reaches for a street lamp, holding a lantern that looks fed up',
+        isNew: true,
+      },
     ],
   },
   {

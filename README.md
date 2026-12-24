@@ -18,6 +18,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 05 | [Sudden Death](https://geoffreymaddock.com/games/sudden-death.html) | Dungeon deckbuilder |
 | 06 | [Brimstone Diamond](https://geoffreymaddock.com/games/brimstone-diamond.html) | Monster-league baseball |
 | 07 | [Terra Chimera](https://geoffreymaddock.com/games/terra-chimera.html) | Monster-splicing RPG |
+| 08 | [Toward the Wrong Light](https://geoff-maddock.github.io/basement-cable/games/toward-the-wrong-light/) | Dark point and click comedy |
 | 20 | [critter.rave](https://geoffreymaddock.com/visualizers/critter-rave.html) | ASCII warehouse party |
 | 21 | [Illusions](https://geoffreymaddock.com/visualizers/illusions.html) | 24 mixes, 24 visualizers |
 | 22 | [Breakcore / Hardsound](https://geoffreymaddock.com/visualizers/breakcore-hardsound.html) | 12 mixes, 12 visualizers |
@@ -27,7 +28,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 41 | [Plate](https://geoffreymaddock.com/tools/plate.html) | Flyer and video maker |
 | 42 | [Gradient Forms](https://geoff-maddock.github.io/gradient-forms/) | Looping visuals studio |
 
-The Mailman is in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
+The Mailman and Toward the Wrong Light are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
 
 ## Run it yourself
 
