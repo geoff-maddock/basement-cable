@@ -84,11 +84,13 @@ let SHOW = { open: 1, ends: [], past: [] }; try { SHOW = Object.assign(SHOW, JSO
 const saveShow = () => { try { localStorage.setItem('wrong-light-show', JSON.stringify(SHOW)); } catch { } touch(); };
 function finished(ep) { const first = SHOW.open < ep + 1; SHOW.open = Math.max(SHOW.open, ep + 1); if (ep === 1) SHOW.past = S.subs.slice(); SHOW.fresh = first ? ep + 1 : 0; SHOW.done = { ...SHOW.done, [ep]: Date.now() }; try { localStorage.removeItem(KEYS[ep]); } catch { } saveShow(); }
 const saved = ep => { try { const s = JSON.parse(localStorage.getItem(KEYS[ep])); return s && s.f && s.started ? s : null; } catch { return null; } };
-let taps = 0;
+let taps = 0, tapped = 0;
 function menu() {
-  const ep = [['1', 'Exit 0', saved(1) ? 'Carry on' : SHOW.open > 1 ? 'Watch again' : 'Start'], ['2', 'Many hands', SHOW.open > 1 ? saved(2) ? 'Carry on' : SHOW.ends.length ? `${SHOW.ends.length} of 4 endings` : 'New episode' : 'Finish Exit 0 to unlock'], ['3', '?', SHOW.ends.length ? 'Still being written' : 'Locked']];
-  $('eps').innerHTML = ep.map(([n, t, s]) => { const lock = +n > 2 || +n > SHOW.open; return `<button id="ep${n}" class="${lock ? 'lock' : ''}${SHOW.fresh === +n && !lock ? ' fresh' : ''}" ${lock ? 'aria-disabled="true"' : ''}><b>${n}</b><span>${t}<small>${s}</small></span></button>`; }).join('');
-  $('ep1').onclick = () => { audioOn(); openEp(1); }; $('ep2').onclick = () => { audioOn(); if (SHOW.open > 1) return openEp(2); sfx('nope'); $('ep2').querySelector('small').textContent = 'Locked. Finish Exit 0 first'; if (++taps >= 7) { SHOW.open = 2; SHOW.fresh = 2; saveShow(); sfx('ding'); menu(); } }; $('ep3').onclick = () => { audioOn(); sfx('nope'); };
+  const ep = [['1', 'Exit 0', saved(1) ? 'Carry on' : SHOW.open > 1 ? 'Watch again' : 'Start'], ['2', 'Many hands', SHOW.open > 1 ? saved(2) ? 'Carry on' : SHOW.ends.length ? `${SHOW.ends.length} of 4 endings` : 'New episode' : 'Finish Exit 0 to unlock'],
+    ['3', 'Small print', SHOW.open > 2 ? saved(3) ? 'Carry on' : SHOW.ends3?.length ? `${SHOW.ends3.length} of 4 endings` : 'New episode' : 'Finish Many hands to unlock'], ['4', '?', SHOW.ends3?.length ? 'Still being written' : 'Locked']];
+  $('eps').innerHTML = ep.map(([n, t, s]) => { const lock = +n > 3 || +n > SHOW.open; return `<button id="ep${n}" class="${lock ? 'lock' : ''}${SHOW.fresh === +n && !lock ? ' fresh' : ''}" ${lock ? 'aria-disabled="true"' : ''}><b>${n}</b><span>${t}<small>${s}</small></span></button>`; }).join('');
+  $('ep1').onclick = () => { audioOn(); openEp(1); }; $('ep4').onclick = () => { audioOn(); sfx('nope'); };
+  for (const n of [2, 3]) $('ep' + n).onclick = () => { audioOn(); if (SHOW.open >= n) return openEp(n); sfx('nope'); $('ep' + n).querySelector('small').textContent = `Locked. Finish ${n === 2 ? 'Exit 0' : 'Many hands'} first`; if (tapped !== n) { tapped = n; taps = 0; } if (++taps >= 7) { SHOW.open = n; SHOW.fresh = n; taps = 0; saveShow(); sfx('ding'); menu(); } };
 }
 function openEp(n) { const s = saved(n); SHOW.fresh = 0; saveShow(); S = Object.assign(fresh(n), s || {}); begin(false); }
 function toMenu() { epoch++; S = fresh(1); settle(); titled = true; ended = false; $('title').hidden = false; hero.x = 660; menu(); music('stop'); draw(); bar(); moveCam(0, 660, true); }
