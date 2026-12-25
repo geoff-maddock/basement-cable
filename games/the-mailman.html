@@ -487,7 +487,9 @@ async function lines(...a) { for (let i = 0; i < a.length; i += 2) await say(a[i
 function choose(opts) { return new Promise(res => { const b = $('choices'); b.replaceChildren(...opts.map((o, i) => { const q = document.createElement('button'); q.textContent = o; q.onclick = () => { audioOn(); b.hidden = true; res(i) }; return q })); $('tray').hidden = true; b.hidden = false; b.firstChild.focus({ preventScroll: true }) }) }
 /* an open conversation: [[text, handler, condition]], loops until a handler returns true */
 async function topics(list) { for (; ;) { const v = list.filter(t => !t[2] || t[2]()); const i = await choose(v.map(t => t[0])); if (await v[i][1]() === true) return } }
-let toastT = 0; function toast(s) { $('toast').textContent = s; $('toast').classList.add('on'); toastT = now + 2.6 }
+/* instructions say click, or tap on a touch screen */
+const handy = s => matchMedia('(pointer:coarse)').matches ? s.replace(/\bClick/g, 'Tap').replace(/\bclick/g, 'tap') : s;
+let toastT = 0; function toast(s) { $('toast').textContent = handy(s); $('toast').classList.add('on'); toastT = now + 2.6 }
 
 /* ---- items ---- */
 function tray() {
@@ -497,9 +499,9 @@ function itemClick(id) {
   if (busy) return; audioOn(); document.activeElement?.blur();
   if (held && held !== id) { const a = held; held = null; tray(); const f = ITEMS[a].with?.[id] || ITEMS[id].with?.[a]; return run(async () => f ? f() : say('al', pick(["I held them together for a while. Nothing happened. We all felt silly.", "Nope. Now they're both sticky, somehow.", "I don't think those go together. I've been wrong before, but not this time."]))) }
   if (held === id) { held = null; tray(); return run(() => say('al', typeof ITEMS[id].look === 'function' ? ITEMS[id].look() : ITEMS[id].look)) }
-  held = id; tray(); label('Use ' + ITEMS[id].name + ' on...  (tap it again to look at it)', 640, 610);
+  held = id; tray(); label('Use ' + ITEMS[id].name + ' on...  (click it again to look at it)', 640, 610);
 }
-function label(t, x, y) { const l = $('label'), k = view.clientWidth / W; l.textContent = t; l.style.opacity = 1; const w = l.offsetWidth; l.style.transform = `translate(${clamp(x * k - w / 2, 6, W * k - w - 6)}px,${clamp(y * k - l.offsetHeight, 4, H * k)}px)` }
+function label(t, x, y) { const l = $('label'), k = view.clientWidth / W; l.textContent = handy(t); l.style.opacity = 1; const w = l.offsetWidth; l.style.transform = `translate(${clamp(x * k - w / 2, 6, W * k - w - 6)}px,${clamp(y * k - l.offsetHeight, 4, H * k)}px)` }
 /* run a script with the controls locked */
 async function run(fn) { busy++; try { await fn() } finally { busy--; al.pose = 'idle'; if (mode === sceneMode) $('tray').hidden = false; save() } }
 
@@ -547,7 +549,7 @@ function drawScene(c, s, noAl) {
   for (const k in ANCH) delete ANCH[k];
   LEFT[s.id]?.(c); for (const p of ppl) { if (p.draw) { p.draw(c); continue } if (p.who === 'kevin') kevin(c, p.x, p.y, p); else { const o = WHO[p.who], sp = speaking(p.who); if (!p.dir) p.dir = al.x < p.x ? -1 : 1; person(c, p.who, p.x, p.y, { ...p, talk: sp, line: talking?.text }); } const o = WHO[p.who], hgt = o ? (o.leg + o.tl + o.neck + o.hy * 2 + 16) : 118; if (p.who !== 'al') ANCH[p.who] = [p.x, p.y - hgt * (p.k || 1)]; if (p.clip) p.clip(c) }
   s.fg?.(c); FORE[s.id]?.(c); if (s.out) { const t = dayT(); if (t > .02) { c.save(); c.globalCompositeOperation = 'multiply'; const a = lerp(0, 1, t), m = (x, y) => Math.round(lerp(255, y, a) * 1); c.fillStyle = G(c, 0, 0, 0, H, `rgb(${m(0, 200)},${m(0, 130)},${m(0, 160)})`, `rgb(${m(0, 255)},${m(0, 185)},${m(0, 140)})`); c.fillRect(0, 0, W, H); c.restore() } }
-  if (s.id !== 'map') lens(c, s.id); if (!busy) thoughts(c);
+  if (s.id !== 'map') lens(c, s.id); if (!busy) thoughts(c); if (s.id !== 'map') wander(c);
 }
 async function goto(id, x, y, dir = 1) {
   await fadeTo(1); enter(id, x, y, dir); await fadeTo(0);
@@ -567,7 +569,7 @@ function drawWarp(c) {
 
 /* ---- cards ---- */
 function card(html, buttons) { // buttons: [[label, fn, class]]
-  const k = $('card'), d = k.firstElementChild; d.innerHTML = html; const go = document.createElement('div'); go.className = 'go'; go.append(...buttons.map(([t, f, q]) => { const b = document.createElement('button'); b.textContent = t; b.className = q || ''; b.onclick = () => { audioOn(); f() }; return b })); d.append(go); k.hidden = false; d.scrollTop = 0; go.firstChild.focus({ preventScroll: true }); return d;
+  const k = $('card'), d = k.firstElementChild; d.innerHTML = handy(html); const go = document.createElement('div'); go.className = 'go'; go.append(...buttons.map(([t, f, q]) => { const b = document.createElement('button'); b.textContent = t; b.className = q || ''; b.onclick = () => { audioOn(); f() }; return b })); d.append(go); k.hidden = false; d.scrollTop = 0; go.firstChild.focus({ preventScroll: true }); return d;
 }
 const shut = () => { $('card').hidden = true; view.focus?.() }, cardOpen = () => !$('card').hidden;
 const ask = (html, ...bs) => new Promise(r => card(html, bs.map(([t, q], i) => [t, () => { shut(); r(i) }, q])));
@@ -772,7 +774,7 @@ const cat = (c, x, y) => at(c, x, y, c => { L(c, new Path2D(`M22-6Q44-4 ${44 + M
 const DRESS = {
   post(c) {
     c.fillStyle = G(c, 1160, 0, 500, 0, 'rgba(255,236,176,.3)', 'rgba(255,236,176,0)'); c.beginPath(); c.moveTo(1156, 200); c.lineTo(380, 420); c.lineTo(380, 720); c.lineTo(1156, 575); c.fill(); [250, 548, 800].forEach(x => pendant(c, x, 26, '#2f6b55', 26));
-    [[258, 96, '#f3d7a0', 'HAVE YOU'], [262, 152, '#cfe0e0', 'BOWLING']].forEach(([x, y, q, s], i) => at(c, x + 16, y, c => { R(c, -22, -24, 44, 48, q); O(c, 0, -20, 3, '#c94a35'); T(c, s, 0, -8, 7, INK, { w: 38 }); T(c, i ? 'NIGHT' : 'SEEN MY', 0, 2, 7, INK); T(c, i ? '(alone)' : 'CENT?', 0, 13, 8, '#c94a35') }, 1, i ? .07 : -.06));
+    [[258, 96, '#f3d7a0', 'ONE CENT'], [262, 152, '#cfe0e0', 'BOWLING']].forEach(([x, y, q, s], i) => at(c, x + 16, y, c => { R(c, -22, -24, 44, 48, q); O(c, 0, -20, 3, '#c94a35'); T(c, s, 0, -8, 7, INK, { w: 38 }); T(c, i ? 'NIGHT' : 'SHORT IS', 0, 2, 7, INK); T(c, i ? '(alone)' : 'SHORT.', 0, 13, 8, '#c94a35') }, 1, i ? .07 : -.06));
     R(c, 806, 92, 92, 108, '#5b3b28', 3); R(c, 813, 99, 78, 94, '#e6d3a3'); at(c, 852, 196, c => person(c, 'ledger', 0, 0, { k: .3, noshadow: true })); R(c, 822, 182, 60, 12, '#e9ae3f', 1); T(c, 'EMPLOYEE', 852, 188, 7.5, INK);
     at(c, 730, 600, c => { O(c, 0, 0, 62, 'rgba(25,18,55,.25)', 9); F(c, 'M-54-62L54-62L46-8L-46-8Z', '#d8c9a4', 18); for (let i = 0; i < 6; i++) R(c, -46 + i * 17, -60, 2, 50, 'rgba(90,60,40,.18)'); R(c, -58, -68, 116, 9, '#6e4428', 3);[[-34, -.3], [-10, .15], [14, -.1], [34, .35]].forEach(([x, r], i) => envelope(c, x, -72 - i % 2 * 6, 36, ['#fff6df', '#f3d7a0', '#cfe0e0', '#e8c9c0'][i], { rot: r })); R(c, -58, -68, 116, 7, '#7d5236', 3); O(c, -38, -3, 7, '#33303c'); O(c, 38, -3, 7, '#33303c') });
   },
@@ -842,7 +844,7 @@ Object.assign(ITEMS, {
   L_gus: { name: 'Letter for "The Quiet Place"', look: "\"To: The Strongest Man in The Quiet Place.\" So, somewhere quiet, with a very strong man in it. It smells like muscle cream.", draw: letterDraw('#f3d7a0', 0, '#6b2a86') },
   L_norm: { name: 'Letter for "The Humans"', look: "\"To: THE HUMANS WHO ARE HUMANS.\" The return address is just an arrow pointing up.", draw: letterDraw('#cfe0b8', 0, '#28304a') },
   L_voltz: { name: 'Letter from next Tuesday', look: "The postmark says next Tuesday. I've delivered mail late before, but this is new.", draw: letterDraw('#bfe3e0', 0, '#2f8580') },
-  L_dol: { name: 'Letter from the Health Dept.', look: "It's from the Health Department. The envelope says OFFICIAL, and somebody's kissed it. In lipstick. Officially.", draw: letterDraw('#fff', 0, '#c94a35') },
+  L_dol: { name: 'Letter from the Health Dept.', look: "It's from the Health Department. The envelope says OFFICIAL, and somebody's drawn a tiny heart on the flap. Then they crossed it out. Then they drew it again.", draw: letterDraw('#fff', 0, '#c94a35') },
   L_plim: { name: 'Letter in tiny handwriting', look: "From R. Abernathy. Tiny, angry handwriting. One of these comes every week, and somebody near a very small, very bad dog gets it.", draw: letterDraw('#e6cfe6', 0, '#8d5c9c') },
   L_priya: { name: 'Letter from Parks & Rec', look: "Parks and Recreation, Talent Division. That's got to be about the show tonight in the square.", draw: letterDraw('#f7c46a', 0, '#5a8658') },
   ball: { name: 'Rubber band ball', look: "Eleven years of rubber bands. I started it on my first day. I said I'd stop when I got promoted.", draw: c => bandBall(c, 0, 0, 36) },
@@ -852,7 +854,7 @@ Object.assign(ITEMS, {
   spoon: { name: 'The Big Spoon', look: "Dolores's soup spoon. It's as tall as a fourth grader. The handle says PROPERTY OF THE OKAY SPOON, and then, smaller, \"I will find you.\"", draw: c => at(c, 0, 0, c => { L(c, 'M0 44L0-6', '#9a9eab', 10); O(c, 0, -26, 19, '#b9bcc4', 26); O(c, 1, -26, 13, '#8f93a0', 19) }, 1, .5) },
   loaf: { name: 'Thursday meatloaf', look: "Thursday's meatloaf. It's Wednesday. I asked, and Dolores said, \"Exactly.\"", draw: c => { O(c, 0, 20, 46, '#fffaf0', 14); F(c, 'M-34 18Q-36-20 0-20Q36-20 34 18Z', '#8a4f2c', 8); F(c, 'M-30-2Q-26-20 0-20Q26-20 30-2Q20 8 10 0Q0 10-10 0Q-20 8-30-2Z', '#c94a35') } },
   pin: { name: 'Hairpin', look: "Mrs. Plimpton's hairpin. I tried it in my own hair, and it took ten minutes to get it back.", draw: c => { L(c, 'M-30 30L20-24Q34-38 38-22Q40-12 28-4L-14 38', '#8d5c9c', 7); O(c, 32, -24, 9, '#e9ae3f') } },
-  dead: { name: 'A returned letter', look: "\"To: The Big Break Hour, Hollywood.\" In crayon. Stamped POSTAGE DUE, ONE CENT. And the return address is my mom's house.", draw: c => { envelope(c, 0, 0, 92, '#f2e3bd', { stamp: '#b9ae8c' }); T(c, 'POSTAGE DUE 1¢', 0, 8, 12, '#c94a35', { rot: -.2 }) } },
+  dead: { name: 'A returned letter', look: "\"To: The Big Break Hour, Hollywood.\" In crayon. Stamped POSTAGE DUE, ONE CENT. There's a tape inside. I can hear it rattle. And the return address is my mom's house.", draw: c => { envelope(c, 0, 0, 92, '#f2e3bd', { stamp: '#b9ae8c' }); T(c, 'POSTAGE DUE 1¢', 0, 8, 12, '#c94a35', { rot: -.2 }) } },
   cent: { name: 'One-cent stamp', look: "A one-cent stamp with a turtle on it. He looks like he's making good time, for him.", draw: c => { F(c, perf(-26, -32, 52, 64, 3.4, 10), '#fffaf0'); R(c, -19, -25, 38, 50, '#5a8658'); O(c, 0, -2, 12, '#e9ae3f', 9); O(c, 14, -1, 4, '#e9ae3f'); T(c, '1¢', 0, 16, 13, CREAM) } },
   ready: { name: 'The letter, paid in full', look: "My letter, with all its postage. It's twenty-two years late, but it's legal.", draw: c => { envelope(c, 0, 0, 92, '#f2e3bd', { stamp: '#5a8658' }); T(c, 'PAID', -6, 8, 22, '#2c5a88', { rot: -.2 }) } },
 });
@@ -873,14 +875,14 @@ const nope = (who, ...l) => it => LETTERS.includes(it) ? say(who, l[0]) : say(wh
 /* ---- post office ---- */
 hs('post',
   { r: [70, 74, 156, 142], name: 'Motivational poster', do: look("\"Feelings are not a class of mail.\" Ledger had that printed special. He paid for it himself.", "I once asked if feelings could go media rate. That's when he had it laminated.") },
-  { r: [240, 70, 60, 120], name: 'Notices', to: [300, 622], do: look("\"Have you seen my cent?\" There's no name on it, but it's Ledger's handwriting. It's been up for years.", "Ledger's bowling night. \"Alone\" isn't sad, he just doesn't like people touching the ball.") },
+  { r: [240, 70, 60, 120], name: 'Notices', to: [300, 622], do: look("\"One cent short is short.\" That's Ledger's handwriting. It's underlined so hard that the pen went through.", "Ledger's bowling night. \"Alone\" isn't sad, he just doesn't like people touching the ball.") },
   { r: [60, 250, 190, 312], name: () => flag('drawer') ? 'Empty drawer' : 'Dead letter cabinet', to: [270, 630], face: -1, do: async () => { if (flag('drawer')) return say('al', "Empty now. I'm leaving BEES alone. I can hear it."); set('sawDrawer'); await lines('al', "Dead letters. Mail that couldn't be delivered and couldn't be sent back.", 'al', "It's locked. It's been locked as long as I've worked here. There's a drawer for LOST, a drawer for SOGGY, and that one just says BEES.") }, use: { pin: openDrawer, ball: () => say('al', "I already tried bouncing it. In March. There was a form.") } },
   { r: [322, 66, 456, 318], name: 'Sorting shelves', to: [560, 620], do: look("Fifty-four routes. Mine's Route 9. It's all hills, and everybody wants to chat, so nobody's ever tried to take it from me.", "Somebody in slot 31 is getting a catalog of other catalogs.", "One time I sorted all of this by how the envelopes made me feel. We don't talk about that Tuesday.") },
   { r: [806, 92, 92, 108], name: 'Employee of the Month', to: [820, 622], do: look("Employee of the Month. It's Ledger. It's always Ledger. There are two of us.") },
   { r: [672, 520, 120, 90], name: 'Mail cart', to: [700, 640], do: look("The cart has one bad wheel, so it only turns left. I've had to learn the building in circles.") },
   { r: [298, 560, 60, 48], name: () => flag('desk') ? 'Ball under the desk leg' : 'Book under the desk leg', to: [360, 625], face: -1, do: async () => flag('desk') ? say('al', "Solid as a rock. A squishy, eleven-year-old rock.") : lines('al', "Wait, that's a library book. That's MY library book! Gus has been asking me for that since ninth grade.", 'al', "If I pull it out, the desk falls over. I need something about the same height to put there instead."), use: { ball: async () => { al.pose = 'hold'; take('ball'); set('desk'); sfx('thunk'); await say('al', "Ball in, book out. And nobody lost a toe. That's the best this desk and I have ever done."); give('dare') } } },
   { r: [548, 408, 56, 50], name: 'Rubber band ball', to: [560, 625], if: () => !flag('ball'), do: async () => { set('ball'); give('ball'); await say('al', "Come on, buddy. Let's get you out of the office.") } },
-  { r: [296, 430, 250, 60], name: 'Wobbly desk', to: [470, 620], do: look("My desk. It wobbles, so there's a book holding up one leg. You get used to it. You get used to a lot of soup in your lap.", "The scale says one cent's worth of nothing. It's been stuck like that since I was a kid.") },
+  { r: [296, 430, 250, 60], name: 'Wobbly desk', to: [470, 620], do: look("My desk. It wobbles, so there's a book holding up one leg. You get used to it. You get used to a lot of soup in your lap.", "The scale's stuck. Whatever you put on it, it says you're one cent short. Ledger won't let anybody fix it.") },
   { r: [776, 214, 90, 120], name: 'Your mailbag', to: [800, 620], if: () => !flag('bag'), do: async () => { set('bag'); sfx('take'); await say('al', "Hello, gorgeous. One of my shoulders is an inch lower because of this bag, and I'd do it again.") } },
   { r: [936, 62, 108, 110], name: 'Clock', to: [900, 622], do: look("It's right twice a day. So's Ledger, but he'll tell you about it.") },
   { r: [880, 250, 230, 180], name: 'Postmaster Ledger', to: [820, 632], face: 1, do: talkLedger, useAny: nope('ledger', "That isn't addressed to me. Reading the front is step one, Pamphlett.", "I don't want that. Put it back where you found it, and wash your hands.", "Is that a bribe? It's a poor one."), letter: () => lines('ledger', "That isn't addressed to me. Reading the front is step one, Pamphlett."), use: { pin: () => lines('ledger', "What am I supposed to do with a hairpin?", 'al', "I didn't want to assume.", 'ledger', "Assume."), dead: talkLedger, ready: talkLedger, dare: () => lines('ledger', "So that's what was under the desk. I read the spine every day. I found it encouraging.") } },
@@ -894,10 +896,9 @@ async function talkLedger() {
   }
   if (flag('cent')) return lines('ledger', has('ready') ? "It has the right postage. That makes it mail, and mail goes out. I don't make the rules. I only love them." : "The stamp goes on the letter. You've done it before. I've seen you.");
   if (!flag('letters')) {
-    if (!flag('met')) { set('met'); await lines('ledger', "You were on the desk again, Pamphlett.", 'al', "I was jumping out of a helicopter.", 'ledger', "I know. You were doing the noise.") }
     if (!flag('bag')) return say('ledger', "Where's your bag? It's on the hook. It's always on the hook. Go and get it, and then we'll talk about letters.");
     await lines('ledger', "Six letters today. None of them has a proper address.", 'al', "This one just says \"The Quiet Place.\"", 'ledger', "People have gotten lazy. They write down any old thing, because they know you'll work it out.", 'al', "That's kind of nice, actually.", 'ledger', "It's a violation, actually. Read each one, decide who it's for, and put it in their hand.");
-    set('letters'); LETTERS.forEach(l => give(l, true)); sfx('take'); toast('Six letters. Tap one to pick it up, then tap who it\'s for. Tap it twice to read it.'); return say('ledger', "And no daydreaming. The truck has only the one door left.");
+    set('letters'); LETTERS.forEach(l => give(l, true)); sfx('take'); toast('Six letters. Click one to pick it up, then click who it\'s for. Click it twice to read it.'); return say('ledger', "And no daydreaming. The truck has only the one door left.");
   }
   await remark('ledger');
   await topics([
@@ -985,7 +986,7 @@ async function talkVoltz() {
 
 /* ---- diner ---- */
 hs('diner', exit,
-  { r: [350, 50, 470, 134], name: 'Menu board', to: [440, 640], do: look("Soup: yes. Other soup: no. I asked about the other soup one time, and the whole place went quiet.") }, { r: [186, 70, 130, 72], name: 'Notice', to: [250, 648], do: look("\"Employees must taste soup.\" She's the only employee. She's really holding herself to it.") }, { r: [866, 222, 104, 82], name: 'Framed review', to: [900, 654], do: look("Three stars, and the whole review is \"Yep.\" Dolores had it framed. She says it's the only critic who ever got it.") }, { r: [1010, 60, 250, 230], name: 'Neon sign', to: [1090, 654], do: look("It used to say THE GOOD SPOON. A customer sued.") }, { r: [1090, 330, 164, 276], name: 'Jukebox', to: [1070, 655], do: look("It's broken. You put in a quarter, pick a song, and I sing it. That's not official. That's just what's been happening.") },
+  { r: [350, 50, 470, 134], name: 'Menu board', to: [440, 640], do: look("Soup: yes. Other soup: no. I asked about the other soup one time, and the whole place went quiet.") }, { r: [186, 70, 130, 72], name: 'Notice', to: [250, 648], do: look("\"Employees must taste soup.\" She's the only employee. She's really holding herself to it.") }, { r: [866, 222, 104, 82], name: 'Framed review', to: [900, 654], do: look("Three stars, and the whole review is \"Yep.\" It isn't signed. Dolores had it framed. She says he's the only critic who ever got it.") }, { r: [1010, 60, 250, 230], name: 'Neon sign', to: [1090, 654], do: look("It used to say THE GOOD SPOON. A customer sued.") }, { r: [1090, 330, 164, 276], name: 'Jukebox', to: [1070, 655], do: look("It's broken. You put in a quarter, pick a song, and I sing it. Nobody ever agreed to that. It just keeps happening.") },
   { r: [590, 262, 200, 160], name: () => flag('spooned') ? 'The soup' : 'The pot', to: [700, 660], do: async () => flag('spooned') ? say('al', "Look at it go. That's a happy soup.") : lines('al', "She started this soup in 1987 and never turned it off. She just keeps adding to it.", 'al', "It hasn't been stirred in a month. It's got a skin on it. I think I saw it look at me. She needs that big spoon back."), use: { spoon: useSpoon, envA: steam, envP: steam } },
   { r: [838, 324, 144, 100], name: 'Pie', to: [900, 660], do: look("The menu says \"Ask nicely.\" I did. Dolores said, \"Nicer.\" I've been working on it since August.") },
   { r: [385, 210, 160, 210], name: 'Dolores', to: [560, 660], face: -1, do: talkDol, useAny: nope('dolores', "Not mine, hon. I've been married enough times to know my own name.", "Honey, does this look like a pawn shop?", "Not on the counter, hon. People eat there."), letter: it => it === 'L_dol' ? giveDol() : say('dolores', "Not mine, hon. I've been married enough times to know my own name."), use: { spoon: useSpoon, envA: steam, envP: steam, dare: () => say('dolores', "\"Dare to Be Adequate.\" That's what I said to my second husband.") } },
@@ -994,7 +995,7 @@ hs('diner', exit,
 async function giveDol() { done('L_dol'); await lines('dolores', "The Health Department. Well, here it comes. I knew they'd get me. Read it to me, hon, I can't look.", 'al', "\"Dear Dolores. I have now inspected your soup nineteen times.\"", 'dolores', "Nineteen! That man's got it in for me.", 'al', "\"There's nothing wrong with it. I just like sitting at your counter. Would you have dinner with me? Somewhere else? Yours, Inspector Desmond Pratt.\"", 'dolores', "...Well, I'll be. I've been so rude to him.", 'al', "How rude?", 'dolores', "I charged him for napkins, Al. What do I do?"); if (await kind('dol', "Say yes.", "Make him wait a little.")) await say('dolores', "Ha! I like you, hon. He's waited nineteen soups. He can wait for a twentieth."); else await say('dolores', "Just like that? \"Yes\"? ...Huh. It's a short word. I always forget how short it is.") }
 async function useSpoon() {
   if (!flag('did_L_dol')) return lines('dolores', "My SPOON! Where did you... no, hang on. Is that a letter for me in your bag? Give me the bad news first, hon, and then we'll stir.");
-  take('spoon'); set('spooned'); sfx('ding'); await lines('dolores', "There you are, you big beautiful thing. Who had it?", ...(S.f.k_voltz === 0 ? ['al', "Professor Voltz. He's very sorry, and his hair is standing up."] : ['al', "I'm not supposed to say. He's very sorry, and his hair is standing up."]), 'dolores', "I'm putting nine dollars of pepper in that man's lunch. Okay, stand back. I've got to go all the way down to the eighties."); al.pose = 'think'; await lines('al', "Wow. It smells like my cousin's wedding. And a little like rain."); if (!S.dreams.soup) { await say('dolores', "It gets people right in the heart, hon. Go ahead. Breathe in."); await dream('soup') } al.pose = 'idle'; await lines('dolores', "Al. Hon. You were singing.", 'al', "In my head, though.", 'dolores', "You were on the counter.", 'al', "Oh, no.", 'dolores', "It was good! You rhymed! Now get down and take this meatloaf. If you're going by Mrs. Plimpton's, you'll want it. That dog would sell his mother for my meatloaf."); give('loaf');
+  take('spoon'); set('spooned'); sfx('ding'); await lines('dolores', "There you are, you big beautiful thing. Who had it?", ...(S.f.k_voltz === 0 ? ['al', "Professor Voltz. He's very sorry, and his hair is standing up."] : ['al', "I'm not supposed to say. He's very sorry, and his hair is standing up."]), 'dolores', S.f.k_voltz === 0 ? "I'm putting nine dollars of pepper in that man's lunch." : "Hon, there's only one man in town whose hair stands up. I'm putting nine dollars of pepper in his lunch.", 'dolores', "Okay, stand back. I've got to go all the way down to the eighties."); al.pose = 'think'; await lines('al', "Wow. It smells like my cousin's wedding. And a little like rain."); if (!S.dreams.soup) { await say('dolores', "It gets people right in the heart, hon. Go ahead. Breathe in."); await dream('soup') } al.pose = 'idle'; await lines('dolores', "Al. Hon. You were singing.", 'al', "In my head, though.", 'dolores', "You were on the counter.", 'al', "Oh, no.", 'dolores', "It was good! You rhymed! Now get down and take this meatloaf. If you're going by Mrs. Plimpton's, you'll want it. That dog would sell his mother for my meatloaf."); give('loaf');
 }
 async function talkDol() {
   if (!flag('hiDol')) { set('hiDol'); await lines('dolores', "There he is! Sit down, hon, you look thin. Soup?", 'al', "I can't, I'm working.", 'dolores', "I didn't ask what you're doing. I asked about soup.") }
@@ -1062,13 +1063,13 @@ async function arrive(id) { sfx('door'); await goto(id, ...ENTRY[id]) }
 /* ---- hints ---- */
 function hint() {
   const d = l => flag('did_' + l), names = { L_gus: "The Quiet Place has to be the library.", L_norm: "\"The humans who are humans\" live at 12 Elm Street.", L_voltz: "A letter from next Tuesday? Professor Voltz, in his garage.", L_dol: "The Health Department wants the diner, the Okay Spoon.", L_priya: "Parks & Rec is writing about the talent show. Try Priya in the town square." };
-  if (!flag('bag')) return "My bag is on the hook in the middle of the post office."; if (!flag('letters')) return "Postmaster Ledger has today's letters."; const n = Object.keys(names).find(l => !d(l)); if (n) return names[n] + " Tap the letter, then tap who it's for.";
+  if (!flag('bag')) return "My bag is on the hook in the middle of the post office."; if (!flag('letters')) return "Postmaster Ledger has today's letters."; const n = Object.keys(names).find(l => !d(l)); if (n) return names[n] + " Click the letter, then click who it's for.";
   if (!flag('small')) return flag('desk') ? "Take the overdue book back to Gus at the library." : flag('ball') ? "The rubber band ball would fit under the leg of my desk at the post office. Then the book comes out." : "Gus will lend a book on small talk if I return my old one. It's under my desk leg at the post office. The rubber band ball on that desk looks the right height.";
-  if (!flag('taught')) return "The Normals on Elm Street need the small-talk handbook."; if (chatDue()) return twice('chat', "The Normals need another go at talking to Mr. Abernathy. The book says be cheerful. He doesn't look like he enjoys cheerful.", "Mr. Abernathy wants somebody to complain with. Tell him nobody listens, say the plant's been trouble, and ask what the dreadful woman did."); if (!flag('spoon')) return "Professor Voltz needs that antenna for his machine."; if (!flag('spooned')) return "The Big Spoon belongs in Dolores's pot, at the diner."; if (!S.dreams.west) return "Mrs. Plimpton's letter is next. Kevin is at the gate. Deep breath."; if (!flag('fed')) return "Meatloaf for Kevin."; if (!d('L_plim')) return "Kevin's busy. Mrs. Plimpton can have her letter now."; if (!flag('drawer')) return "That hairpin opens anything. The dead letter cabinet is at the post office."; if (!flag('cent')) return "I need to show Postmaster Ledger the letter I found."; if (!has('ready')) return "One-cent stamp, meet returned letter. Tap one, then the other."; if (flag('envs') && !flag('page2')) return flag('peppered') ? "The other envelope from Professor Voltz. Hold it over the soup at the diner." : twice('env', "Two envelopes from Professor Voltz, and glue gives out over steam. Dolores's soup is pretty steamy. I should look at both envelopes before I pick one.", "The one marked FOR AL makes my nose itch, and Voltz switches his labels. I want the one marked PEPPER, over the soup at the diner."); return "Priya needs a singer. She's in the town square.";
+  if (!flag('taught')) return "The Normals on Elm Street need the small-talk handbook."; if (chatDue()) return twice('chat', "The Normals need another go at talking to Mr. Abernathy. The book says be cheerful. He doesn't look like he enjoys cheerful.", "Mr. Abernathy wants somebody to complain with. Tell him nobody listens, say the plant's been trouble, and ask what the dreadful woman did."); if (!flag('spoon')) return "Professor Voltz needs that antenna for his machine."; if (!flag('spooned')) return "The Big Spoon belongs in Dolores's pot, at the diner."; if (!S.dreams.west) return "Mrs. Plimpton's letter is next. Kevin is at the gate. Deep breath."; if (!flag('fed')) return "Meatloaf for Kevin."; if (!d('L_plim')) return "Kevin's busy. Mrs. Plimpton can have her letter now."; if (!flag('drawer')) return "That hairpin opens anything. The dead letter cabinet is at the post office."; if (!flag('cent')) return "I need to show Postmaster Ledger the letter I found."; if (!has('ready')) return "One-cent stamp, meet returned letter. Click one, then the other."; if (flag('envs') && !flag('page2')) return flag('peppered') ? "The other envelope from Professor Voltz. Hold it over the soup at the diner." : twice('env', "Two envelopes from Professor Voltz, and glue gives out over steam. Dolores's soup is pretty steamy. I should look at both envelopes before I pick one.", "The one marked FOR AL makes my nose itch, and Voltz switches his labels. I want the one marked PEPPER, over the soup at the diner."); return "Priya needs a singer. She's in the town square.";
 }
 function notebook() {
-  const L2 = [["Get my bag and today's letters", flag('letters')], ...[["The Quiet Place", 'L_gus'], ["The Humans", 'L_norm'], ["Whoever gets mail from next Tuesday", 'L_voltz'], ["Health Dept.'s crush", 'L_dol'], ["Abernathy's pen pal (mind the Kevin)", 'L_plim'], ["Parks & Rec's rising star", 'L_priya']].map(([t, l]) => ['Deliver: ' + t, flag('did_' + l)]), ...(flag('sawDrawer') ? [["Find out what's in the dead letter drawer", flag('drawer')]] : []), ...(flag('envs') ? [["Two envelopes from next Tuesday. Don't open them. (Steam?)", flag('page2')]] : []), ...(flag('needSinger') ? [["Find Wet Cement a singer (not me)", false]] : [])];
-  card(`<h2>Al's notebook</h2><ul>${L2.map(([t, d]) => `<li class="${d ? 'done' : ''}">${t}</li>`).join('')}</ul><p id="hint"></p>`, [['Close', shut], ["What was I doing?", () => { $('hint').textContent = hint() }, 'q']]);
+  const L2 = [["Get my bag and today's letters", flag('letters')], ...[["The Quiet Place", 'L_gus'], ["The Humans", 'L_norm'], ["Whoever gets mail from next Tuesday", 'L_voltz'], ["The diner the Health Dept. can't stay away from", 'L_dol'], ["Abernathy's pen pal (mind the Kevin)", 'L_plim'], ["Parks & Rec's rising star", 'L_priya']].map(([t, l]) => ['Deliver: ' + t, flag('did_' + l)]), ...(flag('needBook') && !flag('small') ? [["Take back my library book. (It's holding up my desk.)", false]] : []), ...(flag('metNorm') && !flag('taught') ? [["Get the Normals a book on small talk", false]] : []), ...(chatDue() ? [["Help the Normals talk to Mr. Abernathy", false]] : []), ...(flag('needAnt') && !flag('spoon') ? [["Find Professor Voltz an antenna", false]] : []), ...(has('spoon') ? [["Take the Big Spoon back to Dolores", false]] : []), ...(S.dreams.west && !flag('fed') ? [["Bring Kevin the Thursday meatloaf", false]] : []), ...(flag('sawDrawer') ? [["Find out what's in the dead letter drawer", flag('drawer')]] : []), ...(has('dead') && !flag('cent') ? [["Ask Postmaster Ledger about my old letter", false]] : []), ...(flag('envs') ? [["Two envelopes from next Tuesday. Don't open them. (Steam?)", flag('page2')]] : []), ...(flag('needSinger') ? [["Find Wet Cement a singer (not me)", false]] : [])];
+  card(`<h2>Al's notebook</h2><ul>${L2.map(([t, d]) => `<li class="${d ? 'done' : ''}">${t}</li>`).join('')}</ul><p id="hint"></p>`, [['Close', shut], ["What was I doing?", () => { $('hint').textContent = handy(hint()) }, 'q']]);
 }
 
 /* the day moves on: things daydreams leave behind, gossip, who turns up later, and the two talking puzzles */
@@ -1090,7 +1091,7 @@ const REMARKS = {
   ledger: [
     [() => dreamt('action'), 'ledger', "A man in sunglasses came in, looking for you. He said, \"Once more, with more fire.\" He left that board.", 'al', "What did you tell him?", 'ledger', "That we close at five."],
     [() => dreamt('west'), 'ledger', "Is that hat regulation, Pamphlett?", 'al', "I won it from a dog.", 'ledger', "That isn't what I asked."],
-    [() => flag('did_L_dol'), 'ledger', "Dolores was in. She bought one stamp. The kind with the heart on it.", 'al', "Aw. Who's it for?", 'ledger', "I don't ask. I sold it to her very quickly."],
+    [() => flag('spooned'), 'ledger', "Dolores was in. She bought one stamp. The kind with the heart on it.", 'al', "Aw. Who's it for?", 'ledger', "I don't ask. I sold it to her very quickly."],
     [() => flag('did_L_plim'), 'ledger', "Abernathy left. He told me he'd won. He told the clock he'd won.", 'al', "Did he seem happy?", 'ledger', "He held the door for somebody. I've never seen that before."]],
   gus: [
     [() => dreamt('fight'), 'gus', "Somebody put his mask on my globe. I'm leaving it there. He looks smaller."],
@@ -1188,8 +1189,8 @@ more('garage',
   { r: [376, 350, 72, 52], name: 'Sandwich', if: later, to: [400, 632], do: look("There's a sandwich marked TOMORROW'S. There's a bite out of it. Somebody couldn't wait, or won't.") });
 more('diner',
   { r: [884, 100, 60, 62], name: 'Mirror ball', if: () => dreamt('soup'), to: [880, 654], do: look("That's the mirror ball from my song. I'd ask how it got here, but I'm afraid she'd hand me a microphone.") },
-  { r: [866, 222, 104, 82], name: 'Framed review', if: () => flag('peppered'), to: [900, 654], do: look("It's gone up to four stars, and now it says \"Yep!\" He added the exclamation point himself. He had to sit down after.") },
-  { r: [838, 324, 144, 100], name: 'Pie', if: later, to: [900, 660], do: look("There's a slice gone. Somebody must've asked nicer than me. I'm not jealous. I'm studying.") },
+  { r: [866, 222, 104, 82], name: 'Framed review', if: () => flag('peppered'), to: [900, 654], do: look("It's gone up to four stars, and now it says \"Yep!\" Inspector Pratt added the exclamation point himself. He had to sit down after.") },
+  { r: [838, 324, 144, 100], name: 'Pie', if: later, to: [900, 660], do: look("There's a slice gone. Somebody must've asked nicer than me. I'd like to know what they said.") },
   { r: [700, 330, 104, 270], name: 'Inspector Pratt', if: () => flag('did_L_dol'), to: [860, 660], face: -1, do: talkPratt, useAny: () => say('pratt', "I can't accept that. I'm on duty. I'm nearly always on duty."), use: { spoon: () => say('pratt', "That's a serious spoon. It's in full compliance.") } });
 more('yard',
   { r: [230, 566, 80, 80], name: 'Gnome with a suitcase', if: later, to: [380, 650], face: -1, do: look("One of the gnomes has packed a suitcase. I'm not getting involved.") },
@@ -1273,8 +1274,8 @@ ITEMS.envP = { name: 'Envelope marked PEPPER', look: "\"PEPPER. NOT FOR AL.\" It
 async function steam(it) {
   if (!flag('spooned')) return say('al', "The soup's got a skin on it. There isn't any steam.");
   if (it === 'envA') {
-    al.pose = 'hold'; await lines('al', "I'm not opening it. I'm just holding it near some soup.", 'dolores', "Hon, what are you doing to my..."); take('envA'); sfx('whoosh'); set('peppered'); al.pose = 'up'; await lines('al', "It's pepper! It's really pepper! Who labels pepper \"IMPORTANT\"?", 'dolores', "AH-CHOO!", 'pratt', "AH-CHOO! Excuse me. That's a violation. AH-CHOO! That's three."); sfx('hit'); al.pose = 'idle';
-    await lines('al', "Dolores, I'm so sorry. The whole thing went in.", 'dolores', "Hold on. (sip) ...Oh. OH. That's what it's been missing. Since 1987!", 'pratt', "I'm revising my review."); return say('al', flag('page2') ? "Well. Now I know." : "Okay. So if the one marked FOR AL was the pepper...");
+    al.pose = 'hold'; await lines('al', "If the envelope happens to open itself near some soup, that's between it and the soup.", 'dolores', "Hon, what are you doing to my..."); take('envA'); sfx('whoosh'); set('peppered'); al.pose = 'up'; await lines('al', "It's pepper! It's really pepper! Who labels pepper \"IMPORTANT\"?", 'dolores', "AH-CHOO!", 'pratt', "AH-CHOO! Excuse me. That's a violation. AH-CHOO! That's three."); sfx('hit'); al.pose = 'idle';
+    await lines('al', "Dolores, I'm so sorry. The whole thing went in.", 'dolores', "Hold on. (sip) ...Oh. OH. That's what it's been missing. Since 1987!", 'pratt', "I'm revising my review.", 'dolores', "YOUR review? You're \"Yep\"?", 'pratt', "...I didn't want it to look like a bribe."); return say('al', flag('page2') ? "Well. Now I know." : "Okay. So if the one marked FOR AL was the pepper...");
   }
   al.pose = 'hold'; await lines('al', "The glue's letting go. All by itself. In an accident."); take('envP'); set('page2'); sfx('take'); al.pose = 'think';
   await lines('al', "It's not pepper. It's the rest of Professor Voltz's letter! \"Whatever you do, do not let Al...\"", 'al', "\"...talk himself out of it. He'll try at about six o'clock. He'll say he's only a mailman.\"", 'al', "\"The whole town knows the words already, Al. Go and sing. Yours, Voltz. P.S. The sandwich was superb.\""); al.pose = 'idle';
@@ -1289,10 +1290,91 @@ async function loseNerve() {
 const nudged = {};
 const twice = (k, a, b) => { if (nudged[k]) return b; nudged[k] = 1; return a + " (Ask me again and I'll just say it.)" };
 
+/* asides: what people say when Al shows them something that isn't for them, and where his mind goes when he stands still */
+const ASIDES = {
+  post: { 'Postmaster Ledger': {
+    ball: ['ledger', "That's eleven years of post office property, wound into a ball.", 'al', "I was going to give it back.", 'ledger', "Unwound?", 'al', "...I was going to give it back."],
+    small: ['ledger', "\"Small Talk for Large Occasions.\" No, thank you. I have a poster."],
+    ant: ['ledger', "Is that for the truck?", 'al', "It's for a time machine.", 'ledger', "Then it isn't deductible."],
+    spoon: ['ledger', "What did it cost somebody to mail that?", 'al', "Nothing. I'm just carrying it.", 'ledger', "It's oversize, Pamphlett. So are you, with it."],
+    loaf: ['ledger', "Food goes in the break room.", 'al', "We don't have a break room.", 'ledger', "Then you see the problem."],
+    envA: ['ledger', "I haven't seen that. I'm looking right at it, and I haven't seen it."],
+    envP: ['ledger', "I haven't seen that. I'm looking right at it, and I haven't seen it."] } },
+  library: { 'Gus, the librarian': {
+    ball: ['gus', "Can I squeeze it? ...Oh. Oh, that's nice. You'd better take it back, little buddy."],
+    small: ['gus', "No, no, you hang on to that. I know it by heart. \"Some weather.\" See?"],
+    ant: ['gus', "Is that humming? Look, the cat's sitting up. She never sits up."],
+    spoon: ['gus', "I got hit with one of those in a cage match. It was a nicer crowd than you'd think."],
+    loaf: ['gus', "No food in the library, little buddy. ...Is that the Thursday?", 'al', "It's for a dog.", 'gus', "I understand. I don't like it, but I understand."],
+    pin: ['gus', "My mother had one of those. She could open a bank. We never asked."] } },
+  normals: { 'The Normals': {
+    ball: ['norma', "IT IS A SMALL, ANGRY PLANET.", 'norm', "DO NOT MAKE EYE CONTACT, DEAR."],
+    dare: ['norm', "\"DARE TO BE ADEQUATE.\" THAT IS A LOT OF PRESSURE."],
+    spoon: ['norma', "IT IS A SHOVEL FOR INDOORS.", 'al', "It's a spoon.", 'norma', "WE HAVE BEEN USING THE WRONG SHOVEL."],
+    loaf: ['norma', "A BRICK MADE OF LUNCH. WE RESPECT IT."],
+    pin: ['norm', "IT IS A KEY FOR HAIR.", 'norma', "WE DO NOT LOCK OURS."],
+    ant: ['norma', "NO, NO. IT IS YOURS NOW. WE GREW... WE BOUGHT ANOTHER."] } },
+  garage: { 'Professor Voltz': {
+    ball: ['voltz', "Eleven years of stored energy! Don't drop it, Al!", 'al', "Oops.", 'voltz', "...I thought that'd be louder."],
+    small: ['voltz', "I've read that! I kept answering people before they'd asked!"],
+    spoon: ['voltz', "No, no! Take it AWAY, Al! She can sense it!"],
+    loaf: ['voltz', "Thursday's meatloaf, on a Wednesday? Dolores got there FIRST? With an OVEN?"],
+    pin: ['voltz', "I've been looking for a hairpin! Not that one! Carry on!"],
+    envA: ['voltz', "Don't show me those! I haven't written them yet! I'd only copy!"],
+    envP: ['voltz', "Don't show me those! I haven't written them yet! I'd only copy!"] } },
+  diner: { Dolores: {
+    ball: ['dolores', "That's not going in the soup, hon. ...How old is it? No. No."],
+    small: ['dolores', "Hon, I've been making small talk since 1987. That book ought to be about me."],
+    ant: ['dolores', "Is that a fork, hon? What's it been through?"],
+    loaf: ['dolores', "I know what it is, hon. I made it. Go and feed the dog."],
+    pin: ['dolores', "I've lost a few of those in the soup. Nobody's ever complained. One lady said thank you."] },
+  'Inspector Pratt': {
+    loaf: ['pratt', "I gave that meatloaf a ninety-four. Please don't tell it."],
+    ball: ['pratt', "Is that food?", 'al', "No.", 'pratt', "Then I'm not allowed to have an opinion. It's nice, though."],
+    envA: ['pratt', "It's making my eyes water. Is it from somebody sad?"] } },
+  yard: { 'Mrs. Plimpton': {
+    ball: ['plim', "Kevin had one of those, dear. He won."],
+    dare: ['plim', "I wrote to that author, dear. I told her to aim higher."],
+    spoon: ['plim', "We had a smaller one on the submarine, dear. We used it to steer."],
+    loaf: ['plim', "Give it to Kevin yourself, dear. He needs to know it came from you."],
+    pin: ['plim', "Keep it, dear. You'll be glad of it the next time you're locked in somewhere."] },
+  Kevin: {
+    small: ['al', "\"So, what do you do?\"", 'kevin', "(He shows you what he does.)"],
+    dare: ['kevin', "(He's never been adequate in his life. He's either been magnificent or asleep.)"],
+    ant: ['kevin', "(He hears something. He looks at the sky, and then at you, with new respect.)"],
+    spoon: ['kevin', "(He looks at the spoon. He looks at you. He's working out if he'd fit.)"] } },
+  square: { Priya: {
+    ball: ['priya', "Moss wants that. Moss, no."],
+    small: ['priya', "\"So, what's new?\" See, that's a trap, because then you have to have something new."],
+    ant: ['priya', "Can you plug that in? Can WE plug that in?"],
+    spoon: ['priya', "That's the biggest drumstick I've ever seen. Moss, look.", '', "Moss nods. It's a different nod."],
+    loaf: ['priya', "Is that catering? We've never had catering. We asked for a chair, once."],
+    pin: ['priya', "Honestly, that'd look good on you. You've got the hair for it."],
+    cent: ['priya', "There's a turtle on it. That's me before noon."],
+    envA: ['priya', "It says IMPORTANT, and you're showing it to ME? I can't even get a library card."],
+    envP: ['priya', "Why is somebody mailing you pepper? Is that a threat? It's kind of a cool threat."] } },
+};
+for (const id in ASIDES) for (const h of SCENES[id].hs) { const a = ASIDES[id][h.name]; if (a) { h.use ||= {}; for (const it in a) h.use[it] ||= () => lines(...a[it]) } }
+
+/* leave Al alone for a while and he drifts off */
+const MUSINGS = [
+  c => { O(c, -7, 11, 7, '#c94a35', 5.5); O(c, 13, 7, 7, '#c94a35', 5.5); L(c, 'M-1 10L-1-14L19-18L19 6M-1-8L19-12', '#c94a35', 3.5) },
+  c => { F(c, perf(-15, -19, 30, 38, 2.4, 7), '#e9ae3f'); R(c, -10, -14, 20, 28, '#2c5a88'); O(c, 0, -2, 6, '#f0b98d'); O(c, 0, -7, 7, '#5a3a24', 4) },
+  c => kevin(c, -2, 20, { k: .46, calm: 1, hat: 'cowboy' }),
+  c => { O(c, 0, 4, 19, '#fffaf0', 11); O(c, 0, 1, 16, '#d07a3a', 7); for (let i = 0; i < 2; i++) L(c, `M${-5 + i * 10}-8q5-5 0-10`, '#b9b0a0', 2.5) },
+  c => F(c, 'M0-20L6-6L21-5L9 4L13 19L0 11L-13 19L-9 4L-21-5L-6-6Z', '#e9ae3f'),
+];
+let still = 0;
+function wander(c) {
+  if (busy || al.tx != null || held || cur.noAl || al.hide || !flag('letters')) { still = now; return }
+  const t = now - still - 9; if (t < 0) return; const q = clamp(t * 1.6, 0, 1), side = Math.abs(al.x + al.dir * 74 - 640) > 570 ? -al.dir : al.dir, one = 4.5, i = Math.floor(t / one), f = Math.min(1, (t % one) * 3, (one - t % one) * 3), x = al.x + side * 74, y = Math.max(74, al.y - 330 * alK() + Math.sin(now * 1.3) * 4);
+  c.save(); c.globalAlpha = q; O(c, al.x + side * 22, y + 52, 4, '#fffaf0'); O(c, al.x + side * 36, y + 40, 7, '#fffaf0'); [[-26, 6, 22], [0, -10, 30], [27, 4, 23], [4, 14, 27]].forEach(([a, b, r]) => O(c, x + a, y + b, r, '#fffaf0')); c.globalAlpha = q * f; at(c, x, y, MUSINGS[i % MUSINGS.length], .95); c.restore();
+}
+
+
 /* scores: every daydream keeps one. High scores live outside the save, so a new game doesn't wipe them */
 const SCORES = 'the-mailman-scores', scores = store.get(SCORES) || {};
-const GRADES = ['Returned to sender', 'Third class', 'Second class', 'First class'], NOTES = [
-  "That one never left the building. It'll go easier on you if you try again.", 'It got there. It took the scenic route.', 'Delivered, dry, and only slightly bent.', 'Hand-delivered, with a wave. You can\'t do better than this. You can only do more of it.'];
+const GRADES = ['Returned to sender', 'Third class', 'Second class', 'First class'];
 const num = n => Math.round(n).toLocaleString('en-US'), bestOf = id => scores[id]?.best || 0;
 /* marks: [second class, first class]. Only a total failure grades 0 */
 const gradeOf = (def, pts, fail) => fail ? 0 : pts >= def.marks[1] ? 3 : pts >= def.marks[0] ? 2 : 1;
@@ -1305,7 +1387,7 @@ function record(id, def, pts, fail) {
 async function results(id, def, pts, fail, rows) {
   const r = record(id, def, pts, fail); sfx(fail ? 'bad' : r.grade === 3 ? 'cheer' : 'take');
   const goal = fail || r.grade === 3 ? '' : `<br>${GRADES[r.grade + 1]} starts at ${num(def.marks[r.grade - 1])}.`;
-  const html = `<h2>${GRADES[r.grade]}</h2><div class="score">${num(pts)}</div><p>${fail ? "This one doesn't count. " : r.fresh ? (r.was ? `New high score! It was ${num(r.was)}.` : 'Your first score. Beat it any time from your stamps.') : `High score: ${num(r.was)}`}${goal}</p><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${NOTES[r.grade]}</p>`;
+  const html = `<h2>${GRADES[r.grade]}</h2><div class="score">${num(pts)}</div><p>${fail ? "This one doesn't count. " : r.fresh ? (r.was ? `New high score! It was ${num(r.was)}.` : 'Your first score. Beat it any time from your stamps.') : `High score: ${num(r.was)}`}${goal}</p><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${def.notes[r.grade]}${fail ? " It'll go easier on you if you try again." : ''}</p>`;
   const n = await ask(html, ...(fail ? [['Try again'], ['Let it go', 'q']] : [['Keep going'], ['Play again', 'q']])); return fail ? n === 0 : n === 1;
 }
 const routeScore = () => Object.values(scores).reduce((a, q) => a + q.best, 0);
@@ -1341,7 +1423,7 @@ const pops = () => { const l = []; return { add: (s, x, y, col = CREAM, size = 3
 
 /* ---- 1. the trailer ---- */
 DREAMS.action = {
-  title: 'Special Delivery', cents: 29, marks: [2600, 4600], col: '#c94a35', music: 'action', mark: 'EXPLODED', how: "You're on the roof of a speeding mail truck. You're the hero. It's your daydream. Press <b>Jump</b> (up, or click high) over drones. Hold <b>Duck</b> (down, or click low) under signs. Grab the letters. Letters in a row are worth more. Seven bad takes and they cancel the picture.",
+  title: 'Special Delivery', notes: ["The studio has seen the footage. The studio is now a parking garage.", "One critic called it \"a movie.\"", "Two thumbs up. One of them is Al's.", "They've already started on the sequel. \"Special Delivery 2: Signature Required.\""], cents: 29, marks: [2600, 4600], col: '#c94a35', music: 'action', mark: 'EXPLODED', how: "You're on the roof of a speeding mail truck. You're the hero. It's your daydream. Press <b>Jump</b> (up, or click high) over drones. Hold <b>Duck</b> (down, or click low) under signs. Grab the letters. Letters in a row are worth more. Seven bad takes and they cancel the picture.",
   make(ease = 0) {
     const o = [], P = pops(), X = sparks(), boom = [], say2 = [[1, 'ONE MAN.'], [4.2, 'ONE BAG.'], [8, 'SIX TO EIGHT BUSINESS DAYS.'], [13, 'THIS SUMMER...'], [17, 'BETWEEN 9 AND 5...'], [22, 'SOMEBODY HAS TO BE HOME.'], [27, 'SPECIAL DELIVERY']], signs = ['LOW BRIDGE', 'MIDDLING 2', 'NO STUNTS', 'YIELD, AL'];
     let y = 0, vy = 0, duck = 0, next = 1.6, takes = 1, got = 0, inv = 0, down = false, t = 0, row = 0, top = 0;
@@ -1368,7 +1450,7 @@ DREAMS.action = {
 
 /* ---- 2. the duel ---- */
 DREAMS.west = {
-  title: 'Noon-ish', cents: 32, marks: [2200, 3150], col: '#a8562c', music: 'west', mark: 'DRAWN', how: "You against Kevin, first to three. When the word <b>DRAW!</b> comes up, click or press space before he does. Any other word is a trick, so read before you shoot. The faster you draw, the more it's worth.",
+  title: 'Noon-ish', notes: ["Kevin has told the other dogs.", "You won. Kevin says the sun was in his eyes.", "They'll sing about this one. Quietly, because Kevin's asleep.", "This town isn't big enough for the both of you, and Kevin's been looking at apartments."], cents: 32, marks: [2200, 3150], col: '#a8562c', music: 'west', mark: 'DRAWN', how: "You against Kevin, first to three. When the word <b>DRAW!</b> comes up, click or press space before he does. Any other word is a trick, so read before you shoot. The faster you draw, the more it's worth.",
   make(ease = 0) {
     const fakes = ['DRAWBRIDGE', 'DROOL', 'DRAWER', 'STRAW', 'DRAW A HORSE', 'DRYWALL', 'RAW', 'DRAWL', 'COLESLAW'], P = pops(), X = sparks(); let st = 'wait', T0 = 1.6, word = '', me = 0, him = 0, win = null, t = 0, real = false, used = [], seq = 0, T1 = 1, quick = 0;
     const next = d => { st = 'wait'; T0 = d; word = ''; win = null };
@@ -1395,7 +1477,7 @@ DREAMS.west = {
 
 /* ---- 3. space ---- */
 DREAMS.space = {
-  title: 'Zip Code Zero', cents: 45, marks: [3600, 5600], col: '#4b3aa0', music: 'space', mark: 'ORBITED', how: "Every planet gets mail. Steer with the mouse, your finger, or up and down. Click or press space to throw a parcel into each planet's mailbox. Deliveries in a row multiply your score, but a wasted parcel breaks the run, so make each one count. Five bad bumps and the truck turns back.",
+  title: 'Zip Code Zero', notes: ["The planets will have to come in and sign for it.", "Eight planets got their mail. One got it through the window.", "Planet Dave left a nice review. Planet Dave never does that.", "Every flag in the galaxy is up. They'd like you on this route full time."], cents: 45, marks: [3600, 5600], col: '#4b3aa0', music: 'space', mark: 'ORBITED', how: "Every planet gets mail. Steer with the mouse, your finger, or up and down. Click or press space to throw a parcel into each planet's mailbox. Deliveries in a row multiply your score, but a wasted parcel breaks the run, so make each one count. Five bad bumps and the truck turns back.",
   make(ease = 0) {
     const names = ['NEPTUNE-ISH', 'PLANET DAVE', 'THE OTHER MOON', 'KEVIN PRIME', 'SOUP GIANT', 'WET CEMENT', 'JUPITER (EAST)', 'APT. 4B', 'VOLTZ MINOR', 'NEW MIDDLING'], cols = [['#ff9f6b', '#d8574f'], ['#7fe0c8', '#2f8f92'], ['#ffd97a', '#d88f3a'], ['#c9a0ff', '#6d4fc0'], ['#ff9ac0', '#c04a86']]; const o = [], sh = [], P = pops(), X = sparks(), stars = Array.from({ length: 90 }, (_, i) => [rnd(W), rnd(H), 1 + i % 3]); let y = 340, cd = 0, n = 0, t = 0, np = 1.2, nr = 2.5, hurt = 0, k = 0, tilt = 0, hull = 5 + ease * 2, run = 0, top = 0, thrown = 0; const waste = () => { if (run > 1) P.add('RUN OVER', 330, 90, '#ff9ac0', 24); run = 0 };
     const spawn = () => { const c = cols[k % 5], r = rnd(62, 100), top = Math.random() < .5; o.push({ p: 1, x: 1430, y: top ? rnd(110, 200) : rnd(470, 570), r, c, s: names[k++ % names.length], up: !top }) };
@@ -1425,7 +1507,7 @@ DREAMS.space = {
 
 /* ---- 4. the match ---- */
 DREAMS.fight = {
-  title: 'Overdue!', cents: 37, marks: [2800, 4350], col: '#6b2a86', music: 'fight', mark: 'SHUSHED', how: "You're in the ring with the Late Fee, and he always shouts what he's about to do. Listen for the word. <b>High</b>: duck (down). <b>Low</b>: jump (up). <b>Grab</b>: shush him (right). Quick answers and long streaks score more. Owe 80¢ and you're out.",
+  title: 'Overdue!', notes: ["Al's bill has gone to collections. Collections is an even bigger wrestler.", "You won. He's charging you for the ropes.", "The Late Fee has been waived. He waved back.", "Total silence. The whole crowd has a finger to its lips."], cents: 37, marks: [2800, 4350], col: '#6b2a86', music: 'fight', mark: 'SHUSHED', how: "You're in the ring with the Late Fee, and he always shouts what he's about to do. Listen for the word. <b>High</b>: duck (down). <b>Low</b>: jump (up). <b>Grab</b>: shush him (right). Quick answers and long streaks score more. Owe 80¢ and you're out.",
   make(ease = 0) {
     const M = { down: ['HIGH INTEREST!', 'A HIGH FINE!', 'HIGHER RATES!'], up: ['LOW BLOW!', 'LOW, LOW PRICES!', 'LOWER YOUR VOICE!'], right: ['GRAB A CHAIR!', 'GRABBY HANDS!', "I'LL GRAB YOUR CARD!"] }, P = pops(), X = sparks(); let st = 'rest', c0 = 1.3, mv = null, txt = '', hp = 10, fee = 0, act = null, at0 = 0, t = 0, ok = false, last = '', full = 1, row = 0, top = 0; const cap = 80 + ease * 40;
     return {
@@ -1448,7 +1530,7 @@ DREAMS.fight = {
 
 /* ---- 5. the quiz ---- */
 DREAMS.quiz = {
-  title: 'Human or Not Human?', cents: 41, marks: [2400, 4000], col: '#2f8580', music: 'quiz', mark: 'PROBABLY', how: "You're the host. Each contestant tells you one thing about themselves. Decide if they're <b>Human</b> (left) or <b>Not human</b> (right) before the time runs out. Fast answers are worth more. Get two or fewer right and the network calls.",
+  title: 'Human or Not Human?', notes: ["The judges would like to count your elbows.", "You're probably human. Try not to think about blinking.", "Confirmed human. You may keep the container with no lid.", "You're so human that it's making the others nervous."], cents: 41, marks: [2400, 4000], col: '#2f8580', music: 'quiz', mark: 'PROBABLY', how: "You're the host. Each contestant tells you one thing about themselves. Decide if they're <b>Human</b> (left) or <b>Not human</b> (right) before the time runs out. Fast answers are worth more. Get two or fewer right and the network calls.",
   make() {
     const Q = [['I WALKED INTO A ROOM AND FORGOT WHY.', 1, 'And stood there for a minute.'], ['I ENJOY SLEEP. I DO IT WITH ALL MY EYES.', 0, 'How many is "all," sir?'], ['THE WAITER SAID "ENJOY YOUR MEAL." I SAID "YOU TOO."', 1, 'He still thinks about it at night.'], ['I OWN FORTY FOOD CONTAINERS AND NO LIDS.', 1, 'Nobody knows where they go.'], ['I HAVE A FAVORITE ELBOW.', 0, 'The fifth one, apparently.'], ['I DRINK WATER BY STANDING NEAR IT.', 0, 'Folks, that is a fern.'], ['I KEPT THE BOX. IT IS A GOOD BOX.', 1, 'It might come in handy.'], ['MY BIRTHDAY IS LATER THIS EVENING. AS USUAL.', 0, 'Happy birthday again, sir.'], ['I SAID GOODBYE, THEN WE WALKED THE SAME WAY.', 1, 'The longest walk of their life.'], ['I HAVE NEVER ONCE WONDERED ABOUT BEES.', 0, 'Everybody wonders about bees.'], ['I LAUGH AT THE JOKE, THEN ASK WHAT HE SAID.', 1, 'Every single time.'], ['I PEEL MY CHILDREN BEFORE SUMMER.', 0, 'Security, please.']];
     const deck = [...Q].sort(() => Math.random() - .5).slice(0, 9), P = pops(), X = sparks(); let i = 0, tm = 7, st = 'ask', res = null, score = 0, t = 0, row = 0, top = 0;
@@ -1498,7 +1580,7 @@ const SOUP = {
 const plain = s => s.replace(/ _/g, '').replace(/-/g, '').replace(/~/g, '-');
 const doo = (s, t, c, d, b, q) => { const hook = b >= 10 && b < 14 || b >= 18; if (!(s % 2)) upright(t, c[[0, 0, 1, 1, 2, 2, 1, 1][s]] - 12, d * 1.3, .26); [0, 1].forEach(i => epiano(t + i * d * .5, c[i ? 2 : 1] + 12, .05, .022, { pan: i ? .25 : -.25 })); if (s === 0) choir(t, c, d * 6.5, hook ? .032 : .018, hook ? 'o' : 'u'); if (hook && (s === 3 || s === 6)) c.forEach(n => brass(t, n + 12, d * .5, .03)); if (s % 4 === 2) brush(t, .13); hat(t, .02); if (s === 0 || s === 5) kick(t, s ? .18 : .32); if (b % 4 === 1 && s > 4) string(t, c[s - 5] + 24, d, { v: .09, bright: .6, pan: .4, wet: .3 }) };
 DREAMS.soup = {
-  title: 'Soup of the Day', cents: 25, marks: [3100, 5000], col: '#c0503c', music: 'diner', mark: 'SLURPED', how: "Al is about to sing a love song to a pot of soup. You choose the rhymes, and then he sings the whole thing. While he sings, stir on the beat: tap or press space each time the ring closes on the spoon. You can't fail at soup.",
+  title: 'Soup of the Day', notes: ["", "The soup liked it. The soup likes everybody.", "A carrot floated up to listen.", "The soup has written back."], cents: 25, marks: [3100, 5000], col: '#c0503c', music: 'diner', mark: 'SLURPED', how: "Al is about to sing a love song to a pot of soup. You choose the rhymes, and then he sings the whole thing. While he sings, stir on the beat: click or press space each time the ring closes on the microphone. You can't fail at soup.",
   make() {
     let st = 'write', t = 0, beats = [], row = 0, top = 0, hits = 0, stir = 0; const P = pops(), g1 = {
       pts: 0, rows: () => [['Stirs on the beat', `${hits} of ${beats.length}`], ['Longest streak', top]], key(k) { if (k === 'go' || k === 'right') this.stir() }, down() { this.stir() },
@@ -1558,9 +1640,9 @@ const showMode = {
   press(r) { if (!show || show.wait || !song) return; show.fl[r] = now + .12; const t = song.t; let b = null; for (const n of show.notes) if (!n.hit && n.r === r && Math.abs(n.t - t) < .19 && (!b || Math.abs(n.t - t) < Math.abs(b.t - t))) b = n; if (!b) return sfx('blip', 50); const d = Math.abs(b.t - t); b.hit = 'ok'; show.pts += d < .08 ? 2 : 1; show.streak++; show.hits++; show.top = Math.max(show.top, show.streak); show.score += (d < .08 ? 100 : 60) + 5 * Math.min(20, show.streak - 1); sfx('blip', 84); show.P.add(d < .08 ? 'FIRST CLASS' : 'POSTMARKED', 420, 530, d < .08 ? '#ffd166' : '#a0e6dc', 24, .5) },
   down(x, y) { y += lift(); if (y > 540) this.press(y < 597 ? 0 : y < 643 ? 1 : 2) }, key(k) { const r = { up: 0, right: 1, go: 1, left: 1, down: 2 }[k]; if (r !== undefined) this.press(r) },
 };
-const STAGE = { title: 'Postage Due', cents: 1, col: '#a0418c', mark: 'ENCORE', marks: [9500, 17000] };
+const STAGE = { title: 'Postage Due', notes: ["Nobody left. Somebody did ask if that was all tuba.", "Moss nodded.", "Moss nodded twice.", "Moss stopped nodding and stared."], cents: 1, col: '#a0418c', mark: 'ENCORE', marks: [9500, 17000] };
 async function perform() {
-  await ask('<h2>Postage Due</h2><p>Letters ride the wires into three mail slots. Press <b>up</b>, <b>right</b> or <b>down</b> (or tap the slot\'s row) as each one arrives. If you miss some, keep going. Nobody\'s leaving.</p>', ['Two, three, four...']);
+  await ask('<h2>Postage Due</h2><p>Letters ride the wires into three mail slots. Press <b>up</b>, <b>right</b> or <b>down</b> (or click the slot\'s row) as each one arrives. If you miss some, keep going. Nobody\'s leaving.</p>', ['Two, three, four...']);
   for (; ;) {
   const q = postageDue(); let lr = 1; show.notes = q.syl.filter(s => s.q % 2 === 0 && s.q % 8 !== 6 || s.len > 1).map(s => { const r = s.m >= 75 ? 0 : s.m >= 72 ? 1 : 2; return { t: s.t, r } }); show.pts = show.score = show.hits = show.top = show.missed = 0; show.streak = 0; show.fl = [0, 0, 0]; show.P = pops(); show.lights = true; const p = new Promise(r => show.res = r); startSong(q); show.wait = false; if (thumbs()) { pads([['↑', 0], ['→', 1], ['↓', 2]], r => showMode.press(r)); $('pads').className = 'lanes' } $('skip').hidden = false; $('skip').textContent = 'Skip the song'; let cut = false; $('skip').onclick = () => { if (song) { cut = true; song.end = true } }; await p; $('pads').hidden = $('skip').hidden = true; $('skip').textContent = 'Snap out of it (skip)'; show.max = show.notes.length * 2; if (cut || !await results('stage', STAGE, show.score, show.hits < show.notes.length * .15, [['Letters postmarked', `${show.hits} of ${show.notes.length}`], ['Longest streak', show.top]])) return;
   }
@@ -1572,11 +1654,12 @@ async function finale() {
   /* everybody remembers what Al told them */
   const said = (k, a, b) => S.f['k_' + k] ? b : a;
   await lines('priya', "Okay! Who are all these people?", 'al', "They're from my route. They wanted to help.",
-    'plim', said('plim', "I asked Reginald, dear, like you said. He told me no, and then he got here an hour early.", "He's been gloating since four o'clock, dear. It's been lovely. I've brought the tuba."), 'abern', "I'm only here for the chair.",
+    'plim', said('plim', "I asked Reginald, dear, like you said. He told me no, and then he got here before I did.", "He's been gloating since four o'clock, dear. It's been lovely. I've brought the tuba."), 'abern', "I'm only here for the chair.",
     'gus', said('gus', "You said to make the noise tonight, little buddy. So I waited. I brought the triangle.", "I tried it in the library first, like you said. It's a good noise, Al. Chapter had to lie down."),
     'norm', said('norm', "YOU TOLD US TO BE US. WE WILL BE US IN HARMONY. WARN THE DOGS.", "YOU SAID WE ARE BETTER AT THIS THAN YOU. WE WILL STAND CLOSE AND HELP."),
     'dolores', said('dol', "I said yes to him, hon. That's Desmond, up front. I'm playing the pot. The soup's still in it.", "I made him wait, hon, like you said. Forty minutes. He brought me a chair. I'm playing the pot."),
-    'voltz', said('voltz', "I'm on lights! Dolores hit me with the spoon, Al! Twice! We're friends again!", "I'm on lights! She still doesn't know who took the spoon, Al! Everybody act natural!"));
+    'voltz', said('voltz', "I'm on lights! Dolores hit me with the spoon, Al! Twice! We're friends again!", "I'm on lights! Dolores doesn't suspect a thing, Al! She's only put pepper in my lunch, my coffee and my hat!"));
+  if (S.dreams.west) await lines('al', "I gave Kevin his hat back. It was only fair.", 'plim', "He's been unbearable, dear.");
   if (S.f.k_priya === 0) await say('priya', "We opened with \"Curb,\" Al. You were the only one who asked if it was about more than a curb.");
   if (Object.keys(S.stamps).length >= 8) await say('priya', "Al, why are your shorts gold?"); await lines('al', "I've done this so many times in my head. I don't know what to do with my hands.", 'ledger', "Pamphlett.", 'al', "Yes, Postmaster?", 'ledger', said('ledger', "You told me it was okay. I've decided to believe you. Now pretend you're in the truck.", "You said you were a little mad. That's fair. I filled out a form about it. Now pretend you're in the truck.")); await perform();
   show.clap = true; al.pose = 'up'; sfx('cheer'); set('sang'); await wait(1.6); const f = show.pts / show.max; await say('priya', f > .8 ? "AL! That was perfect! Where have you BEEN?" : f > .4 ? "Al, that was so good! Even the bits you got wrong! Especially those!" : "Al, that was a mess, and they're all standing up. Look at them!"); al.pose = 'idle'; await lines('dolores', "That was my SOUP in there! He sang about my SOUP!", ...(flag('peppered') ? ['pratt', "(sneezes) Sorry. I'm still... (sneezes) ...four stars."] : []), ...(flag('nailed') ? ['abern', "Those Normals are the only people here who know how to listen."] : []), 'kevin', "(He howls once, in tune. He'll deny it.)", 'gus', "I hit the triangle, Al. Did you hear it?", 'al', "Everybody heard it, Gus.", 'ledger', "It's better with the tuba.", 'al', "Thanks, Postmaster.", 'ledger', "You've still got that letter in your bag. It has its postage now. What are you going to do with it?");
@@ -1605,16 +1688,16 @@ async function titleScreen() {
 }
 async function newGame() { S = fresh(); await fadeTo(1); mode = { draw(c) { R(c, 0, 0, W, H, '#15161f') }, update() { } }; music(null); await fadeTo(0); await intro() }
 async function intro() {
-  busy++; await lines('', "The town of Middling. Wednesday morning.", '', "A mailman is sorting letters. At least, his hands are."); await dream('action', true); fade = 1; enter('post', 470, 650, 1); $('tray').hidden = true; al.pose = 'up'; await fadeTo(0); await lines('ledger', "PAMPHLETT.", 'al', "...tell my wife... I'll need a signature..."); al.pose = 'idle'; await lines('ledger', "Get down off the desk, please.", 'al', "Sorry, Postmaster. I was just... thinking about something.", 'ledger', "You don't have a wife, Pamphlett.", 'al', "No, sir.", 'ledger', "Get your bag."); set('met'); $('tray').hidden = false; toast('Click on things to look, talk and pick them up. Your mailbag is on the hook.'); busy--;
+  busy++; await lines('', "The town of Middling. Wednesday morning.", '', "A mailman is sorting letters. At least, his hands are."); await dream('action', true); fade = 1; enter('post', 470, 650, 1); $('tray').hidden = true; al.pose = 'up'; await fadeTo(0); await lines('ledger', "PAMPHLETT.", 'al', "...tell my wife... I'll need a signature..."); al.pose = 'idle'; await lines('ledger', "Get down off the desk, please.", 'al', "Sorry, Postmaster. I was just... thinking about something.", 'ledger', "You were on the roof of a truck.", 'al', "How did you know?", 'ledger', "You were doing the noise.", 'ledger', "And you don't have a wife, Pamphlett.", 'al', "No, sir.", 'ledger', "Get your bag."); set('met'); $('tray').hidden = false; toast('Click on things to look, talk and pick them up. Your mailbag is on the hook.'); busy--;
 }
 async function resume(sv) { S = { ...fresh(), ...sv }; await fadeTo(1); if (flag('night')) return finaleResume(); const id = SCENES[S.scene] ? S.scene : 'post'; if (id === 'map') { tk.at = 'post'; [tk.x, tk.y] = STOPS.post; enter('map') } else enter(id, S.x || 300, 650); await fadeTo(0) }
 async function finaleResume() { S.f.night = false; enter('square', 330, 650); await fadeTo(0) }
 function menu(fromTitle) {
-  const d = card(`<h2>Taking a break?</h2><label>Music <input type="range" id="vMusic" min="0" max="1" step=".05" value="${prefs.music}"></label><label>Voices and sounds <input type="range" id="vSfx" min="0" max="1" step=".05" value="${prefs.sfx}"></label><p>Click to walk, look and talk. Tap an item, then tap what to use it on. <b>H</b> shows everything clickable, <b>N</b> opens the notebook. The game saves itself in this browser.</p>`, [['Back', () => { shut(); if (fromTitle) titleScreen() }], ...(fromTitle ? [] : [['Title screen', () => { shut(); save(); titleScreen() }, 'q']])]);[['vMusic', 'music'], ['vSfx', 'sfx']].forEach(([i, k]) => $(i).oninput = e => { prefs[k] = +e.target.value; store.set(PREF, prefs); vol() });
+  const d = card(`<h2>Taking a break?</h2><label>Music <input type="range" id="vMusic" min="0" max="1" step=".05" value="${prefs.music}"></label><label>Voices and sounds <input type="range" id="vSfx" min="0" max="1" step=".05" value="${prefs.sfx}"></label><p>Click to walk, look and talk. Click an item, then click what to use it on. Three dots over somebody's head mean they have news. <b>H</b> shows everything clickable, <b>N</b> opens the notebook. The game saves itself in this browser.</p>`, [['Back', () => { shut(); if (fromTitle) titleScreen() }], ...(fromTitle ? [] : [['Title screen', () => { shut(); save(); titleScreen() }, 'q']])]);[['vMusic', 'music'], ['vSfx', 'sfx']].forEach(([i, k]) => $(i).oninput = e => { prefs[k] = +e.target.value; store.set(PREF, prefs); vol() });
 }
 /* the album shows each daydream as its stamp; owned ones can be replayed */
 function album(fromTitle) {
-  const ids = ['action', 'fight', 'quiz', 'space', 'soup', 'west', 'stage'], first = ids.filter(i => scores[i]?.grade === 3).length, d = card(`<h2>Stamps</h2><p>${Object.keys(S.dreams).length || routeScore() ? 'Tap a stamp to play it again and beat your score.' : 'Every daydream leaves a stamp. None yet.'}</p>${routeScore() ? `<div class="score">${num(routeScore())}</div><p>Route total. First class on ${first} of ${ids.length}. Misprints: ${Object.keys(S.stamps).length} of 8.</p>` : ''}<div id="alb"></div>`, [['Close', () => { shut(); if (fromTitle) titleScreen() }]]);
+  const ids = ['action', 'fight', 'quiz', 'space', 'soup', 'west', 'stage'], first = ids.filter(i => scores[i]?.grade === 3).length, d = card(`<h2>Stamps</h2><p>${Object.keys(S.dreams).length || routeScore() ? 'Click a stamp to play it again and beat your score.' : 'Every daydream leaves a stamp. None yet.'}</p>${routeScore() ? `<div class="score">${num(routeScore())}</div><p>Route total. First class on ${first} of ${ids.length}. Misprints: ${Object.keys(S.stamps).length} of 8.</p>` : ''}<div id="alb"></div>`, [['Close', () => { shut(); if (fromTitle) titleScreen() }]]);
   for (const id of ids) { const last = id === 'stage', def = last ? STAGE : DREAMS[id], sc = scores[id], own = sc || (last ? flag('sang') : S.dreams[id]), b = document.createElement('button'), q = mk(400, 280), c = q.getContext('2d'); F(c, perf(6, 6, 388, 268, 6, 18), sc?.grade === 3 ? '#f3c45e' : own ? '#fffaf0' : '#e2d6b8'); if (own) { c.save(); c.beginPath(); c.rect(22, 22, 356, 200); c.clip(); c.translate(22, 22); c.scale(356 / W, 356 / W); const D0 = D; D = { shake: 0 }; try { last ? drawStage(c, false) : def.make().draw(c) } catch { } D = D0; c.restore(); T(c, def.title, 26, 246, 19, def.col, { al: 'left', w: 280 }); T(c, def.cents + '¢', 374, 246, 22, def.col, { al: 'right' }); postmark(c, 310, 70, .75, def.mark, .8) } else T(c, '?', 200, 140, 90, '#cbbd97'); b.append(q); b.setAttribute('aria-label', own ? `Replay ${def.title}. ${sc ? `High score ${num(sc.best)}, ${GRADES[sc.grade]}` : 'No score yet'}` : 'A stamp you have not earned yet'); b.disabled = !own; b.onclick = async () => { shut(); await (last ? encore() : dream(id, true)); if (fromTitle) titleScreen() }; const cap = document.createElement('span'); cap.textContent = sc ? `${num(sc.best)} · ${GRADES[sc.grade]}` : own ? 'No score yet' : 'Not dreamt yet'; b.append(cap); $('alb').append(b) }
 }
 $('bNotes').onclick = () => { if (!busy) { audioOn(); notebook() } }; $('bAlbum').onclick = () => { if (!busy) { audioOn(); album() } }; $('bMenu').onclick = () => { if (!busy) { audioOn(); menu() } }; $('bSpots').onclick = () => { audioOn(); sceneMode.key('spots') };
