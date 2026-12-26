@@ -11,7 +11,8 @@ B: You've been only holding it for some time.`] },
   can: { name: 'Canned laughter', look: [`O: "Best before 1974."
 B: Weren't we all.`] },
   tin: { name: 'An empty can', look: [`N: He holds it to his ear. In the distance, one man is still getting the joke.`] },
-  end: { name: 'A loose end', look: [`O: I have always been at one of these. I have never owned one.`] },
+  end: { name: 'A loose end of string', look: [`O: I have always been at one of these. I have never owned one.
+B: It's string, Osgood. You could tie it to something.`] },
   cannot: { name: 'A cannot', look: [`O: It is a CAN, with a KNOT in it.
 B: You've made a cannot.
 O: I did not think I could!`] },
@@ -233,7 +234,7 @@ N: Do not look at the camera. It is not polite.`, `w: Everyone says I've got his
 O: You have your mother's depth.
 w: That's just NUMBERS.`],
   'portrait.look3': [`f: Somebody ought to tell him. About Mae. But he's not on the phone. He was never one for the phone. He said they'd only put a jack in him.
-B: You'd want something he'd recognise. Something with a bit of string.`],
+B: You'd want something he'd recognise. Something with a bit of string. A LOOSE END would do.`],
   'portrait.take': [`O: Desertion!
 N: The portrait says nothing. He was always like this at parties.`],
   'portrait.use': [`N: He hugs a picture of a wall. Behind it is a wall. It is one of the others, and it feels awkward.`],
@@ -564,7 +565,7 @@ m: Yes. That's... yes. That's what it's called.
 B: And you'll come DOWN, Mae?
 m: Is it all right?
 B: Nobody's stopping you, love. I don't think anybody ever was.`],
-  'end.give': [`m: Hang on. There's a LOOSE END on Dad's jumper. Take it, will you? It's been bothering me since the second series.
+  'end.give': [`m: Hang on. There's a LOOSE END on Dad's jumper. Take it, will you? It's good string. It's been bothering me since the second series.
 O: I have been at one for years!
 *: peel end`],
   'stairs.down': [`B: Not without her. And not without that rock, I suppose.`],
@@ -628,7 +629,8 @@ N: The CAN is empty. It holds a little of the sound, the way they do.`],
 m: Oh! I remember THEM.
 N: She listens until the very last one has stopped.
 N: The CAN is empty. It holds a little of the sound, the way they do.`],
-  'tin>*': [`N: It is an empty can. The {target} has enough of those. It wants a bit of STRING.`],
+  'tin>*': [`N: It is an empty can. The {target} has enough of those. It wants a bit of STRING.
+B: A LOOSE END would do it.`],
   'end>*': [`O: I am at a loose end.
 B: Tie it to something, then. Something with a hole. Not the {target}.`],
   'cannot.no': [`O: Hello?
@@ -821,8 +823,8 @@ N: Next time: it is coming down the TRACK.`],
   'hint4.up': [`B: There's somebody up those stairs. You read it on a coin.`, `B: The stairs, Osgood. Confide in the stairs and keep going.`],
   'hint4.mae': [`B: There's a person here. Start with the person.`, `B: Talk to Mae.`],
   'hint4.moral': [`B: Have a look round, then bring that moral down. And bring HER.`, `B: The moral. It's the big rock with the mug on it.`],
-  'hint4.can': [`B: Ring the wall. You'd want a can and a bit of string. There's cans on that shelf.`, `B: Get a can off the shelf, in the canned goods.`],
+  'hint4.can': [`B: Ring the wall. You'd want a can and a bit of string. That LOOSE END of Mae's is string. There's cans on that shelf.`, `B: Get a can off the shelf, in the canned goods.`],
   'hint4.empty': [`B: That can's still full of laughing. Use it on somebody. It'll be awful.`],
-  'hint4.tie': [`B: Empty can, loose end. Pick one up, and put it on the other.`],
+  'hint4.tie': [`B: The LOOSE END is your string. It goes with the empty can.`, `B: Pick up the empty can, and use it on the loose end.`],
   'hint4.call': [`B: He's in the portrait. Try your cannot on that.`],
 });
