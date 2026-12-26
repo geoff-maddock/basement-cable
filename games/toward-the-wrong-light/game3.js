@@ -28,7 +28,7 @@ function spots3(add) {
 }
 /* in court the four verbs mean something else */
 const COURT = { look: ['Object', 'Object to '], take: ['Swear', 'Swear at '], use: ['Appeal', 'Appeal to '], help: ['Help', 'Help '] };
-function verbs3() { const k = isCourt(); for (const v in COURT) { const s = k ? COURT[v][0] : cap(v); if ($('v-' + v).textContent !== s) $('v-' + v).textContent = s; } }
+function verbs3() { const k = verbNames(); for (const v in COURT) { const s = k ? k[v][0] : cap(v); if ($('v-' + v).textContent !== s) $('v-' + v).textContent = s; } }
 
 async function act3(v, id) {
   const f = S.f; if (held) return use3(held, id); if (v === 'help') { subject = id; hero.pose = 'preach'; } const hall = inHall(), late = S.act === 3;

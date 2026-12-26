@@ -87,10 +87,10 @@ const saved = ep => { try { const s = JSON.parse(localStorage.getItem(KEYS[ep]))
 let taps = 0, tapped = 0;
 function menu() {
   const ep = [['1', 'Exit 0', saved(1) ? 'Carry on' : SHOW.open > 1 ? 'Watch again' : 'Start'], ['2', 'Many hands', SHOW.open > 1 ? saved(2) ? 'Carry on' : SHOW.ends.length ? `${SHOW.ends.length} of 4 endings` : 'New episode' : 'Finish Exit 0 to unlock'],
-    ['3', 'Small print', SHOW.open > 2 ? saved(3) ? 'Carry on' : SHOW.ends3?.length ? `${SHOW.ends3.length} of 4 endings` : 'New episode' : 'Finish Many hands to unlock'], ['4', '?', SHOW.ends3?.length ? 'Still being written' : 'Locked']];
-  $('eps').innerHTML = ep.map(([n, t, s]) => { const lock = +n > 3 || +n > SHOW.open; return `<button id="ep${n}" class="${lock ? 'lock' : ''}${SHOW.fresh === +n && !lock ? ' fresh' : ''}" ${lock ? 'aria-disabled="true"' : ''}><b>${n}</b><span>${t}<small>${s}</small></span></button>`; }).join('');
-  $('ep1').onclick = () => { audioOn(); openEp(1); }; $('ep4').onclick = () => { audioOn(); sfx('nope'); };
-  for (const n of [2, 3]) $('ep' + n).onclick = () => { audioOn(); if (SHOW.open >= n) return openEp(n); sfx('nope'); $('ep' + n).querySelector('small').textContent = `Locked. Finish ${n === 2 ? 'Exit 0' : 'Many hands'} first`; if (tapped !== n) { tapped = n; taps = 0; } if (++taps >= 7) { SHOW.open = n; SHOW.fresh = n; taps = 0; saveShow(); sfx('ding'); menu(); } };
+    ['3', 'Small print', SHOW.open > 2 ? saved(3) ? 'Carry on' : SHOW.ends3?.length ? `${SHOW.ends3.length} of 4 endings` : 'New episode' : 'Finish Many hands to unlock'], ['4', 'Moral support', SHOW.open > 3 ? saved(4) ? 'Carry on' : SHOW.ends4?.length ? `${SHOW.ends4.length} of 4 endings` : 'New episode' : 'Finish Small print to unlock']];
+  $('eps').innerHTML = ep.map(([n, t, s]) => { const lock = +n > SHOW.open; return `<button id="ep${n}" class="${lock ? 'lock' : ''}${SHOW.fresh === +n && !lock ? ' fresh' : ''}" ${lock ? 'aria-disabled="true"' : ''}><b>${n}</b><span>${t}<small>${s}</small></span></button>`; }).join('');
+  $('ep1').onclick = () => { audioOn(); openEp(1); };
+  for (const n of [2, 3, 4]) $('ep' + n).onclick = () => { audioOn(); if (SHOW.open >= n) return openEp(n); sfx('nope'); $('ep' + n).querySelector('small').textContent = `Locked. Finish ${EPN[n - 1]} first`; if (tapped !== n) { tapped = n; taps = 0; } if (++taps >= 7) { SHOW.open = n; SHOW.fresh = n; taps = 0; saveShow(); sfx('ding'); menu(); } };
 }
 function openEp(n) { const s = saved(n); SHOW.fresh = 0; saveShow(); S = Object.assign(fresh(n), s || {}); begin(false); }
 function toMenu() { epoch++; S = fresh(1); settle(); titled = true; ended = false; $('title').hidden = false; hero.x = 660; menu(); music('stop'); draw(); bar(); moveCam(0, 660, true); }
