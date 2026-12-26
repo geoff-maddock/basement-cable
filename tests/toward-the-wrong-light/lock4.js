@@ -1,0 +1,6 @@
+// episode four's lock, opening, saving mid-way, picking up again: node lock4.js
+const {open}=require('./look.js');(async()=>{const {p,errs,close}=await open({width:360,height:640},8344);await p.evaluate(()=>{OPT.theme=false;writeLS('wrong-light-opts',OPT)});await p.screenshot({path:'out/q4-menu.jpg',type:'jpeg'});
+const txt=()=>p.evaluate(()=>$('ep4').innerText.replace(/\n/g,' '));const a=await txt();const box=await p.evaluate(()=>['ep1','ep4','tmenu'].map(i=>{const r=$(i).getBoundingClientRect(),s=$('stage').getBoundingClientRect();return [r.top>=s.top,r.bottom<=s.bottom]}).join());
+for(let i=0;i<6;i++)await p.click('#ep4',{force:true});const mid=await p.evaluate(()=>SHOW.open);await p.click('#ep4',{force:true});const b=await p.evaluate(()=>SHOW.open);await p.waitForTimeout(800);await p.reload();await p.waitForTimeout(1500);const c=await txt();
+await p.click('#ep4',{force:true});await p.waitForTimeout(800);await p.evaluate(()=>GAME.hold(true));const s1=await p.evaluate(()=>[S.ep,GAME.busy].join());await p.evaluate(()=>GAME.hold(false));
+await p.evaluate(()=>{SHOW.last3='bill-tear'});await p.reload();await p.waitForTimeout(1500);console.log('locked:',a,'| in view',box,'| after 6',mid,'after 7',b,'| reload:',c,'| start',s1,'| later:',await txt(),errs);await close()})()

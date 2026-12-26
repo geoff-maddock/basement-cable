@@ -1,0 +1,8 @@
+{
+  "name": "toward-the-wrong-light-tests",
+  "private": true,
+  "scripts": {
+    "test": "node saves.js && node lock2.js && node lock4.js && node episode1.js ep1 1280 720 8411 && node episode2.js ep2 390 780 8412 low bright && node episode3.js ep3 1280 720 8413 bear sign && node episode4.js ep4 390 780 8414 sit go"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
