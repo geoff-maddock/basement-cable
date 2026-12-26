@@ -268,6 +268,7 @@ N: From above, a PIANO agrees sadly.
 O: The man in the wall has moved.`, `B: If there's no upstairs, where does she put the washing?
 f: I just leave it on the bottom step. It goes.
 B: It GOES?`],
+  'stairs.wait': [`c: Not YET, big guy. Nobody goes up those till the last part of the show.`, `c: Those are for LATER. We've got a scene to do first.`],
   'stairs.take': [`O: You have been up to something.
 N: They have. It is what they are up to that nobody says.`],
   'stairs.use': [`N: He hugs the stairs, one at a time. The third one creaks. It has not been held since the carpet.`],
@@ -629,6 +630,8 @@ N: The CAN is empty. It holds a little of the sound, the way they do.`],
 m: Oh! I remember THEM.
 N: She listens until the very last one has stopped.
 N: The CAN is empty. It holds a little of the sound, the way they do.`],
+  'tin.early': [`N: It is an empty can. The {target} has enough of those.
+B: Hang on to that, Osgood. It's for later. There's nothing to do with it yet.`],
   'tin>*': [`N: It is an empty can. The {target} has enough of those. It wants a bit of STRING.
 B: A LOOSE END would do it.`],
   'end>*': [`O: I am at a loose end.
