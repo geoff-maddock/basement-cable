@@ -19,6 +19,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 06 | [Brimstone Diamond](https://geoffreymaddock.com/games/brimstone-diamond.html) | Monster-league baseball |
 | 07 | [Terra Chimera](https://geoffreymaddock.com/games/terra-chimera.html) | Monster-splicing RPG |
 | 08 | [Toward the Wrong Light](https://geoff-maddock.github.io/basement-cable/games/toward-the-wrong-light/) | Dark point and click comedy |
+| 09 | [Final Frontier](https://geoff-maddock.github.io/basement-cable/games/final-frontier/) | Starship story game |
 | 20 | [critter.rave](https://geoffreymaddock.com/visualizers/critter-rave.html) | ASCII warehouse party |
 | 21 | [Illusions](https://geoffreymaddock.com/visualizers/illusions.html) | 24 mixes, 24 visualizers |
 | 22 | [Breakcore / Hardsound](https://geoffreymaddock.com/visualizers/breakcore-hardsound.html) | 12 mixes, 12 visualizers |
@@ -28,7 +29,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 41 | [Plate](https://geoffreymaddock.com/tools/plate.html) | Flyer and video maker |
 | 42 | [Gradient Forms](https://geoff-maddock.github.io/gradient-forms/) | Looping visuals studio |
 
-The Mailman and Toward the Wrong Light are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
+The Mailman, Toward the Wrong Light and Final Frontier are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
 
 ## Run it yourself
 

@@ -94,6 +94,18 @@ const channelGroups = [
           'Toward the Wrong Light: a purple moth-headed guru with an antler, a lobster claw and an odd pair of legs reaches for a street lamp, holding a lantern that looks fed up',
         isNew: true,
       },
+      {
+        number: 9,
+        title: 'Final Frontier',
+        kind: 'Starship story game',
+        blurb:
+          'Captain the starship Larkspur, one choice at a time. Three episodes and a finale, fully voiced, with no timers and no way to lose.',
+        href: 'games/final-frontier/index.html',
+        cover: 'covers/final-frontier.jpg',
+        coverAlt:
+          'Final Frontier: the cream and violet starship Larkspur flies over a blue planet behind four of her officers and a rival commander with blue skin',
+        isNew: true,
+      },
     ],
   },
   {

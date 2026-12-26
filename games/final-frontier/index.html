@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Final Frontier</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A story game in space, with no timers and no way to lose. Captain the starship Larkspur through three episodes and a finale, one choice at a time.">
+<meta name="theme-color" content="#04161d">
+<link rel="canonical" href="https://geoff-maddock.github.io/basement-cable/games/final-frontier/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Final Frontier: voyages of the starship Larkspur">
+<meta property="og:description" content="A story game in space, with no timers and no way to lose. Captain the starship Larkspur through three episodes and a finale, one choice at a time.">
+<meta property="og:url" content="https://geoff-maddock.github.io/basement-cable/games/final-frontier/">
+<meta property="og:image" content="https://geoff-maddock.github.io/basement-cable/covers/final-frontier.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Final Frontier: the cream and violet starship Larkspur flies over a blue planet behind four of her officers and a rival commander with blue skin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="view"><canvas id="space"></canvas><div id="scene"></div><div id="cast"></div><div id="call" hidden></div><div id="fx"></div><i class="glass"></i></div>
+<div id="ship">
+<header id="top"><span id="tShip"><i class="mk"></i><b>Larkspur</b><small id="tCap"></small></span><span id="tGoal"></span><span id="tWhere"></span></header>
+<div id="gap"><div id="toast" role="status"></div></div>
+<main id="desk"><section id="panel" aria-live="polite"></section></main>
+<nav id="bar"><button id="bBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5L7 12L14 19M7 12H20"/></svg>Go back</button><button id="bSay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4ZM16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5"/></svg>Say it again</button><button id="bItems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H20V20H4ZM9 9V6Q12 3 15 6V9M4 14H20"/></svg>Items</button><button id="bLog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V21H6ZM9.5 8H14.5M9.5 12H14.5"/></svg>Captain’s log</button><button id="bCodex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 3 5V19Q8 17 12 20Q16 17 21 19V5Q16 3 12 6V20"/></svg>Encyclopedia</button><button id="bSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H12M17 7H20M4 17H7M12 17H20M14.5 4.5V9.5M9.5 14.5V19.5"/></svg>Settings</button></nav>
+</div>
+<div id="sheet" role="dialog" aria-modal="true" hidden></div>
+<!--ALLVOICES-->
+<script src="story.js"></script>
+<script src="logo.js"></script>
+<script src="pix.js"></script>
+<script src="sky.js"></script>
+<script src="art.js"></script>
+<script src="map.js"></script>
+<script src="sound.js"></script>
+<script src="intro.js"></script>
+<script src="game.js"></script>
+</body></html>
