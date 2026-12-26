@@ -99,7 +99,7 @@ const channelGroups = [
         title: 'Final Frontier',
         kind: 'Starship story game',
         blurb:
-          'Captain the starship Larkspur, one choice at a time. Three episodes and a finale, fully voiced, with no timers and no way to lose.',
+          'Captain the starship Larkspur, one choice at a time. Fully voiced, with three difficulty levels, no timers and no way to lose.',
         href: 'games/final-frontier/index.html',
         cover: 'covers/final-frontier.jpg',
         coverAlt:
