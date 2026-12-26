@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const dir=path.join(__dirname,'../../games/toward-the-wrong-light'),out=path.join(__dirname,'out'),T={'.html':'text/html','.js':'text/javascript','.svg':'image/svg+xml'};
+fs.mkdirSync(out,{recursive:true});process.chdir(__dirname);
+exports.open=async(vp,port)=>{const s=http.createServer((q,r)=>{const f=path.join(dir,q.url==='/'?'index.html':q.url.split('?')[0]);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'text/plain'});r.end(d)})}).listen(port);
+const b=await chromium.launch();const p=await(await b.newContext({viewport:vp})).newPage(),errs=[];p.on('pageerror',e=>errs.push(String(e.stack||e).slice(0,400)));p.on('console',m=>m.type()==='error'&&errs.push(m.text().slice(0,200)));await p.goto(`http://localhost:${port}/`);await p.waitForFunction(()=>window.GAME&&document.querySelector('#hud').className,null,{timeout:15000});await p.waitForTimeout(500);return{b,p,errs,close:async()=>{await b.close();s.close()}}};
