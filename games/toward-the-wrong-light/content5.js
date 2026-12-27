@@ -25,7 +25,7 @@ Object.assign(LEDGER, { cue: ['The Cue Ball', 'Feels things, now, without being 
 Object.assign(SUBPLOTS, { fine: ['Bev', 'Fine, a fine, FIN'], can: ['The fourth wall', 'Said he cannot. Was sent one'], piano: ['The sad piano', 'Somebody asked who was playing'] });
 SHOWWORDS.ep[4] = 'Episode four: Moral support';
 CREDITS[4] = [['Osgood Flicker', 'Himself. He is told it was about him'], ['Bev', 'Fine'], ['Farrah Wells', 'Herself, deeply'], ['Owen Wells', 'Money, by now'], ['Mae Wells', 'Upstairs'], ['The fourth wall', 'Walter Wells'], ['The Cue Ball', 'On time'], ['Viewer Discretion', 'Was advised'], ['Shady', 'By appointment'], ['Lord Nose', 'Who?'], ['Lord Elpus', 'Us all'], ['The Hotline', 'Do not touch the handle'], ['Sad piano', 'Mae Wells'], ['Studio audience', 'Weather'], ["Osgood's gut", 'Has learned nothing, and is hungry']];
-CREDITS.promo[3] = ['Coming up', 'Moral support', 'A very special episode']; CREDITS.promo[4] = ['Coming up', 'Another one', 'It is still being written'];
+CREDITS.promo[3] = ['Coming up', 'Moral support', 'A very special episode']; CREDITS.promo[4] = ['Coming up', 'Train of thought', 'Now with sides'];
 const ENDINGS4 = { 'sit-stay': 'Behind closed walls', 'sit-go': 'Lights out', 'fix-stay': 'Light through the cracks', 'fix-go': 'Very bright, very special' };
 
 /* ---- what Osgood says he has learned. You pick; he means every one of them ---- */
