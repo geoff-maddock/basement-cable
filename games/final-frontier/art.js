@@ -6,9 +6,9 @@ window.ART=(()=>{const A={},pix=k=>PIX[k]||'';
  // Faces: a and b are the resting face with the mouth shut and open, d and e the same with a smile, f and g worried
  const FACE=['ab','de','fg'],face2=(w,m)=>{const f=pix('p_'+who(w)+'_'+FACE[m||0][0])?FACE[m||0]:'ab';return[...f].map(k=>pix('p_'+who(w)+'_'+k))};
  // Where the eyes end, in percent from the top, so that a blink moves only the eyes
- const EYES={DUNN:33,JOSIE:33,PELL:34,WREN:35,HASK:40,MIRI:40,SOOL:42,QUILL:43,TALLOW:43,OLLO:44,SARN:40,CRAKE:42,OMM:42,OSH:46,PORT:100,GLASS:100,KEEPER:100,SISTER:100,WICK:100};
+ const EYES={DUNN:33,JOSIE:36,PELL:36,WREN:35,HASK:41,MIRI:41,SOOL:41,QUILL:41,TALLOW:40,OLLO:46,SARN:36,CRAKE:38,OMM:36,OSH:41,PORT:100,GLASS:100,KEEPER:100,SISTER:100,WICK:100};
  A.mood=(e,m)=>{const[a,b]=face2(e.dataset.w,m),i=e.querySelectorAll('img');if(i[0].getAttribute('src')!==a){i[0].src=a;i[1].src=b}};
- A.person=(w,c='',m=0)=>`<div class="man ${c}" data-w="${w}" style="--eye:${100-(EYES[w]||36)}%"><img alt="" src="${face2(w,m)[0]}"><img alt="" class="b" src="${face2(w,m)[1]}">${pix('p_'+who(w)+'_c')?`<img alt="" class="c" src="${pix('p_'+who(w)+'_c')}">`:''}</div>`;
+ A.person=(w,c='',m=0)=>`<div class="man ${c}" data-w="${w}" style="--eye:${100-(EYES[w]||37)}%"><img alt="" src="${face2(w,m)[0]}"><img alt="" class="b" src="${face2(w,m)[1]}">${pix('p_'+who(w)+'_c')?`<img alt="" class="c" src="${pix('p_'+who(w)+'_c')}">`:''}</div>`;
  A.item=k=>`<img class="it" alt="" src="${pix('i_'+k)}">`;
  // Rooms you can stand in, and what they are called
  const ROOMS=A.ROOMS={bridge:'Bridge',garden:'Engineering',galley:'Galley',starlab:'Star lab',bay:'Shuttle bay',cabin:'Captain’s cabin',lookout:'Lookout deck',beam:'Transporter room',cockpit:'Shuttlecraft Nansen',inside:'Inside the Keeper',market:'Candlewick market',hall:'The auction hall',dock:'Candlewick harbor',hasker:'The Ninth Winter',quillroom:'The Magpie',erebusroom:'The Erebus',choirhall:'The choir ship',tamsin:'Tamsin',thaw:'Tamsin',space:'Outside',forest:'The glass forest',court:'The court of Ommerin',harbor:'The harbor office',oruroom:'The Third Try',crakeroom:'The Second Helping'};
