@@ -25,12 +25,11 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 22 | [Breakcore / Hardsound](https://geoffreymaddock.com/visualizers/breakcore-hardsound.html) | 12 mixes, 12 visualizers |
 | 23 | [Electro / Techno / Italo / EBM](https://geoffreymaddock.com/visualizers/electro-techno-italo-ebm.html) | 11 mixes, 11 visualizers |
 | 24 | [Stackin Paper](https://geoffreymaddock.com/visualizers/stackin-paper.html) | 8 mixes, 8 visualizers |
-| 25 | [Sound totem](https://geoff-maddock.github.io/gradient-forms/#j1.eyJzIjoidG90ZW0ifQ) | Sound-reactive sculpture |
 | 40 | [Pulse Grid Rytm](https://geoffreymaddock.com/drum-machine/pulse-grid-rytm.html) | Drum machine |
 | 41 | [Plate](https://geoffreymaddock.com/tools/plate.html) | Flyer and video maker |
 | 42 | [Gradient Forms](https://geoff-maddock.github.io/gradient-forms/) | Looping visuals studio |
 
-The Mailman, Toward the Wrong Light and Final Frontier are in this repo. The other channels are links to where each one already lives (Sound totem opens inside Gradient Forms), so there is one copy to update and saved games carry on.
+The Mailman, Toward the Wrong Light and Final Frontier are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
 
 ## Run it yourself
 
