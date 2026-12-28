@@ -21905,6 +21905,16 @@ window.STORY={
 "w": "N",
 "t": "There isn't a light left on the chart that we haven't been to. The Larkspur is on her way home, and she's taking the long way.",
 "v": "85d55537"
+},
+"saved_q": {
+"w": "N",
+"t": "Your game is saved. You can go to the title page, or go back to the story.",
+"v": "c365370a"
+},
+"saves_q": {
+"w": "N",
+"t": "These are your saved games. Choose one to carry on from there.",
+"v": "8c314c96"
 }
 },
 "nv": 35,

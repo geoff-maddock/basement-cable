@@ -259,3 +259,6 @@ h3{font-size:1em;margin:0 0 6px;color:var(--butter)}.filehead{display:flex;gap:2
 @media(max-width:700px){.opt.card{padding-left:6px}.chart{aspect-ratio:4/5;max-height:none;max-width:none}.chart .me{width:24%}.chart svg{display:none}.spot span{max-width:7.5em}.dials{gap:8px 18px}.chain{height:330px}.hill{font-size:.66em}.keys{grid-template-columns:1fr 1fr}.wire{grid-template-columns:18px repeat(var(--w),minmax(0,1fr)) 18px;gap:3px}.tile{min-height:0}}
 /* A red alert. It swells slowly, and it never flashes */
 #view::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;box-shadow:inset 0 0 90px 24px #ff3a22}#view.alert::after{opacity:.75;animation:alrt 3.4s ease-in-out infinite}@keyframes alrt{50%{opacity:.4}}:root[data-still] #view.alert::after{animation:none}
+
+.saves{display:grid;gap:12px;text-align:left}.saves>div{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch}.saves .opt{margin:0}#sheet .opt.mid{margin-top:8px}
+@media(min-width:701px){#bar button{flex:1 1 auto;font-size:min(clamp(15px,calc(max(var(--fs),23px)*.76*var(--bf)),25px),1.68vw)}}

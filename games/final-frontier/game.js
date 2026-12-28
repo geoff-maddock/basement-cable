@@ -322,7 +322,7 @@ function title(bye){hush();{const k=s;s=null;pic='';scene('title');s=k}SOUND.moo
  panel(`<h1 class="logo">${LOGO}</h1><p>${bye?'Your place is saved. See you soon, '+esc(cap())+'.':on?`Welcome back, ${esc(cap())}.<br>${esc(epFull(eps.indexOf(e)+1))}`:'You are the captain. Take all the time you need.'}</p>`,1);
  if(!on&&!over1()&&INTRO.load&&root.dataset.still==null)setTimeout(()=>INTRO.load('a'),1200);   // a new captain sees the opening soon
  nextBtn(on?'Continue':over1()?'Choose a season':'Start the story',()=>{if(on)return resume();if(over1())return seasons();naming(()=>levels(opening(()=>{s=fresh();show()})))});
- const r=document.createElement('div');r.className='row';r.innerHTML=(over1()?on?'<button class="plain" id="pick">Seasons</button>':'':reached(2)?'<button class="plain" id="pick">Go to a chapter</button>':'')+'<button class="plain" id="replay">Watch the opening</button><button class="plain" id="tset">Settings</button>';$('panel').append(r);press($('tset'),settings);$('pick')&&press($('pick'),over1()?seasons:choose);press($('replay'),opening(()=>title(bye)));
+ const r=document.createElement('div');r.className='row';r.innerHTML=(over1()?on?'<button class="plain" id="pick">Seasons</button>':'':reached(2)?'<button class="plain" id="pick">Go to a chapter</button>':'')+(saves().length?'<button class="plain" id="saved">Saved games</button>':'')+'<button class="plain" id="replay">Watch the opening</button><button class="plain" id="tset">Settings</button>';$('panel').append(r);press($('tset'),settings);$('saved')&&press($('saved'),savedGames);$('pick')&&press($('pick'),over1()?seasons:choose);press($('replay'),opening(()=>title(bye)));
  // A way in for testers: seven clicks on the first line open season two
  let taps=0;const q=$('panel').querySelector('p,h2');if(q)q.onclick=()=>{if(++taps===7)seasonTwo()}}
 const NAME='<input id="cname" type="text" maxlength="18" autocomplete="off" spellcheck="false" aria-label="Your name">',keepName=v=>{opt.name=v.replace(/^\s*captain\s+/i,'').replace(/[\[\]<>]/g,'').trim().slice(0,18);store.set('merrow-settings',opt);status()};
@@ -331,8 +331,22 @@ function naming(then){panel(`<h2>What’s your name, Captain?</h2><p>The crew wi
 const LV=[['Easy','Just the story. You make the choices.','lv_0'],['Medium','The story, and some puzzles.','lv_1'],['Hard','The story, harder puzzles, and more of them. You’ll use what you carry.','lv_2']];
 function levels(then){panel(`<h2>How would you like to play?</h2><div class="opts">${LV.map(l=>`<button class="opt">${l[0]}<small>${l[1]}</small></button>`).join('')}</div><p class="or">Nothing is timed, and you can’t lose. You can change this in the settings.</p>`,1);
  const b=[...$('panel').querySelectorAll('.opt')];b.forEach((e,k)=>press(e,()=>{opt.lvl=k;store.set('merrow-settings',opt);then()}));say([{v:ex.lv_q.v},...LV.map((l,k)=>({v:ex[l[2]].v,el:b[k]}))])}
-const lose1=(t,go)=>{if(!going())return go();panel(`<h2>${t}</h2><p>You will lose your place in ${esc(eps[ep(ch())-1].t)}.</p>`,1);nextBtn('No, keep my place',()=>title());const y=document.createElement('div');y.className='row';y.innerHTML='<button class="plain" id="yes">Yes, start it</button>';$('panel').append(y);press($('yes'),go)};
+const lose1=(t,go,yes='Yes, start it')=>{if(!going()||kept())return go();panel(`<h2>${t}</h2><p>You will lose your place in ${esc(eps[ep(ch())-1].t)}.</p>`,1);nextBtn('No, keep my place',()=>title());wide('Save my place first, then go',()=>keep()?go():noRoom(()=>lose1(t,go,yes)));const y=document.createElement('div');y.className='row';y.innerHTML='<button class="plain" id="yes">'+yes+'</button>';$('panel').append(y);press($('yes'),go)};
 const backRow=f=>{const r=document.createElement('div');r.className='row';r.innerHTML='<button class="plain">Back</button>';$('panel').append(r);press(r.firstChild,f)};
+// Saved games. The game always remembers one place by itself; these are the places he chose to keep, newest first.
+const SLOTS=20,saves=()=>store.get('merrow-saves',[]),same=(a,b)=>JSON.stringify([a.n,a.i,a.v,a.done,a.gift,a.deep])===JSON.stringify([b.n,b.i,b.v,b.done,b.gift,b.deep]),kept=()=>saves().some(x=>same(x.s,s));
+// Keeps this place, and says whether that worked: a browser can be full, or told not to store anything
+const keep=()=>{save();const t=Date.now(),one=JSON.parse(JSON.stringify(s));one.hist=one.hist.slice(-12);store.set('merrow-saves',[{t,s:one},...saves().filter(x=>!same(x.s,s))].slice(0,SLOTS));return saves()[0]?.t===t};
+const placeOf=x=>{const c=chs[nodes[x.n].ch-1],e=eps[c.ep-1];return[epFull(c.ep),c.t===e.t?'':(c.n?'Chapter '+c.n+': ':'')+c.t]},when=t=>new Date(t).toLocaleString([],{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+const noRoom=f=>{panel('<h2>That didn’t work</h2><p>This browser wouldn’t store the game. It may be full, or in a private window. Deleting an old saved game can help.</p>',1);nextBtn('Go back',f)};
+function savedGames(){const L=saves().filter(x=>nodes[x.s?.n]);if(!L.length)return title();
+ panel(`<h2>Saved games</h2><div class="saves">${L.map(x=>{const[a,b]=placeOf(x.s);return`<div><button class="opt">${esc(a)}<small>${b?esc(b)+'<br>':''}${esc(when(x.t))}</small></button><button class="plain" aria-label="Delete the saved game from ${esc(when(x.t))}">Delete</button></div>`}).join('')}</div>`,1);
+ $('panel').querySelectorAll('.saves>div').forEach((e,k)=>{press(e.firstChild,()=>lose1('Open this saved game?',()=>{s=JSON.parse(JSON.stringify(L[k].s));got=[];save();resume()},'Yes, open it'));
+  press(e.lastChild,()=>{panel(`<h2>Delete this saved game?</h2><p>${placeOf(L[k].s).filter(Boolean).map(esc).join('<br>')}<br>${esc(when(L[k].t))}</p>`,1);nextBtn('No, keep it',savedGames);const y=document.createElement('div');y.className='row';y.innerHTML='<button class="plain">Yes, delete it</button>';$('panel').append(y);press(y.firstChild,()=>{store.set('merrow-saves',saves().filter(x=>x.t!==L[k].t));savedGames()})})});
+ backRow(()=>title());say([{v:ex.saves_q.v}])}
+// The Save button at the bottom of the screen
+function saveSheet(){const ok=keep();sheet(ok?`<h2>Your game is saved</h2><p>${placeOf(s).filter(Boolean).map(esc).join('<br>')}</p><p>You’ll find it under Saved games on the title page.</p>`:'<h2>That didn’t work</h2><p>This browser wouldn’t store the game. It may be full, or in a private window.</p>',()=>{
+  const b=document.createElement('button');b.className='opt mid';b.textContent='Go to the title page';b.onclick=()=>{$('sheet').hidden=true;SOUND.fx('tap');title(ok)};$('sheet').querySelector('.next').before(b)});if(ok)say([{v:ex.saved_q.v}],0)}
 // The seasons appear on the first page once the first finale has been finished
 function seasons(){panel(`<h2>Choose a season</h2><div class="opts"><button class="opt">Season one: The Keeper of Merrow<small>✓ Finished. Play any part of it again.</small></button><button class="opt">Season two: ${esc(eps[S2-1].t)}<small>${ends.some(x=>eps.at(-1).ends.some(y=>y[0]===x))?'✓ Finished. Play it again.':seen.has('ch:21')?'Under way':'New'}</small></button></div>`,1);
  const b=$('panel').querySelectorAll('.opt');press(b[0],choose);press(b[1],seasonTwo);backRow(()=>title())}
@@ -404,7 +418,7 @@ function settings(){sheet('<h2>Settings</h2><label class="set name"><b>Captain</
  if(document.body.classList.contains('title'))$('sheet').querySelector('.next').textContent='Done'}
 
 press($('bBack'),()=>{if(!s.hist.length)return title();const h=s.hist;s=unsnap(h.pop(),{five:s.five,hist:h});got=[];show()});
-press($('bSay'),()=>say(lastSay));press($('bLog'),()=>sofar());press($('bItems'),()=>bag());press($('bCodex'),()=>codex());press($('bSet'),settings);
+press($('bSay'),()=>say(lastSay));press($('bLog'),()=>sofar());press($('bItems'),()=>bag());press($('bCodex'),()=>codex());press($('bSave'),saveSheet);press($('bSet'),settings);
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||document.body.classList.contains('film'))return;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat&&e.key!=='Tab'){if(e.repeat&&(e.key===' '||e.key==='Enter'))e.preventDefault();return}
  if(!$('sheet').hidden){if(e.key==='Escape')[...$('sheet').querySelectorAll('.next')].pop().click();return}
  const o=[...$('panel').querySelectorAll('.opt:not(:disabled),.room')];if(/^[1-9]$/.test(e.key))$('panel').querySelectorAll('.opt,.room')[e.key-1]?.click();
