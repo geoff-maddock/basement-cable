@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Time Quest: The Missing Hour</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A comedy point and click adventure about a clock setter who is always late, a stolen hour, and six people who shouldn't have had ten extra minutes.">
+<meta name="theme-color" content="#0f1226">
+<link rel="canonical" href="https://geoff-maddock.github.io/basement-cable/games/time-quest/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time Quest: The Missing Hour">
+<meta property="og:description" content="A comedy point and click adventure about a clock setter who is always late, a stolen hour, and six people who shouldn't have had ten extra minutes.">
+<meta property="og:url" content="https://geoff-maddock.github.io/basement-cable/games/time-quest/">
+<meta property="og:image" content="https://geoff-maddock.github.io/basement-cable/covers/time-quest.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Time Quest, The Missing Hour: a red-haired clock keeper hurries along with a wrapped present in front of a giant clock, with doors to other centuries floating around it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@500;600;700;800&family=Press+Start+2P&family=UnifrakturMaguntia&family=IM+Fell+English+SC&family=Rye&display=swap">
+<style>
+:root{--ink:#1b1d33;--cream:#f8efd8;--blue:#26407a;--red:#c8452f;--gold:#f0b63c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0f1226;color:var(--ink);overflow:hidden;font-family:Figtree,"Gill Sans","Trebuchet MS",sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+#stage{--u:calc(var(--sw,1280px)/1280);position:fixed;left:50%;top:50%;width:var(--sw,1280px);height:var(--sh,720px);transform:translate(-50%,-50%);overflow:hidden;background:#0f1226;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:absolute;inset:0;pointer-events:none;font-size:max(13px,calc(20*var(--u)))}
+#ui button{font:inherit;color:inherit;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0}
+#ui button:focus-visible{outline:max(2px,calc(3*var(--u))) solid #fff;outline-offset:2px}
+#bar{position:absolute;left:0;right:0;top:0;height:max(32px,calc(46*var(--u)));background:var(--cream);border-bottom:max(2px,calc(3*var(--u))) solid var(--ink);display:flex;align-items:center;gap:calc(14*var(--u));padding:0 calc(10*var(--u)) 0 calc(16*var(--u));font-weight:700;font-size:max(12px,calc(18*var(--u)));white-space:nowrap}
+#where{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#mins{font-variant-numeric:tabular-nums}
+#mins i{display:inline-block;font-style:normal;width:calc(150*var(--u));height:calc(16*var(--u));border:max(1.5px,calc(2*var(--u))) solid var(--ink);border-radius:99px;vertical-align:-10%;margin-left:.5em;background:linear-gradient(90deg,var(--red) var(--p,0%),#fff var(--p,0%))}
+#bar button{height:max(26px,calc(34*var(--u)));padding:0 calc(12*var(--u));border-radius:calc(5*var(--u))}
+#bar button:hover,#bar button[aria-pressed=true]{background:var(--gold)}
+#verbs{position:absolute;left:calc(12*var(--u));bottom:calc(10*var(--u));display:flex;gap:calc(5*var(--u))}
+#verbs button,#ui #rew{background:var(--cream);border:max(1.5px,calc(3*var(--u))) solid var(--ink);border-radius:calc(9*var(--u));width:max(42px,calc(66*var(--u)));height:max(42px,calc(66*var(--u)));font-size:max(10px,calc(14*var(--u)));font-weight:800;line-height:1}
+#verbs svg,#rew svg{display:block;width:56%;height:52%;margin:0 auto calc(2*var(--u));pointer-events:none}
+#verbs button[aria-pressed=true]{background:var(--gold)}#verbs button:hover,#rew:hover{filter:brightness(1.06)}
+#ui #rew{position:absolute;right:calc(12*var(--u));bottom:calc(10*var(--u));background:#bfe0e6;width:max(52px,calc(80*var(--u)))}
+#ui #rew.glow{animation:gl 1.1s infinite alternate}@keyframes gl{to{background:var(--gold)}}
+#tray{--l:max(142px,calc(232*var(--u)));--r:max(64px,calc(106*var(--u)));position:absolute;left:calc((100% + var(--l) - var(--r))/2);bottom:calc(8*var(--u));transform:translateX(-50%);display:flex;gap:calc(4*var(--u));padding:calc(6*var(--u));background:var(--cream);border:max(1.5px,calc(3*var(--u))) solid var(--ink);border-radius:calc(10*var(--u));width:max-content;max-width:calc(100% - var(--l) - var(--r));overflow:hidden}
+#tray:empty{display:none}
+#tray button{flex:0 1 max(34px,calc(60*var(--u)));min-width:0;height:max(32px,calc(54*var(--u)));border-radius:calc(6*var(--u))}
+#tray button:hover{background:#ecdcb4}#tray button.on{background:var(--gold)}
+#tray canvas{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+#label{position:absolute;left:0;top:0;padding:calc(4*var(--u)) calc(12*var(--u));background:var(--ink);color:var(--cream);border-radius:calc(5*var(--u));font-weight:600;font-size:max(12px,calc(19*var(--u)));white-space:nowrap;opacity:0}
+#talk{position:absolute;width:max-content;max-width:calc(500*var(--u));padding:calc(12*var(--u)) calc(20*var(--u)) calc(14*var(--u));background:#fffdf5;border:max(1.5px,calc(3*var(--u))) solid var(--ink);border-radius:calc(14*var(--u));transform:translate(-50%,-100%);box-shadow:0 calc(5*var(--u)) 0 rgba(15,18,38,.35)}
+#talk::after{content:"";position:absolute;left:calc(50% + var(--tail,0px));bottom:calc(-12*var(--u));width:calc(18*var(--u));height:calc(18*var(--u));background:inherit;border:inherit;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
+#talk b{display:block;font:400 max(12px,calc(16*var(--u)))/1.1 "Alfa Slab One",Rockwell,serif;color:var(--who,#26407a)}
+#talk p{font-size:max(13px,calc(22*var(--u)));line-height:1.28;font-weight:500;margin-top:calc(3*var(--u));text-wrap:pretty}
+#talk p i{font-style:normal;opacity:0}#talk p i.v{opacity:1}
+#talk.nar{background:var(--blue);color:#fff;border-color:#fff;outline:max(1.5px,calc(3*var(--u))) solid var(--ink);border-radius:calc(4*var(--u));max-width:calc(820*var(--u))}
+#talk.nar::after{display:none}#talk.nar b{color:var(--gold)}
+#choices{position:absolute;left:50%;bottom:calc(20*var(--u));transform:translateX(-50%);width:calc(820*var(--u));display:grid;gap:calc(7*var(--u))}
+#choices button{text-align:left;background:var(--cream);border:max(1.5px,calc(3*var(--u))) solid var(--ink);border-radius:calc(10*var(--u));padding:calc(9*var(--u)) calc(18*var(--u));font-size:max(13px,calc(21*var(--u)));font-weight:600;line-height:1.2;box-shadow:0 calc(3*var(--u)) 0 rgba(15,18,38,.4)}
+#choices button:hover,#choices button:focus-visible{background:var(--gold)}
+#toast{position:absolute;left:50%;top:calc(66*var(--u));transform:translate(-50%,-30%);background:var(--ink);color:var(--cream);border-radius:calc(8*var(--u));padding:calc(10*var(--u)) calc(24*var(--u));font-weight:600;opacity:0;transition:.3s;text-align:center;max-width:80%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#title{position:absolute;left:calc(64*var(--u));top:calc(66*var(--u));width:calc(680*var(--u))}
+#title h1{font:400 calc(124*var(--u))/.88 "Alfa Slab One",Rockwell,serif;color:var(--gold);text-shadow:0 calc(6*var(--u)) 0 #0f1226}
+#title h1 small{display:block;font-size:calc(43*var(--u));color:#fff;line-height:1.3;margin-top:calc(12*var(--u))}
+#title p{font-weight:600;font-size:max(13px,calc(22*var(--u)));line-height:1.35;margin:calc(16*var(--u)) 0 calc(22*var(--u));color:#e8ecff;max-width:calc(470*var(--u))}
+.go{display:flex;flex-wrap:wrap;gap:calc(12*var(--u))}
+#ui .go button,#ui #skip{background:var(--gold);border:max(2px,calc(3*var(--u))) solid var(--ink);border-radius:calc(8*var(--u));padding:calc(11*var(--u)) calc(24*var(--u));font-weight:800;font-size:max(14px,calc(22*var(--u)));box-shadow:0 calc(5*var(--u)) 0 var(--ink)}
+#ui .go button.q{background:var(--cream)}
+#ui .go button:hover{filter:brightness(1.08)}#ui .go button:active{transform:translateY(calc(3*var(--u)));box-shadow:none}
+#card{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:rgba(15,18,38,.6)}
+#card>div{background:var(--cream);border:max(2px,calc(4*var(--u))) solid var(--ink);outline:max(2px,calc(4*var(--u))) solid var(--cream);border-radius:calc(6*var(--u));padding:calc(24*var(--u)) calc(36*var(--u));width:calc(720*var(--u));max-height:94%;overflow:auto;text-align:center}
+#card h2{font:400 calc(40*var(--u))/1.05 "Alfa Slab One",Rockwell,serif;color:var(--red);text-wrap:balance}
+#card p{font-size:max(13px,calc(21*var(--u)));line-height:1.4;margin:calc(12*var(--u)) 0;font-weight:500;text-wrap:pretty}
+#card .go{justify-content:center;margin-top:calc(16*var(--u))}
+#card ul{list-style:none;padding:0;text-align:left;font-size:max(13px,calc(20*var(--u)));line-height:1.4;font-weight:600}
+#card li{padding:calc(3*var(--u)) 0 calc(3*var(--u)) 1.5em;position:relative}#card li::before{content:"";position:absolute;left:0;top:.55em;width:.7em;height:.7em;border:2px solid var(--ink);border-radius:50%}
+#card .so{text-align:left;font-size:max(13px,calc(19*var(--u)));margin:calc(10*var(--u)) 0}#card .go{position:sticky;bottom:calc(-24*var(--u));background:var(--cream);padding:calc(10*var(--u)) 0 calc(14*var(--u));margin-bottom:calc(-14*var(--u))}#card .why{font-weight:500}#card .hint{font-weight:500;color:#8a3a1c}#card li.done{opacity:.5}#card li.done::before{background:var(--ink)}
+#card canvas{display:block;margin:0 auto;max-width:100%}
+#card label{display:flex;gap:1em;align-items:center;justify-content:center;font-weight:600;margin:calc(12*var(--u)) 0}
+#card input[type=range]{accent-color:var(--red);width:50%;height:28px}
+#dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(8*var(--u));margin-top:calc(10*var(--u))}
+#dgrid span{display:grid;place-items:center;min-height:calc(74*var(--u));background:#ead9b0;border-radius:calc(5*var(--u));font-size:max(10px,calc(14*var(--u)));font-weight:700;line-height:1.15;padding:calc(5*var(--u))}
+#dgrid span.n{color:rgba(27,29,51,.4)}#dgrid span:not(.n){background:var(--ink);color:var(--cream)}
+#ui #skip{position:absolute;right:calc(16*var(--u));bottom:calc(14*var(--u));font-size:max(12px,calc(16*var(--u)));background:var(--cream);padding:calc(8*var(--u)) calc(16*var(--u));box-shadow:none}
+#pads{position:absolute;left:0;right:0;bottom:calc(16*var(--u));display:flex;justify-content:center;gap:calc(14*var(--u))}
+#ui #pads button{background:var(--cream);border:max(2px,calc(3*var(--u))) solid var(--ink);border-radius:calc(10*var(--u));padding:calc(12*var(--u)) calc(24*var(--u));font-weight:800;min-width:calc(170*var(--u));min-height:44px;touch-action:none}
+#ui #pads button:active{background:var(--gold)}
+#parser{position:absolute;left:calc(40*var(--u));right:calc(40*var(--u));bottom:calc(14*var(--u));pointer-events:auto;font-family:"Press Start 2P",monospace}
+#parser form{display:flex;align-items:center;background:#000;border:max(2px,calc(3*var(--u))) solid #fff;padding:calc(8*var(--u)) calc(14*var(--u));color:#fff;font-size:max(12px,calc(18*var(--u)))}
+#parser input{flex:1;min-width:0;background:none;border:0;outline:0;color:#ff5;font:inherit;font-size:max(16px,calc(18*var(--u)));text-transform:uppercase;margin-left:.5em}
+#words{display:flex;flex-wrap:wrap;gap:calc(5*var(--u));margin-bottom:calc(7*var(--u))}
+#ui #words button{background:#0000aa;color:#fff;border:max(1px,calc(2*var(--u))) solid #55f;padding:calc(7*var(--u)) calc(9*var(--u));font-size:max(9px,calc(12.5*var(--u)));line-height:1.2}
+#ui #words button.v{background:#a00;border-color:#f55}#ui #words button.x{background:#050;border-color:#5f5}
+#ui #words button:hover{filter:brightness(1.4)}
+#turn{display:none}
+@media (pointer:coarse){
+#ui .go button,#ui #skip,#choices button{min-height:44px}
+#tray button{flex-basis:max(40px,calc(60*var(--u)));height:max(40px,calc(54*var(--u)))}
+#ui #words button{min-height:32px}
+}
+@media (orientation:portrait) and (max-width:600px){#turn{display:block;position:fixed;left:0;right:0;bottom:12vh;text-align:center;color:var(--cream);font-weight:600;padding:0 24px}}
+@media (prefers-reduced-motion:reduce){#ui #rew.glow{animation:none;background:var(--gold)}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Time Quest, a point and click adventure">
+<canvas id="view"></canvas>
+<div id="ui">
+  <div id="bar" hidden><span id="where"></span><span id="mins"></span><button id="bSpots" title="Show everything you can click (H)">Spots</button><button id="bNotes" title="Notebook and hints (N)">Notebook</button><button id="bDeaths" title="Deaths you have found">Deaths</button><button id="bMenu" title="Sound, saves and help (Esc)">Menu</button></div>
+  <div id="verbs" hidden><button data-v="use" aria-pressed="true" title="Use, take and talk (1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 12V5a1.6 1.6 0 0 1 3.200 0v5V3.600a1.600 1.600 0 0 1 3.200 0V10V5.200a1.600 1.600 0 0 1 3.200 0V14c0 5-2.500 7-6 7s-4.600-1.700-7-6.500a1.500 1.500 0 0 1 2.600-1.500z"/></svg>Use</button><button data-v="look" aria-pressed="false" title="Look (2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.500 12S5.500 5 12 5s10.500 7 10.500 7-4 7-10.500 7S1.500 12 1.500 12z"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/></svg>Look</button><button data-v="taste" aria-pressed="false" title="Taste (3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8q10 6 20 0"/><path d="M7.500 10.500V16a4.500 4.500 0 0 0 9 0v-5.500" fill="#e58a95"/><path d="M12 12v4"/></svg>Taste</button></div>
+  <button id="rew" hidden title="Rewind this place ten minutes (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 4v5h5"/><path d="M4 9a9 9 0 1 1-1 5"/><path d="M12 8v5l3 2"/></svg>Rewind</button>
+  <div id="tray" hidden></div>
+  <div id="label" aria-hidden="true"></div>
+  <div id="talk" hidden aria-live="polite"><b></b><p></p></div>
+  <div id="choices" hidden></div>
+  <div id="toast" role="status"></div>
+  <div id="pads" hidden></div>
+  <div id="parser" hidden><div id="words"></div><form><span>&gt;</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></form></div>
+  <button id="skip" hidden>Skip this part</button>
+  <div id="title" hidden><h1>Time Quest<small>The Missing Hour</small></h1><p></p><div class="go"></div></div>
+  <div id="card" hidden><div></div></div>
+</div>
+</main>
+<div id="turn">Turn your phone sideways to play.</div>
+<script>
+'use strict';

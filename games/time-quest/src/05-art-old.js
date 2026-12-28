@@ -1,0 +1,106 @@
+/* things every era has: the door back, and the box that never moves */
+const vdoor = (c, x, y, k = 1) => at(c, x, y, c => { glow(c, 0, -120, 170, 'rgba(150,120,255,.55)'); R(c, -46, -236, 92, 236, '#3a2c86', 5); c.fillStyle = G(c, 0, -230, 0, 0, '#1a1450', '#6a55d0'); c.fillRect(-38, -228, 76, 228); for (let i = 0; i < 12; i++) O(c, -32 + (i * 37) % 66, -14 - (i * 53 + now * 14) % 206, 1.8, '#fff') }, k);
+const capsule = (c, x, y, k = 1, col = '#6f8a94') => at(c, x, y, c => { O(c, 0, 2, 54, 'rgba(20,14,40,.25)', 8); R(c, -44, -52, 88, 52, col, 5); R(c, 20, -52, 24, 52, 'rgba(20,14,40,.2)', 5); R(c, -48, -62, 96, 15, col, 4); R(c, -48, -50, 96, 3, 'rgba(20,14,40,.35)'); R(c, -9, -54, 18, 16, '#c9962c', 3); T(c, 'TIME', 0, -28, 14, '#f8efd8'); T(c, 'CAPSULE', 0, -13, 11, '#f8efd8', { w: 70 }); if (S.cap) L(c, 'M-34-68L-20-68M20-68L34-68M0-70L0-80', '#f0b63c', 3) }, k);
+const tinBox = (c, open) => { O(c, 0, 17, 24, 'rgba(20,14,40,.2)', 5); R(c, -21, -16, 42, 33, TINCOL, 4); R(c, 10, -16, 11, 33, 'rgba(120,70,0,.22)', 4); R(c, -21, -16, 42, 7, '#d9a51c', 3); R(c, -17, -5, 34, 16, '#fffdf5', 2); T(c, '10 MORE', 0, -.5, 6.500, '#c8452f', { w: 31 }); T(c, 'MINUTES', 0, 7, 6.500, '#c8452f', { w: 31 }) };
+const tinAt = (c, x, y, k = 1) => { glow(c, x, y, 60 * k, 'rgba(255,214,90,.6)', .7 + Math.sin(now * 3) * .3); at(c, x, y, tinBox, k) };
+
+/* ---------- 40,000 BC: painted on the wall ---------- */
+function rock(c, seed, a = '#d9a066', b = '#a8683a', d = '#5a2f1c') {
+  c.fillStyle = b; c.fillRect(0, 0, W, H); glow(c, 720, 420, 760, 'rgba(236,178,104,1)'); const r = seeded(seed); for (let i = 0; i < 150; i++) { const x = r() * W, y = r() * H, q = 40 + r() * 150; c.save(); c.globalAlpha = .05 + r() * .06; F(c, poly(Array.from({ length: 7 }, (_, j) => [x + Math.cos(j / 7 * TAU) * q * (.6 + r() * .5), y + Math.sin(j / 7 * TAU) * q * .6 * (.6 + r() * .5)])), r() < .5 ? '#fff0c8' : '#3a180c'); c.restore() }
+  for (let i = 0; i < 16; i++) { let x = r() * W, y = r() * 500, p = [[x, y]]; for (let j = 0; j < 7; j++) { x += (r() - .5) * 70; y += 18 + r() * 34; p.push([x, y]) } L(c, poly(p, false), 'rgba(70,32,16,.28)', 1.5 + r() * 2) } for (let i = 0; i < 700; i++) O(c, r() * W, r() * H, r() * 2.6, r() < .5 ? 'rgba(255,230,180,.3)' : 'rgba(60,24,10,.3)'); const v = c.createRadialGradient(720, 400, 300, 720, 400, 860); v.addColorStop(0, 'rgba(40,14,8,0)'); v.addColorStop(1, 'rgba(40,14,8,.72)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+const PAINT = '#7a2f14';
+const handprint = (c, x, y, k, rot, col) => at(c, x, y, c => { O(c, 0, 0, 13, col, 15); [[-13, -20, -.4], [-5, -27, -.12], [4, -27, .08], [12, -22, .3], [-20, -3, -1.1]].forEach(([a, b, q]) => O(c, a, b, 4, col, 11, q)) }, k, rot);
+const deer = (c, x, y, k, col = PAINT, dir = 1) => at(c, x, y, c => { F(c, 'M-60-46C-40-66 20-62 44-74L58-100L76-92L70-76L56-40L48-34L-54-30Z', col); L(c, 'M-50-36L-66 0M-38-34L-30 2M36-38L30 2M46-38L66-4', col, 6); L(c, 'M62-96L56-132M58-116L42-128M66-96L78-132M70-116L88-126', col, 4) }, k * dir, 0, k);
+const bison = (c, x, y, k, col = '#8a3d1c') => at(c, x, y, c => { F(c, 'M-90-30C-100-84-30-80-4-108C30-124 70-100 84-70C98-58 98-34 80-28C66-22 58-40 40-40L-80-24Z', col); L(c, 'M-74-34L-78 4M-50-34L-44 4M30-40L28 4M50-38L58 2M72-84Q90-100 86-112', col, 9) }, k);
+const stick = (c, x, y, k, col = PAINT) => at(c, x, y, c => { O(c, 0, -44, 7, col); L(c, 'M0-38L0-14L-9 4M0-14L10 3M-16-26L16-34L30-48', col, 4) }, k);
+const fire = (c, x, y, k = 1) => { glow(c, x, y - 40, 260 * k, 'rgba(255,170,70,.55)', .8 + Math.sin(now * 9) * .12 + Math.sin(now * 13.700) * .08); at(c, x, y, c => { for (let i = 0; i < 3; i++) { const w = [40, 27, 14][i], h = [112, 78, 44][i] + Math.sin(now * (8 + i * 3)) * 9, s = Math.sin(now * 6 + i) * 9; F(c, new Path2D(`M${-w} 0Q${-w * 1.2} ${-h * .5} ${s} ${-h}Q${w * 1.2} ${-h * .5} ${w} 0Q0 14 ${-w} 0Z`), ['#d8501e', '#f29a2c', '#ffe08a'][i]) } L(c, 'M-50 8L46-6M-46-8L50 8', '#4a2412', 13); [[-58, 8], [-30, 16], [0, 19], [30, 16], [58, 8]].forEach(([a, b]) => O(c, a, b, 15, '#7d5a44', 10)) }, k) };
+SCENES.cave = {
+  era: 'cave', look: 'cave', start: [210, 630], k: .9, music: 'cave',
+  bg(c) {
+    rock(c, 5); // paintings
+    bison(c, 640, 210, 1.1); deer(c, 850, 226, .9); deer(c, 980, 176, .7, '#8a3d1c', -1); stick(c, 500, 200, .9); stick(c, 535, 212, .9); stick(c, 748, 236, .8); [[232, 150, 1.2, -.2], [292, 120, 1, .2], [1046, 280, 1, .3]].forEach(a => handprint(c, ...a, '#7a2f14')); handprint(c, 180, 230, 1.1, .1, '#f2d9a8');
+    // the minutes, in tallies
+    F(c, 'M318 268L472 260L480 404L322 414Z', 'rgba(255,232,186,.3)'); for (let j = 0; j < 5; j++) for (let i = 0; i < 5 - (j === 4 ? 3 : 0); i++) { const x = 334 + i * 28, y = 280 + j * 25; L(c, `M${x} ${y}v15M${x + 5} ${y}v15M${x + 10} ${y}v15${i % 2 ? `M${x - 3} ${y + 12}L${x + 14} ${y + 3}` : ''}`, PAINT, 2.800) }
+    // floor, boulders, opening
+    F(c, `M0 574C200 552 400 580 660 566C900 554 1060 580 1280 562L1280 720L0 720Z`, '#8d5836'); F(c, 'M0 600C300 584 800 610 1280 590L1280 720L0 720Z', 'rgba(60,24,10,.22)'); F(c, 'M0 0L1280 0L1280 60C1100 96 900 66 700 88C460 110 200 70 0 130Z', '#4a2414'); const r = seeded(9); for (let i = 0; i < 14; i++) { const x = 60 + r() * 1100; tri(c, [[x, 66], [x + 24 + r() * 20, 66], [x + 14, 100 + r() * 56]], '#4a2414') }
+    F(c, 'M1128 574C1110 460 1120 300 1190 236C1230 210 1280 220 1280 220L1280 574Z', '#ffe2a0'); F(c, 'M1144 574C1134 480 1140 340 1200 268C1240 240 1280 246 1280 246L1280 574Z', '#fff2c8'); F(c, 'M1140 574C1180 520 1240 540 1280 520L1280 574Z', '#c9824a');
+    [[600, 604, 96], [820, 606, 80]].forEach(([x, y, w]) => { O(c, x, y, w * .9, 'rgba(50,20,8,.3)', 10); F(c, new Path2D(`M${x - w} ${y}Q${x - w} ${y - 40} ${x - w * .5} ${y - 46}L${x + w * .6} ${y - 44}Q${x + w} ${y - 34} ${x + w} ${y}Z`), '#7d5a44', x + w * .3) });
+  },
+  live(c) { vdoor(c, 60, 584, .9); capsule(c, 168, 592, .9, '#8a6a52'); fire(c, 716, 588, .8); if (!solved('cave')) tinAt(c, 648, 549, .9); at(c, 1040, 598, c => { O(c, 0, 4, 44, 'rgba(50,20,8,.3)', 8); F(c, 'M-40-22Q-34 6 0 6Q34 6 40-22Z', '#8d5836', 14); [[-22, -26], [-8, -32], [6, -27], [20, -30], [-14, -22], [14, -22], [0, -24]].forEach(([a, b]) => { O(c, a, b, 8, '#c8301e'); O(c, a - 2, b - 3, 2.4, '#ffb8a0') }) }) },
+  people: () => { const s = solved('cave'); if (s && S.f.caveEnd === 'mammoth') return []; return [{ who: 'mog', x: 416, y: 596, k: .86, dir: -1, pose: rf('mog') || s ? 'idle' : 'wave', walk: null }, { who: 'oona', x: 588, y: 566, k: .88, dir: 1 }, { who: 'grub', x: 852, y: 574, k: .86, dir: -1, sad: !rf('grub') && !s }] },
+  fg(c) { glow(c, 716, 540, 560, 'rgba(255,150,60,.16)', .7 + Math.sin(now * 8) * .2); motes(c, 600, 260, 240, 320, 14, '255,190,90') },
+};
+SCENES.ledge = {
+  era: 'cave', title: 'The ledge outside, 40,000 BC', look: 'cave', start: [150, 630], k: .9, music: 'cave', rew: 'cave',
+  bg(c) {
+    rock(c, 23, '#e8b878', '#c98a52'); c.fillStyle = 'rgba(255,220,160,.35)'; c.fillRect(0, 0, W, 440); O(c, 820, 190, 74, '#c8452f'); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; L(c, new Path2D(`M${820 + Math.cos(a) * 90} ${190 + Math.sin(a) * 90}L${820 + Math.cos(a) * 118} ${190 + Math.sin(a) * 118}`), '#c8452f', 9) }
+    F(c, 'M0 420C160 340 300 380 460 350C640 320 760 380 900 350C1060 320 1180 370 1280 330L1280 600L0 600Z', '#b87440'); F(c, 'M0 470C260 420 420 470 700 440C900 420 1100 460 1280 430L1280 620L0 620Z', '#a8602f'); mammoth(c, 610, 456, .2, 1); mammoth(c, 700, 464, .26, 1, 1); mammoth(c, 790, 452, .16, 1); deer(c, 400, 430, .4); deer(c, 440, 440, .34); for (let i = 0; i < 7; i++) L(c, `M${340 + i * 40} ${110 + (i * 37) % 60}q12-14 22 0q10-14 22 0`, PAINT, 4);
+    F(c, 'M0 0L0 600L250 600C280 480 210 380 240 260C250 160 180 60 200 0Z', '#5a2f1c', 180); F(c, 'M30 600C10 480 30 320 90 270C140 250 180 300 186 400L190 600Z', '#2a120a'); F(c, 'M0 588C300 560 700 590 1280 566L1280 720L0 720Z', '#8d5836'); F(c, 'M0 624C400 604 900 630 1280 606L1280 720L0 720Z', 'rgba(60,24,10,.22)');
+    // the seam of ochre
+    F(c, 'M340 592C330 520 370 470 430 476C500 470 540 520 530 592Z', '#7d4a2c', 480); F(c, 'M372 588C360 540 396 510 424 524C446 500 494 520 492 588Z', '#e0862c'); F(c, 'M392 588C390 556 412 540 430 552C450 536 474 552 472 588Z', '#f2a63c'); for (let i = 0; i < 6; i++) O(c, 380 + i * 24, 594 + (i % 2) * 5, 8, '#e0862c', 5);
+  },
+  live(c) { if (!rf('sabre')) { at(c, 1010, 604, c => sabre(c, 0, 0, 1, -1)); const p = (now * .5) % 1; c.globalAlpha = 1 - p; T(c, 'z', 900 - p * 20, 460 - p * 50, 30, PAINT); c.globalAlpha = 1 } if (S.mam != null) mammoth(c, S.mam, 640, 1.05, -1, now * 9) },
+};
+
+/* ---------- Kaifeng, 1094: ink on paper ---------- */
+const INKC = '#2b2830';
+function stroke(c, pts, w, col = INKC, a = 1) { c.save(); c.globalAlpha *= a; c.fillStyle = col; const l = [], r = []; pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)], an = Math.atan2(q[1] - o[1], q[0] - o[0]) + Math.PI / 2, t = i / (pts.length - 1), ww = w * (.35 + .75 * Math.sin(Math.PI * (t * .8 + .14))) / 2; l.push([p[0] + Math.cos(an) * ww, p[1] + Math.sin(an) * ww]); r.unshift([p[0] - Math.cos(an) * ww, p[1] - Math.sin(an) * ww]) }); c.fill(poly([...l, ...r])); c.restore() }
+const curve = (x0, y0, cx, cy, x1, y1, n = 12) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1] });
+const wash = (c, x, y, r, a, col = '43,40,52') => glow(c, x, y, r, `rgba(${col},${a})`);
+function paper(c, seed) { R(c, 0, 0, W, H, '#efe3c6'); const r = seeded(seed); for (let i = 0; i < 40; i++) wash(c, r() * W, r() * H, 60 + r() * 160, .03 + r() * .03, r() < .5 ? '150,110,60' : '255,250,230'); for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H; L(c, `M${x | 0} ${y | 0}l${(r() * 16 - 8) | 0} ${(r() * 6 - 3) | 0}`, 'rgba(120,90,50,.14)', 1) } }
+function peak(c, x, y, w, h, a, seed) { const r = seeded(seed), p = [[x - w / 2, y]]; for (let i = 1; i < 12; i++) { const t = i / 12; p.push([x - w / 2 + w * t, y - h * Math.pow(Math.sin(t * Math.PI), 1.7) * (.84 + r() * .28)]) } p.push([x + w / 2, y]); c.save(); c.globalAlpha = a; c.clip(poly(p)); c.fillStyle = G(c, 0, y - h, 0, y, '#4a5560', '#7d8a8c', 'rgba(200,196,176,0)'); c.fillRect(x - w, y - h * 1.3, w * 2, h * 1.4); for (let i = 0; i < 20; i++) { const X = x - w * .4 + r() * w * .8, Y = y - r() * h * .8; stroke(c, curve(X, Y, X + 6, Y + 30, X - 8 + r() * 16, Y + 40 + r() * 60, 6), 5, INKC, .25) } c.restore(); c.save(); c.globalAlpha = a; stroke(c, p.slice(1, -1), 6, INKC, .8); c.restore() }
+function pine(c, x, y, k) { at(c, x, y, c => { stroke(c, curve(0, 0, -20, -80, 10, -170), 17); stroke(c, curve(-4, -90, 40, -110, 76, -104), 8); stroke(c, curve(-6, -120, -40, -130, -66, -122), 7); [[76, -112], [40, -120], [-66, -130], [-34, -138], [10, -180], [44, -166], [-22, -176]].forEach(([a, b]) => { wash(c, a, b, 46, .4, '60,84,74'); for (let i = 0; i < 9; i++) stroke(c, [[a, b + 8], [a + Math.cos(-i / 8 * Math.PI) * 34, b + 8 + Math.sin(-i / 8 * Math.PI) * 24]], 3, '#2f4038', .9) }) }, k) }
+function roof(c, x, y, w, h, col = '#4a5a60') { F(c, new Path2D(`M${x - w / 2 - 34} ${y + 6}Q${x - w / 2 + 6} ${y - 4} ${x - w * .28} ${y - h}L${x + w * .28} ${y - h}Q${x + w / 2 - 6} ${y - 4} ${x + w / 2 + 34} ${y + 6}Q${x + w / 2 + 20} ${y + 16} ${x + w / 2} ${y + 12}L${x - w / 2} ${y + 12}Q${x - w / 2 - 20} ${y + 16} ${x - w / 2 - 34} ${y + 6}Z`), col); const n = Math.round(w / 22); for (let i = 0; i <= n; i++) { const t = i / n - .5; stroke(c, curve(x + t * w * .56, y - h + 4, x + t * w * .8, y - h * .3, x + t * (w + 20), y + 10, 6), 3, INKC, .5) } stroke(c, curve(x - w / 2 - 36, y + 4, x - w / 2, y + 8, x - w * .28, y - h, 10), 6); stroke(c, curve(x + w / 2 + 36, y + 4, x + w / 2, y + 8, x + w * .28, y - h, 10), 6); stroke(c, [[x - w * .3, y - h], [x, y - h - 2], [x + w * .3, y - h]], 9); stroke(c, [[x - w / 2, y + 13], [x, y + 15], [x + w / 2, y + 13]], 5) }
+const lantern = (c, x, y, k = 1, lit) => at(c, x, y, c => { L(c, 'M0-60L0-26', INKC, 2.500); if (lit) glow(c, 0, 0, 80, 'rgba(255,150,80,.4)'); O(c, 0, 0, 27, '#c8452f', 24); [-14, 0, 14].forEach(q => L(c, `M${q}-22Q${q * 1.6} 0 ${q} 22`, 'rgba(80,16,10,.45)', 2)); R(c, -12, -28, 24, 7, INKC, 2); R(c, -12, 21, 24, 7, INKC, 2); L(c, 'M-4 28L-5 46M4 28L5 48', '#c8452f', 2.500) }, k, Math.sin(now * 1.1 + x) * .04);
+const seal = (c, x, y, k = 1) => at(c, x, y, c => { R(c, -22, -22, 44, 44, '#b8301e', 4); O(c, 0, -2, 12, 'rgba(0,0,0,0)'); L(c, 'M-10-14h20v12h-20zM-10-8h20M0-2v16M-13 6h26', '#efe3c6', 4) }, k, -.05);
+const mechMan = (c, x, y, k, col, n) => at(c, x, y, c => { R(c, -13, -34, 26, 34, col, 7); O(c, 0, -44, 12, '#f0d8b4'); R(c, -11, -60, 22, 10, INKC, 3); O(c, -5, -42, 3, '#d8604a'); O(c, 5, -42, 3, '#d8604a'); L(c, 'M-12-26L-22-14M12-26L22-14', col, 7) }, k);
+SCENES.kaifeng = {
+  era: 'kai', look: 'ink', start: [210, 630], k: .86, music: 'ink',
+  bg(c) {
+    paper(c, 7); peak(c, 250, 470, 420, 330, .5, 3); peak(c, 70, 480, 300, 240, .35, 5); peak(c, 1130, 480, 460, 380, .5, 9); peak(c, 930, 480, 300, 230, .3, 11); O(c, 1130, 130, 38, '#c8452f'); [[330, 190], [366, 176], [400, 196]].forEach(([x, y]) => L(c, `M${x} ${y}q9-10 17 0q8-10 17 0`, INKC, 2.500)); for (let i = 0; i < 4; i++) { const x = [160, 420, 1020, 1200][i], y = [330, 392, 350, 300][i]; F(c, new Path2D(`M${x - 90} ${y}Q${x - 40} ${y - 22} ${x} ${y - 6}Q${x + 60} ${y - 22} ${x + 96} ${y}Q${x} ${y + 14} ${x - 90} ${y}Z`), 'rgba(250,244,226,.85)') }
+    c.fillStyle = G(c, 0, 540, 0, H, 'rgba(201,184,146,.2)', '#cbb88e', '#b8a47a'); c.fillRect(0, 540, W, 180); const r = seeded(6); for (let i = 0; i < 60; i++) { const X = r() * W, Y = 572 + r() * 130; stroke(c, [[X, Y], [X + 30, Y + 1], [X + 50 + r() * 60, Y + 3]], 3, INKC, .16) }
+    // the great clock
+    const x = 640; R(c, x - 170, 206, 340, 374, '#c9a878'); wash(c, x + 150, 420, 160, .3); [-170, -86, 86, 158].forEach(q => R(c, x + q, 206, 13, 374, '#a83226')); roof(c, x, 206, 390, 74); R(c, x - 112, 92, 224, 60, '#c9a878'); [-112, -40, 28, 100].forEach(q => R(c, x + q, 92, 12, 60, '#a83226')); roof(c, x, 96, 250, 52); O(c, x, 32, 9, '#c9962c'); R(c, x - 2, 32, 4, 16, INKC);
+    O(c, x, 126, 22, 'rgba(0,0,0,0)'); [16, 24].forEach(q => { c.strokeStyle = '#8a6a2a'; c.lineWidth = 4; c.beginPath(); c.ellipse(x, 124, q, 24 - (q - 16), q / 20, 0, TAU); c.stroke() });
+    [[226, 5], [320, 5]].forEach(([y, n], j) => { R(c, x - 157, y, 314, 82, '#8d6a42'); R(c, x - 157, y + 78, 314, 9, '#a83226'); for (let i = 0; i < n; i++) { const X = x - 124 + i * 62; if (j && i === 2) continue; R(c, X - 21, y + 8, 42, 70, '#4a3426', 20); mechMan(c, X, y + 78, .82, ['#3f7a6a', '#c8452f', '#4a6a9a'][(i + j) % 3]) } }); 
+    // striking platform
+    R(c, x - 36, 326, 72, 76, '#2f2028', 30);
+    R(c, x - 157, 414, 314, 166, '#7d5a3a'); O(c, x, 500, 76, '#3a2a24'); for (let i = 0; i < 12; i++) { c.save(); c.translate(x, 500); c.rotate(i / 12 * TAU); R(c, -4, -72, 8, 66, '#8d6a42'); R(c, -15, -78, 30, 16, '#c9a878', 2); c.restore() } O(c, x, 500, 16, '#a83226'); 
+    pine(c, 332, 580, 1.15);
+    // gate to the teahouse
+    R(c, 1080, 330, 18, 252, '#a83226'); R(c, 1240, 330, 18, 252, '#a83226'); R(c, 1098, 372, 142, 208, 'rgba(250,240,214,.6)'); peak(c, 1168, 566, 120, 90, .4, 4); roof(c, 1169, 336, 210, 52); R(c, 1120, 350, 98, 26, '#3a2a24', 2); at(c, 1169, 363, c => { F(c, 'M-15-7L11-7L9 9L-11 9Z', '#efe3c6'); L(c, 'M11-4q8 1 5 7q-3 3-7 3M-6-11q3-4 0-8M2-11q3-4 0-8', '#efe3c6', 2) });
+    // border
+    [[0, 46], [0, 700]].forEach(() => 0); R(c, 0, 0, 22, H, '#8a6a4a'); R(c, W - 22, 0, 22, H, '#8a6a4a'); R(c, 22, 0, 6, H, '#c9a45a'); R(c, W - 28, 0, 6, H, '#c9a45a'); seal(c, 60, 92, .9);
+  },
+  live(c) {
+    vdoor(c, 88, 584, .9); capsule(c, 196, 592, .9, '#7d8a8c'); lantern(c, 1112, 420, .7, 1); lantern(c, 1226, 420, .7, 1); at(c, 640, 402, c => { if (flag('dummyIn')) { dummy(c, 0, 0, .23) } else if (rf('playing') || S.f.kaiEnd === 'lunch') mechMan(c, 0, 0, 1, '#c8452f') }); O(c, 690, 374, 15, '#c9962c'); L(c, 'M690 348L690 360', INKC, 3);
+    // the fireworks
+    at(c, 980, 596, c => { R(c, -64, -40, 128, 26, '#8d5a34', 3); R(c, 60, -34, 46, 7, '#8d5a34'); O(c, -30, -8, 21, '#5a3a24'); O(c, -30, -8, 13, '#a8784a'); O(c, 34, -8, 21, '#5a3a24'); O(c, 34, -8, 13, '#a8784a'); [-46, -22, 2, 26, 46].forEach((q, i) => { L(c, `M${q}-36L${q}-94`, '#c9a878', 4); R(c, q - 9, -100 - i % 2 * 8, 18, 50, ['#c8452f', '#3f7a6a', '#c9962c'][i % 3], 3); tri(c, [[q - 12, -100 - i % 2 * 8], [q, -124 - i % 2 * 8], [q + 12, -100 - i % 2 * 8]], '#2b2830') }); L(c, 'M-46-50Q-70-46-72-24', INKC, 2.500) });
+    if (!flag('coin')) at(c, 498, 620, c => { glow(c, 0, 0, 26, 'rgba(255,220,120,.7)', .6 + Math.sin(now * 4) * .3); O(c, 0, 0, 11, '#c9962c', 7); R(c, -3, -2, 6, 4, '#7d5a3a') });
+  },
+  people: () => [{ who: 'lin', x: 448, y: 598, k: .86, pose: !flag('pass') && !solved('kai') ? 'up' : 'hold', dir: 1 }, { who: 'gao', x: 836, y: 600, k: .84, dir: -1, pose: 'idle' }],
+};
+const dummy = (c, x, y, k) => at(c, x, y, c => { L(c, 'M0-60L0-6M-30 0L0-12L30 0', '#4a3420', 9); F(c, 'M-34-190Q-40-210-18-216L18-216Q40-210 34-190Q24-150 26-120Q38-90 34-64L-34-64Q-38-90-26-120Q-24-150-34-190Z', '#d9bd8a', 12); L(c, 'M0-214L0-66M-28-140Q0-130 28-140', 'rgba(90,50,20,.4)', 2.500); R(c, -9, -232, 18, 18, '#d9bd8a'); O(c, 0, -254, 21, '#e8d0a0', 25); L(c, 'M-9-256l6 0M5-256l6 0M-6-242q6 4 12 0', '#4a3420', 3); R(c, -25, -290, 50, 20, '#33303c', 4); R(c, -35, -274, 70, 7, '#33303c', 3) }, k);
+SCENES.teahouse = {
+  era: 'kai', title: 'The teahouse, Kaifeng, 1094', look: 'ink', start: [170, 630], k: .9, music: 'ink', rew: 'kaifeng',
+  bg(c) {
+    paper(c, 17); R(c, 28, 0, W - 56, 60, '#8d6a42'); [70, 470, 830, 1190].forEach(x => { R(c, x - 12, 0, 24, 576, '#a83226'); R(c, x + 4, 0, 8, 576, 'rgba(43,40,52,.25)') }); R(c, 28, 96, W - 56, 14, '#8d6a42');
+    // round window onto the mountains
+    c.save(); c.beginPath(); c.arc(650, 290, 146, 0, TAU); c.clip(); R(c, 480, 130, 340, 330, '#f7efd8'); O(c, 706, 224, 22, '#c8452f'); peak(c, 590, 440, 260, 210, .6, 31); peak(c, 730, 440, 220, 150, .4, 7); pine(c, 560, 440, .6); c.restore(); c.strokeStyle = '#7d5a3a'; c.lineWidth = 14; c.beginPath(); c.arc(650, 290, 148, 0, TAU); c.stroke(); 
+    const lat = (x, y, w, h) => { R(c, x, y, w, h, '#f7efd8'); wash(c, x + w / 2, y + h / 2, w * .7, .12); c.strokeStyle = '#7d5a3a'; c.lineWidth = 7; c.strokeRect(x, y, w, h); c.lineWidth = 4; for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(x + w * i / 5, y); c.lineTo(x + w * i / 5, y + h); c.moveTo(x, y + h * i / 5); c.lineTo(x + w, y + h * i / 5); c.stroke() } }; lat(250, 160, 170, 220); lat(880, 160, 260, 220);
+    R(c, 28, 420, W - 56, 12, '#8d6a42'); R(c, 28, 432, W - 56, 144, '#c9a878'); for (let i = 0; i < 16; i++) R(c, 40 + i * 78, 446, 62, 116, 'rgba(125,90,58,.3)', 3); c.fillStyle = G(c, 0, 572, 0, H, '#a8845a', '#8a6844'); c.fillRect(0, 572, W, 150); for (let j = 0; j < 5; j++) stroke(c, [[28, 586 + j * 22 + j * j * 3], [640, 588 + j * 22 + j * j * 3], [1252, 586 + j * 22 + j * j * 3]], 3, INKC, .3);
+    // outside door
+    R(c, 88, 250, 108, 326, '#f7efd8'); peak(c, 142, 560, 110, 120, .5, 21); R(c, 80, 236, 124, 16, '#7d5a3a'); R(c, 80, 250, 9, 326, '#7d5a3a'); R(c, 196, 250, 9, 326, '#7d5a3a');
+    R(c, 0, 0, 22, H, '#8a6a4a'); R(c, W - 22, 0, 22, H, '#8a6a4a'); R(c, 22, 0, 6, H, '#c9a45a'); R(c, W - 28, 0, 6, H, '#c9a45a'); seal(c, 1210, 660, .9);
+  },
+  live(c) { [330, 960, 1070].forEach(x => lantern(c, x, 140, .85, 1)) },
+  people: () => [{ who: 'poet', x: 318, y: 590, k: .86, dir: -1, pose: 'think' }, ...(S.f.kaiEnd === 'lunch' && solved('kai') ? [] : [{ who: 'no88', x: 800, y: 600, k: .9, dir: -1, pose: 'hold' }])],
+  fg(c) {
+    const tb = (x, w) => { R(c, x - w / 2, 520, w, 16, '#7d4a30', 4); R(c, x - w / 2, 532, w, 6, 'rgba(43,40,52,.35)'); L(c, `M${x - w * .38} 538L${x - w * .42} 618M${x + w * .38} 538L${x + w * .42} 618`, '#7d4a30', 13) }; tb(700, 280); tb(300, 190);
+    at(c, 740, 518, c => { F(c, 'M-34-26L34-26Q30 2 0 2Q-30 2-34-26Z', '#4a6a9a', 12); O(c, 0, -26, 34, '#f0dca8', 8); for (let i = 0; i < 5; i++) L(c, `M${-20 + i * 9}-27q5 5 10 0`, '#c9a45a', 2.500); L(c, 'M8-28L44-62M14-28L52-58', '#7d4a30', 3); wisp(c, 0, -34, 4) }); if (!solved('kai')) tinAt(c, 640, 502, 1); at(c, 590, 518, c => { F(c, 'M-20-18L20-18L15 2L-15 2Z', '#6a9a7a') });
+    at(c, 256, 520, c => { R(c, -34, -4, 68, 5, '#f7efd8'); stroke(c, curve(-20, -2, 0, -6, 20, -2), 3) }); if (!flag('ink')) at(c, 340, 518, c => inkPot(c)); at(c, 300, 520, c => { L(c, 'M0 0L12-44', '#7d5a3a', 4); L(c, 'M0 0L3-11', INKC, 6) });
+    at(c, 1040, 610, c => { O(c, 0, 4, 90, 'rgba(43,40,52,.2)', 10); R(c, -84, -96, 168, 96, '#8d5a34', 5); R(c, -92, -106, 184, 14, '#a8744a', 3); at(c, -36, -108, c => { F(c, 'M-34-44Q-40 0 0 0Q40 0 34-44Z', '#4a4650', 10); R(c, -38, -50, 76, 9, '#33303c', 4); wisp(c, 0, -50, 5) }); if (!has('noodles')) at(c, 46, -108, c => ITEMS.noodles.draw(c)) });
+  },
+};
+const inkPot = c => { F(c, 'M-15-4Q-18-22-9-26L9-26Q18-22 15-4Q8 1-8 1Q-15 0-15-4Z', '#3f9a5a', 6); R(c, -8, -34, 16, 9, '#2b2830', 2); L(c, 'M-9-20Q-11-12-9-6', 'rgba(255,255,255,.6)', 2.500) };

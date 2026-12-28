@@ -1,0 +1,8 @@
+{
+  "name": "time-quest-tests",
+  "private": true,
+  "scripts": {
+    "test": "node routes.js A && node routes.js B && node routes.js Acon && node routes.js Achase && node deaths.js && node games.js && node day.js 1 && node resume.js 1 && node fuzz.js 1"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
