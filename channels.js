@@ -163,6 +163,17 @@ const channelGroups = [
         cover: 'covers/stackin-paper.jpg',
         coverAlt: 'Stackin Paper mixes by Cutups',
       },
+      {
+        number: 25,
+        title: 'Sound totem',
+        kind: 'Sound-reactive sculpture',
+        blurb:
+          'Every hit in the sound throws out a disc, a comb or a handful of beads, then the column pulls them back in. Load a song or turn on your microphone to drive it. Opens in Gradient Forms.',
+        href: 'https://geoff-maddock.github.io/gradient-forms/#j1.eyJzIjoidG90ZW0ifQ',
+        cover: 'covers/sound-totem.jpg',
+        coverAlt: 'Sound totem: yellow discs and combs, grainy grey rings and green beads stacked round a hollow column',
+        isNew: true,
+      },
     ],
   },
   {
@@ -195,7 +206,7 @@ const channelGroups = [
         title: 'Gradient Forms',
         kind: 'Looping visuals studio',
         blurb:
-          'Pick one of 113 looping visualizers, bend it, layer it, and take it away as a video, a GIF or an animated flyer.',
+          'Pick one of 115 looping visualizers, bend it, layer it, and take it away as a video, a GIF or an animated flyer.',
         href: 'https://geoff-maddock.github.io/gradient-forms/',
         cover: 'covers/gradient-forms.jpg',
         coverAlt: 'Gradient Forms: a spiral of glowing blue and orange petals',
