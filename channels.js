@@ -2,7 +2,7 @@
  * The channels, in the order they appear. To add one, add an entry here and a
  * 1200x630 cover in covers/. The first channel is on the TV when the page opens.
  *
- *   number    Unique. Games are 2 to 19, music is 20 to 39, tools are 40 and up.
+ *   number    Unique. Games are 2 to 19, music is 20 to 39, tools are 40 to 59, events are 60 and up.
  *   kind      Two to five words under the title.
  *   blurb     One or two sentences, shown on the TV.
  *   href      Where it plays: a file in this repo, or a full URL.
@@ -199,6 +199,60 @@ const channelGroups = [
         href: 'https://geoff-maddock.github.io/gradient-forms/',
         cover: 'covers/gradient-forms.jpg',
         coverAlt: 'Gradient Forms: a spiral of glowing blue and orange petals',
+        isNew: true,
+      },
+    ],
+  },
+  {
+    id: 'events',
+    name: 'Events',
+    channels: [
+      {
+        number: 60,
+        title: '412DNB',
+        kind: 'Drum and bass crew, since 2000',
+        blurb:
+          'Thirteen years of Wednesdays at a Polish bar in Bloomfield. Walk down a pole covered in flyers, open every show, and play every mix.',
+        href: 'https://geoffreymaddock.com/events/412dnb/',
+        cover: 'covers/412dnb-story.jpg',
+        coverAlt:
+          '412DNB: an MC on the mic in front of a packed crowd with their hands up, shot from below',
+        isNew: true,
+      },
+      {
+        number: 61,
+        title: 'Lazercrunk',
+        kind: 'Bass music party, since 2008',
+        blurb:
+          'Eighteen years of silly themes and serious bass. Fly through every flyer in a room full of lasers, then open any of 153 nights.',
+        href: 'https://geoffreymaddock.com/events/lazercrunk/',
+        cover: 'covers/lazercrunk-story.jpg',
+        coverAlt:
+          'Lazercrunk: the chrome and red logo over a dancing crowd and fans of laser light',
+        isNew: true,
+      },
+      {
+        number: 62,
+        title: 'BxC Collective',
+        kind: 'Breakcore and live hardware',
+        blurb:
+          'A Pittsburgh crew for breakcore and extreme electronics. All 27 shows on a glitching projection wall you can smear and break.',
+        href: 'https://geoffreymaddock.com/events/bxc/',
+        cover: 'covers/bxc-story.jpg',
+        coverAlt:
+          'BxC: a one-eyed teal B and a dripping plum C joined by sticking plasters, over stage lights',
+        isNew: true,
+      },
+      {
+        number: 63,
+        title: 'ILLUSIONS: The Ritual',
+        kind: 'Dark dance nights, since 2011',
+        blurb:
+          'The story of the occult cosmic dance ritual. Go through the tinsel curtain, then open every night from a star chart.',
+        href: 'https://geoffreymaddock.com/events/illusions/',
+        cover: 'covers/illusions-story.jpg',
+        coverAlt:
+          'ILLUSIONS: a painted face with a black triangle on its forehead between red tinsel curtains',
         isNew: true,
       },
     ],
