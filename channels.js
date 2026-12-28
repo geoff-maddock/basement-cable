@@ -106,6 +106,18 @@ const channelGroups = [
           'Final Frontier: the cream and violet starship Larkspur flies over a blue planet behind four of her officers and a rival commander with blue skin',
         isNew: true,
       },
+      {
+        number: 10,
+        title: 'Time Quest',
+        kind: 'Time travel point and click',
+        blurb:
+          "Somebody stole an hour, and Della is already late. Chase it through six eras, each drawn in its own style, with 24 silly ways to die.",
+        href: 'games/time-quest/index.html',
+        cover: 'covers/time-quest.jpg',
+        coverAlt:
+          'Time Quest, The Missing Hour: a red-haired clock keeper hurries along with a wrapped present in front of a giant clock, with doors to other centuries floating around it',
+        isNew: true,
+      },
     ],
   },
   {

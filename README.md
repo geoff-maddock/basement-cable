@@ -20,6 +20,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 07 | [Terra Chimera](https://geoffreymaddock.com/games/terra-chimera.html) | Monster-splicing RPG |
 | 08 | [Toward the Wrong Light](https://geoff-maddock.github.io/basement-cable/games/toward-the-wrong-light/) | Dark point and click comedy |
 | 09 | [Final Frontier](https://geoff-maddock.github.io/basement-cable/games/final-frontier/) | Starship story game |
+| 10 | [Time Quest](https://geoff-maddock.github.io/basement-cable/games/time-quest/) | Time travel point and click |
 | 20 | [critter.rave](https://geoffreymaddock.com/visualizers/critter-rave.html) | ASCII warehouse party |
 | 21 | [Illusions](https://geoffreymaddock.com/visualizers/illusions.html) | 24 mixes, 24 visualizers |
 | 22 | [Breakcore / Hardsound](https://geoffreymaddock.com/visualizers/breakcore-hardsound.html) | 12 mixes, 12 visualizers |
@@ -33,7 +34,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 62 | [BxC Collective](https://geoffreymaddock.com/events/bxc/) | Breakcore and live hardware |
 | 63 | [ILLUSIONS: The Ritual](https://geoffreymaddock.com/events/illusions/) | Dark dance nights, since 2011 |
 
-The Mailman, Toward the Wrong Light and Final Frontier are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
+The Mailman, Toward the Wrong Light, Final Frontier and Time Quest are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
 
 ## Run it yourself
 

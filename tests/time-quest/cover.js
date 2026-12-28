@@ -1,0 +1,11 @@
+/* draws covers/time-quest.jpg from the game's own art */
+const { open } = require('./lib'); const fs = require('fs'); (async () => { const { b, p, errs } = await open();
+const d = await p.evaluate(() => { document.getElementById('title').hidden = true; S = fresh(); now = 5.05; RES = 1.875; const v = mk(2400, 1260), c = v.getContext('2d'); c.scale(1.875, 1.875); const X = 890, Y = 320;
+ c.fillStyle = G(c, 0, 0, 0, 672, '#0f1236', '#34307e', '#8a4f9c'); c.fillRect(0, 0, 1280, 672); stars(c, 220, 560, 9, '#fff', 1); [[X, Y, 470, 'rgba(255,190,90,.45)'], [240, 640, 380, 'rgba(230,100,160,.35)']].forEach(a => glow(c, ...a)); hills(c, 560, ['#2a2464', '#1c174c'], 14);
+ for (let i = 0; i < 20; i++) { const x = -10 + i * 66, h = 26 + i * 37 % 46; R(c, x, 606 - h, 52, h + 90, '#14103c'); tri(c, [[x - 6, 607 - h], [x + 26, 580 - h], [x + 58, 607 - h]], '#14103c'); if (i % 3 === 0) R(c, x + 18, 620 - h, 11, 13, '#ffd98a') }
+ [[1220, 80, 110, 20], [560, 90, 60, 12], [1230, 560, 84, 16]].forEach(a => gear(c, ...a, 'rgba(130,110,200,.4)', .3, 'rgba(20,16,60,.6)'));
+ glow(c, X, Y, 360, 'rgba(255,224,150,.55)'); clockFace(c, X, Y, 232, 2, 0, { rim: '#c9962c' });
+ [['cave', 575, 470, -.1], ['kai', 640, 190, -.08], ['lon', 1175, 260, .08], ['west', 1130, 490, .1], ['monk', 1085, 100 + 40, .12]].forEach(([e, x, y, r]) => at(c, x, y + 60, c => { glow(c, 0, -120, 180, 'rgba(190,170,255,.5)'); DOORART[e](c) }, .52, r));
+ snail(c, 480, 636, .62, 1, { lance: true }); person(c, 'della', X, 650, { k: 1.5, dir: -1, walk: 4.4, lean: -.07, pose: 'hold', over: c => at(c, 40, -152, c => presentBox(c), .95) });
+ const say = (t, x, y, s, col) => { c.font = `${s}px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillStyle = '#0b0a24'; c.fillText(t, x + 5, y + 7); c.fillStyle = col; c.fillText(t, x, y) }; say('Time', 62, 190, 148, '#f0b63c'); say('Quest', 62, 322, 148, '#f0b63c'); say('The Missing Hour', 68, 384, 43, '#fff6e2');
+ const o = mk(1200, 630), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(v, 0, 0, 1200, 630); return o.toDataURL('image/jpeg', .9) }); fs.writeFileSync(__dirname + '/../../covers/time-quest.jpg', Buffer.from(d.split(',')[1], 'base64')); console.log(errs); await b.close() })();
