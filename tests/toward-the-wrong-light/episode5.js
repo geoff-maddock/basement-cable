@@ -17,10 +17,10 @@ const ROUTE = [
   const { p, errs, close } = await open({ width: +w, height: +h }, +port);
   await p.evaluate(() => { SHOW.open = 5; OPT.theme = OPT.credits = false; menu(); });
   await p.click('#ep5', { force: true });
-  await p.waitForFunction(() => EP5.on, null, { timeout: 20000 });
+  await p.waitForFunction(() => DOOR.on, null, { timeout: 20000 });
   let failed = 0;
   const said = await p.evaluate(async ([route, picks]) => {
-    const T = EP5.play.TEST, out = []; T.hold(true); T.auto(true);
+    const T = DOOR.play.TEST, out = []; T.hold(true); T.auto(true);
     const nap = () => new Promise(r => setTimeout(r, 0)), ended = () => !T.U().end.hidden;
     const idle = async () => {
       for (let i = 0; i < 9000; i++) {
