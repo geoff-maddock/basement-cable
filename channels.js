@@ -87,7 +87,7 @@ const channelGroups = [
         title: 'Toward the Wrong Light',
         kind: 'Dark point and click comedy',
         blurb:
-          'A guru made of spare parts and his fed-up lantern help people who were doing fine. Five episodes and part one of a sixth, with commercial breaks.',
+          'A guru made of spare parts and his fed-up lantern help people who were doing fine. Six episodes, with commercial breaks.',
         href: 'games/toward-the-wrong-light/index.html',
         cover: 'covers/toward-the-wrong-light.jpg',
         coverAlt:

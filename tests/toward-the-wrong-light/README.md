@@ -35,14 +35,15 @@ Episode six uses the same engine, so a change to `base.js`, `folk.js`, `melt.js`
 
 ### Episode six, in `ep6/`
 
-Only part one is here: the train, The View and the bay. Finishing it unlocks nothing further.
+Part one is the train, The View and the bay. Part two is the queue, the advert, the dot, the whole evening, the fourth wall, your side of the screen and four endings.
 
 | File | What it holds |
 | --- | --- |
-| `words.js` | Dialogue, items and hints |
-| `play.js` | Puzzle rules, and the button that makes the view flat so that near and far things can touch |
-| `sets.js` | The cab, the terrace, the sea and the bay |
-| `folk.js` | The new characters |
+| `words.js`, `words2.js` | Dialogue, items, hints and ending names for parts one and two |
+| `play.js` | How the episode runs, part one's puzzle rules, and the button that makes the view flat so that near and far things can touch |
+| `play2.js` | Part two's puzzle rules, choices and endings |
+| `sets.js`, `sets2.js` | The places in parts one and two |
+| `folk.js`, `folk2.js` | The new characters in parts one and two |
 | `look.css` | What looks different from episode five |
 
 In the `content` files, `X: text` is a spoken line and `*: name` plays an animation.
@@ -64,7 +65,7 @@ Pictures land in `out/`. To play one route:
 | `episode3.js` | name, width, height, port, `bear` or `bill`, `sign` or `tear` |
 | `episode4.js` | name, width, height, port, `sit` or `fix`, `stay` or `go` |
 | `episode5.js` | name, width, height, port, `give` or `keep`, `point` or `off` |
-| `episode6.js` | name, width, height, port, `moon` or `mug` (which one to drag first) |
+| `episode6.js` | name, width, height, port, `moon`, `mug` or `queue` (which to drag first, or start at part two), `stay` or `voice`, `he` or `you` |
 | `intro.js` | name, width, height, port, episode number: films the theme and credits |
 
 Add any extra word to the end of the episode three or four command to try every verb on everything.
