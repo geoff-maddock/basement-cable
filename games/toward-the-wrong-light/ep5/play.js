@@ -239,7 +239,7 @@ const fit = () => sizeView(U.stage.clientWidth, U.stage.clientHeight, Math.min(r
 /* ---------- open and close ---------- */
 function reset() { epoch++; waits = []; tweens = []; mode = null; advance = null; typed = null; busy = false; over = null; using = null; hover = null; subject = null; verb = 'look'; view.dim = 0; view.tint.set(1, 1, 1); eye.roll = 0; eye.shake = 0; U.talk.hidden = U.pick.hidden = U.ctl.hidden = U.skip.hidden = U.end.hidden = true; U.slate.classList.remove('on'); tip(''); }
 function begin(s) { reset(); S = Object.assign(fresh5(), JSON.parse(JSON.stringify(s || {}))); delete S.over; load(S.room); if (S.in === undefined) S.in = 0; items(); muteText(); bar(); if (!S.in) flow(arrive); else if (S.f.kept && !S.f.choice && S.room === 'baggage') flow(async () => { set.stag.g.visible = true; set.stag.at(-4.45, 0, .5, 1.2); hero.at(-3.1, 0, .75, -1.4); subject = V(-4.45, 1.2, .5); await theAntler(); }); }
-export function open(h) { H = h; if (!U) build(); h.el.append(U.el); U.el.hidden = false; snd.muted = !!h.muted; volume(); live = true; last = 0; ratio = coarse() ? 1.6 : 2; fit(); begin(h.state); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+export function open(h) { H = h; if (!U) build(); startView(U.cv); h.el.append(U.el); U.el.hidden = false; snd.muted = !!h.muted; volume(); live = true; last = 0; ratio = coarse() ? 1.6 : 2; fit(); begin(h.state); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
 export function close() { if (!live) return; if (!busy) store(); live = false; music(null); reset(); U.el.hidden = true; U.el.remove(); }
 export const state = () => S, setMuted = m => { snd.muted = m; volume(); if (U) muteText(); };
 /* for the automatic play-through */
