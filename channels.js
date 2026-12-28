@@ -195,7 +195,7 @@ const channelGroups = [
         title: 'Gradient Forms',
         kind: 'Looping visuals studio',
         blurb:
-          'Pick one of 113 looping visualizers, bend it, layer it, and take it away as a video, a GIF or an animated flyer.',
+          'Pick one of 117 looping visualizers, bend it, layer it, and take it away as a video, a GIF or an animated flyer.',
         href: 'https://geoff-maddock.github.io/gradient-forms/',
         cover: 'covers/gradient-forms.jpg',
         coverAlt: 'Gradient Forms: a spiral of glowing blue and orange petals',
