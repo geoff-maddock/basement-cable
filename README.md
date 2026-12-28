@@ -4,7 +4,7 @@
 
 [![Basement Cable: a TV tuned to channel 2 beside a grid of game covers](covers/basement-cable.jpg)](https://geoff-maddock.github.io/basement-cable/)
 
-A channel guide for the silly games, music visualizers and creative tools I make. Pick a cover and it plays in your browser. It's free, and there's nothing to install.
+A channel guide for the silly games, music visualizers and creative tools I make, and the parties I throw. Pick a cover and it plays in your browser. It's free, and there's nothing to install.
 
 On a keyboard, type a channel number to jump to it, move with the arrow keys, and press Enter to play. If you can't decide, hit **Surprise me**.
 
@@ -28,6 +28,10 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 40 | [Pulse Grid Rytm](https://geoffreymaddock.com/drum-machine/pulse-grid-rytm.html) | Drum machine |
 | 41 | [Plate](https://geoffreymaddock.com/tools/plate.html) | Flyer and video maker |
 | 42 | [Gradient Forms](https://geoff-maddock.github.io/gradient-forms/) | Looping visuals studio |
+| 60 | [412DNB](https://geoffreymaddock.com/events/412dnb/) | Drum and bass crew, since 2000 |
+| 61 | [Lazercrunk](https://geoffreymaddock.com/events/lazercrunk/) | Bass music party, since 2008 |
+| 62 | [BxC Collective](https://geoffreymaddock.com/events/bxc/) | Breakcore and live hardware |
+| 63 | [ILLUSIONS: The Ritual](https://geoffreymaddock.com/events/illusions/) | Dark dance nights, since 2011 |
 
 The Mailman, Toward the Wrong Light and Final Frontier are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
 
