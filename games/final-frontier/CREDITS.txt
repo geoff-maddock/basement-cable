@@ -1,0 +1,5 @@
+Final Frontier: voices
+
+The characters are spoken by Pocket TTS by Kyutai (https://github.com/kyutai-labs/pocket-tts), licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). The recordings were trimmed, evened out and given effects.
+Each character's voice was copied from a synthetic sample made with Kokoro-82M by hexgrad (Apache 2.0). No real person's voice was copied.
