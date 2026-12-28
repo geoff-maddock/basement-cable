@@ -4,6 +4,7 @@ window.PIX={
 "barge3": "img/barge3.webp",
 "candlewick": "img/candlewick.webp",
 "choir": "img/choir.webp",
+"cutaway": "img/cutaway.webp",
 "erebus": "img/erebus.webp",
 "film0": "img/film0.webp",
 "film1": "img/film1.webp",

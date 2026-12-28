@@ -28,6 +28,9 @@ window.SOUND=(()=>{let ac=null,mg,sg,ag,on=true,talk=false,cur=null,want='',room
   hit:t=>{puff(t+.32,1.3,.75,1600,70);tone(38,t+.32,.9,.5,'sine',22);puff(t+.36,.25,.25,6000,900,.7,'highpass')},
   shield:t=>{tone(62,t+.3,1.1,.16,'triangle',69);tone(69,t+.3,1.1,.09,'sine',76);puff(t+.3,.8,.14,900,3200,3,'bandpass')},
   door:t=>{puff(t,.42,.22,700,2600,1.2,'bandpass');puff(t+.4,.16,.2,420,160)},
+  // Walking along the corridor, and the hum of the lift
+  steps:t=>{for(let i=0;i<4;i++){puff(t+i*.26,.07,.16,700,180);tone(40,t+i*.26,.08,.12)}},
+  lift:t=>{puff(t,.07,.16,700,180);puff(t+.26,.07,.16,700,180);tone(45,t+.5,1,.09,'triangle',57);puff(t+.5,1,.05,500,1500,2,'bandpass')},
   warp:t=>{puff(t,2.6,.35,120,3400,1);tone(33,t,2.4,.3,'sine',57);puff(t+2.3,1.6,.5,2600,90);tone(45,t+2.3,1.4,.25,'sine',28)},
   like:t=>{tone(81,t,.5,.06);tone(86,t+.12,.8,.06)},
   // The alarm: three slow swings between two notes. Clear, and never shrill
