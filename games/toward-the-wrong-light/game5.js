@@ -13,7 +13,7 @@ async function begin3d(ep, anew) {
   const el = DOOR.el = document.createElement('div'); el.id = 'play3d'; el.style.cssText = 'position:absolute;inset:0;z-index:8'; $('game').append(el); for (const c of EP3D[ep].css) await styled(c); if (me !== DOOR.n) return el.remove();
   DOOR.on = 1; $('stage').inert = $('hud').inert = true;
   const save3d = st => { if (!DOOR.on) return; S = { ...fresh(ep), ...JSON.parse(JSON.stringify(st)) }; calm = JSON.stringify(S); try { localStorage.setItem(KEYS[ep], calm); } catch { } touch(); };
-  try { P.open({ el, state: s, muted, setMuted() { $('mute').click(); }, menu: openMenu, leave: toMenu, endings: () => SHOW['ends' + ep]?.length || 1, save: save3d, done: id => (EP3D[ep].done ?? ended3d)(id, ep, el) }); } catch (e) { console.error(e); close3d(); sorry3d(ep); }
+  try { P.open({ el, state: s, muted, setMuted() { $('mute').click(); }, menu: openMenu, leave: toMenu, endings: () => EP3D[ep].count?.() || SHOW['ends' + ep]?.length || 1, ...EP3D[ep].more, save: save3d, done: id => ended3d(id, ep, el) }); } catch (e) { console.error(e); close3d(); sorry3d(ep); }
 }
 /* an ending: write it down, unlock what comes next, and roll the credits */
 async function ended3d(id, ep, el) {
