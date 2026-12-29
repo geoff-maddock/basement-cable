@@ -142,6 +142,19 @@ const channelGroups = [
           'Unreal Estate: five slices of toy towns, one beside lava under a black sun, one of neon towers, one of purple mushroom houses, one of striped houses with outside stairs and one of dungeon towers among giant crystals',
         isNew: true,
       },
+      {
+        number: 13,
+        title: 'Noise Complaint',
+        kind: 'Sci-fi point and click',
+        blurb:
+          'Years after the city banned loud music, something is humming under Pittsburgh. Play a noise inspector on their last night shift and follow it through eleven mixes.',
+        href: 'https://geoffreymaddock.com/games/noise-complaint.html',
+        cover: 'covers/noise-complaint.jpg',
+        coverAlt:
+          'Noise Complaint: an inspector in a gold coat and a cap with two listening horns looks out over downtown Pittsburgh, with a yellow bridge, a red incline car and round listening balloons',
+        post: 'https://geoffreymaddock.com/blog/noise-complaint/',
+        isNew: true,
+      },
     ],
   },
   {
@@ -235,6 +248,7 @@ const channelGroups = [
         href: 'https://geoff-maddock.github.io/gradient-forms/',
         cover: 'covers/gradient-forms.jpg',
         coverAlt: 'Gradient Forms: a spiral of glowing blue and orange petals',
+        post: 'https://geoffreymaddock.com/blog/gradient-forms/',
         isNew: true,
       },
     ],
