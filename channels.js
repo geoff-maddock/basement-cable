@@ -118,6 +118,18 @@ const channelGroups = [
           'Time Quest, The Missing Hour: a red-haired clock keeper hurries along with a wrapped present in front of a giant clock, with doors to other centuries floating around it',
         isNew: true,
       },
+      {
+        number: 11,
+        title: 'Full Count',
+        kind: 'World Series thriller',
+        blurb:
+          'A threat goes off at the last out of Game Seven. Follow the clues, question suspects, and go undercover as a player to stop it. Needs a keyboard and mouse.',
+        href: 'games/full-count/index.html',
+        cover: 'covers/full-count.jpg',
+        coverAlt:
+          'Full Count: an undercover agent in a cap talks into a radio at home plate of a night ballpark, with the Pittsburgh skyline and a yellow bridge behind the outfield',
+        isNew: true,
+      },
     ],
   },
   {
