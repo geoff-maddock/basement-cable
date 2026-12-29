@@ -130,6 +130,18 @@ const channelGroups = [
           'Full Count: an undercover agent in a cap talks into a radio at home plate of a night ballpark, with the Pittsburgh skyline and a yellow bridge behind the outfield',
         isNew: true,
       },
+      {
+        number: 12,
+        title: 'Unreal Estate',
+        kind: 'Cozy building toy',
+        blurb:
+          'Paint a little town in hell, a neon megacity, a living planet, a dimension that got houses wrong or a dungeon with a starship in it. The pieces join up by themselves, and there is no way to lose.',
+        href: 'https://geoff-maddock.github.io/unreal-estate/',
+        cover: 'covers/unreal-estate.jpg',
+        coverAlt:
+          'Unreal Estate: five slices of toy towns, one beside lava under a black sun, one of neon towers, one of purple mushroom houses, one of striped houses with outside stairs and one of dungeon towers among giant crystals',
+        isNew: true,
+      },
     ],
   },
   {
