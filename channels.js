@@ -155,6 +155,18 @@ const channelGroups = [
         post: 'https://geoffreymaddock.com/blog/noise-complaint/',
         isNew: true,
       },
+      {
+        number: 14,
+        title: 'Unnatural Selection',
+        kind: 'Creature building lab',
+        blurb:
+          'Build a creature out of any heads, limbs, wings and skins you like, then sew, solder, zip or slime it together. Throw the switch, watch it walk off, and print it as an old engraving.',
+        href: 'https://geoff-maddock.github.io/unnatural-selection/',
+        cover: 'covers/unnatural-selection.jpg',
+        coverAlt:
+          'Unnatural Selection: three patched-together creatures in a lab lined with specimen jars, a lion with a goat on its back, a toothy deep-sea fish dripping slime and a skull-faced stag with chrome legs',
+        isNew: true,
+      },
     ],
   },
   {
