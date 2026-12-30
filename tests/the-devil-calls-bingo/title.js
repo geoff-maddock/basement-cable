@@ -1,0 +1,6 @@
+// Title screen with every act unlocked, plus "start from" each act. node title.js
+const h=require('./h');(async()=>{const{b,p,shot}=await h.boot({w:+process.env.w||1280,h:+process.env.h||720,init:'window.FAST=1;window.SAVETEST=1;window.AUTO=L=>L[0][1]'});
+await p.evaluate(()=>{localStorage.setItem('lodgewar.act1',JSON.stringify({june:3,owe:2,brag:'grip',beers:1}));for(const n of[2,3,4,5])localStorage.setItem('lodgewar.start'+n,JSON.stringify(Object.assign(FRESH(),{act:n,step:'next',inv:['clip','fez'],june:6,owe:2,f:{raid:1,met_june:1,coffee:1,freed:1,ted1:1,t_move:1,act2done:n>2,act3done:n>3,act4done:n>4,treaty:n>4}})))});
+const ready=()=>p.waitForFunction(()=>{const b=document.querySelector('#t-go');return b&&!b.disabled});await p.reload();await ready();await shot((process.env.P||'')+'title');const L=await p.evaluate(()=>[...document.querySelectorAll('#t-acts button')].map(b=>b.innerText));console.log(L);
+for(let i=0;i<L.length;i++){await p.reload();await ready();await p.locator('#t-acts button').nth(i).click();const ok=await p.waitForFunction(()=>S&&!UI.busy&&S.room,null,{timeout:45000}).then(()=>1).catch(()=>0);console.log(L[i],ok?'ok':'STUCK',JSON.stringify(await p.evaluate(()=>({act:S.act,room:S.room,goal:S.goal}))))}
+console.log([...new Set(p.errs)]);await b.close()})()

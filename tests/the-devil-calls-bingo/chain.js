@@ -1,0 +1,15 @@
+// One continuous game, Act One to the ending, on one page with nothing set up by hand: each play script's own start is swapped for the button a player presses. node chain.js [ending]
+const fs=require('fs'),path=require('path'),h=require('./h'),real=h.boot;let G=null,done=null;
+h.boot=async o=>{if(!G){G=await real({...o,init:(o.init||'')+(process.env.INIT||'')+`;window.AUTO=L=>{const w=window.WANT&&L.find(o=>window.WANT.includes(o[1]));if(w)return w[1];if(L.some(o=>o[1]==='doc'))return 'doc';const q=L.filter(o=>!['bye','n','no'].includes(o[1]));return (q.length?q[Math.random()*q.length|0]:L[0])[1]};window.TX=[];window.WORDS=0;addEventListener('DOMContentLoaded',()=>{const w=()=>{if(typeof UI==='undefined')return setTimeout(w,20);const f=UI.say;UI.say=function(who,t,...a){window.WORDS+=String(t).split(/\\s+/).length;window.TX.push((S&&S.act)+' '+(S&&S.room)+' '+who+': '+t);return f.apply(UI,[who,t,...a])}};w()})`});G.real=G.b;G.b={close:async()=>done()}}return G};
+const run=(file,argv,edit)=>new Promise(r=>{done=r;let s=fs.readFileSync(path.join(__dirname,file),'utf8');s=edit(s);if(/NOT_REPLACED/.test(s))throw file;const m={argv:[...process.argv.slice(0,2),...argv],env:process.env};new Function('require','process',s)(k=>k.startsWith('./')?require(path.join(__dirname,k)):require(k),m)});
+const must=(s,a,b)=>{if(!s.includes(a)){console.log('NOT FOUND',a.slice(0,60));process.exit(1)}return s.replace(a,()=>b)};
+const NEXT=`await p.evaluate(()=>{window.WANT=null;const b=[...document.querySelectorAll('#end button')].find(b=>/On to/.test(b.innerText));if(!b)throw Error('no next button');b.click()});await p.waitForTimeout(300);await idle();`;
+(async()=>{const words=async k=>{console.log('=====',k,'words so far',await G.p.evaluate(()=>window.WORDS),JSON.stringify(await G.p.evaluate(()=>({flags:Object.keys(S.f).length,inv:S.inv,june:S.june,owe:S.owe}))))};
+const noJ=s=>s.replace(/const J=\(room,f,x\)=>.*?;const part/s,'const J=async(room)=>{const r=(await st()).room;if(room==="hall"&&r==="street")await click("lodge")};const part');
+await run('play.js',['1'],s=>s);await words('one a');await run('play.js',['2'],noJ);await run('play.js',['3'],noJ);await words('one b');
+if(await G.p.evaluate(()=>document.querySelector('#end').hidden)){console.log('ACT ONE NOT DONE');await G.real.close();return}
+await run('play2.js',['all'],s=>s.replace(/await p\.evaluate\(\(\)=>\{localStorage\.setItem\('lodgewar\.act1'.*?await idle\(\);/s,()=>NEXT));await words('two');
+await run('play3.js',['start'],s=>s.replace(/await p\.evaluate\(\(\[f,x\]\)=>\{document.*?\[A2,X\]\);await idle\(\);/s,()=>NEXT));await words('three');
+await run('play4.js',['start'],s=>s.replace(/await p\.evaluate\(\(\[f,x\]\)=>\{document.*?\[A3,X\]\);await idle\(\);/s,()=>NEXT));await words('four');
+await run('play5.js',['0',process.argv[2]||'swap'],s=>s.replace(/p\.evaluate\(\(\[f,from\]\)=>\{document.*?\[f,from\]\)\.catch\(\(\)=>\{\}\);/s,()=>NEXT.replace('await idle();','')));await words('five');
+fs.writeFileSync(require('path').join(__dirname,'out/script.txt'),(await G.p.evaluate(()=>window.TX)).join('\n'));await G.real.close()})();
