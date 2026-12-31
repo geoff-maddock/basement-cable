@@ -116,7 +116,7 @@ class World extends Phaser.Scene{
     for(const k in this.actors){const a=this.actors[k];if(a.barkEl){[a.barkEl.style.left,a.barkEl.style.top]=this.onScreen(a.sx,a.sy-64-a.z*29.4)}}}
 }
 /** Run a scene that takes control away from the player until it ends */
-async function act(f){UI.busy++;UI.hold(null);$('#hud').classList.add('dim');G.world&&G.world.tip(null);try{return await f()}catch(e){console.error(e)}finally{UI.busy--;if(!UI.busy)$('#hud').classList.remove('dim');UI.inv();save()}}
+async function act(f){UI.busy++;UI.hold(null);$('#hud').classList.add('dim');G.world&&G.world.tip(null);try{return await f()}catch(e){console.error(e)}finally{UI.busy--;if(S&&S.act===3&&F('dishes')&&!F('peace'))goal3();if(!UI.busy)$('#hud').classList.remove('dim');UI.inv();save()}}
 const A=n=>G.world.actors[n],say=(...a)=>UI.say(...a),choose=(...a)=>UI.choose(...a);
 const has=k=>S.inv.includes(k)||S.brags.includes(k),give=(k,quiet)=>{if(!has(k)){(BRAGS[k]?S.brags:S.inv).push(k);if(!quiet){SND.get_();UI.toast(BRAGS[k]?'Big Talk learned: “'+BRAGS[k].line+'”':'You have: '+ITEMS[k].name)}UI.inv()}},lose=k=>{S.inv=S.inv.filter(x=>x!==k);S.brags=S.brags.filter(x=>x!==k);UI.inv()};
 const save=()=>{if(!S||!S.room||S.fight||window.FAST&&!window.SAVETEST)return;const d=A('dale');if(d){S.x=d.gx;S.y=d.gy;S.dir=d.dir}try{localStorage.setItem('lodgewar.save',JSON.stringify(S))}catch(e){}};

@@ -156,3 +156,6 @@ body:has(#say:not([hidden])) #pad,body:has(#choices:not([hidden])) #pad{bottom:a
 @media(max-width:900px){#pad{font-size:.78em;left:8px;bottom:8px;padding:5px 8px}body:has(#say:not([hidden])) #pad,body:has(#choices:not([hidden])) #pad{display:none}}@media(max-width:560px){#pad{max-width:calc(100vw - 16px);left:8px;right:8px}}@media(max-width:900px),(hover:none){#pad kbd{display:inline-block}}
 @media(max-height:480px){#pad{font-size:.66em;gap:2px;max-width:30vw}}
 #pad{transition:opacity .2s}#pad.thin{opacity:.42}
+/* what to do and why, while the action runs */
+#aim{position:fixed;left:50%;top:84px;translate:-50% 0;z-index:3;max-width:min(34em,90vw);padding:9px 16px;background:#f4ecd8;color:#1a1428;border:3px solid #1a1428;outline:3px solid var(--gold);text-align:center;font-size:1.12em;line-height:1.25;pointer-events:none}#aim.new{animation:aim .5s steps(5)}@keyframes aim{0%{scale:1.25;background:var(--gold)}}@media(max-height:480px){#aim{top:48px;font-size:.85em;padding:5px 10px}}@media(max-width:560px){#aim{top:110px}}
+@media(max-height:480px){#bars{left:auto;right:10px;transform:none;bottom:10px;width:min(300px,42vw);font-size:.75em}}

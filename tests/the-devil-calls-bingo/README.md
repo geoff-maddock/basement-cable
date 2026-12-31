@@ -42,6 +42,7 @@ These play the game in a headless browser. They serve the repo themselves.
 | `arrive.js`, `spots.js` | Jack arrives in the open, in the right place; everything in a room can be reached |
 | `fights.js`, `controls.js` | Pictures of the health meters and the controls panel in each action scene |
 | `pieces.js` | Every way to hand over the three pieces ends Act Two |
+| `cave.js` | Plays the cave-in with real keys and mouse; `easy`, and a screen size, are optional |
 | `punch.js` | Each punch, the bars and the number shown agree |
 | `cover.js` | Draws the channel cover |
 
