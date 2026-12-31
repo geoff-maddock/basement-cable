@@ -18,7 +18,7 @@ const paper=(w,h,col,html,o={})=>({w,h,html:`<div class="sheet ${o.cls||''}" sty
 const row=(a,b,c='')=>`<p class="r"><b>${a}</b><i class="${c}">${b}</i></p>`,inkd=(t,c='')=>`<i class="hand ${c}">${t}</i>`;
 const PAW='<svg class="paw" viewBox="0 0 12 11" shape-rendering="crispEdges"><path d="M1 3h2v3H1zM4 0h2v3H4zM7 1h2v3H7zM10 4h2v2h-2zM4 5h4v1h1v4H8v1H4v-1H3V6h1z"/></svg>',FISH_='<svg class="paw" viewBox="0 0 16 8" shape-rendering="crispEdges"><path d="M4 1h6v1h2v1h1v2h-1v1h-2v1H4V6H3V5H2v1H0V2h2v1h1V2h1z"/></svg>';
 const SIGS=[['badger','Badger','Stosh'],['muskrat','Muskrat','Deacon Ruiz'],['heron','Heron','Winifred Finch'],['walleye','Walleye','Big Arlene '+FISH_]];
-const HERE={laundry:[17,60],pump:[17,60],club:[80,34],grave:[80,34],golf:[80,34],ice:[80,75]};
+const HERE={flats:[17,60],laundry:[17,60],pump:[17,60],club:[80,34],grave:[80,34],golf:[80,34],ice:[80,75]};
 const CLOSE={
   fez:()=>pic('fez'),efez:()=>pic('efez'),cod:()=>pic('cod'),coin:()=>pic('coin'),beer:()=>pic('beer'),mop:()=>pic('mop'),charcoal:()=>pic('charcoal'),chair:()=>pic('chair'),crank:()=>pic('crank'),balls:()=>pic('balls'),ring:()=>pic('ring'),finger:()=>pic('finger'),visor:()=>pic('visor'),
   dish_m:()=>pic('dish_m'),dish_h:()=>pic('dish_h'),dish_w:()=>pic('dish_w'),dish_b:()=>pic('dish_b'),
@@ -58,7 +58,7 @@ function peek(k){if(!k)return LK.off();if(CLOSE[k])LK.put(k)}
 UI.look=async k=>{if(!CLOSE[k])return;const L=$('#look'),cap=$('#look-say'),tb=$('#look-turn'),pb=$('#look-put');
   L.classList.add('on');LK.open_=1;const show=q=>{const s=SAYS[q];cap.textContent=typeof s==='function'?s():s?s[0]:ITEMS[q]?ITEMS[q].hint||'':'';cap.hidden=!cap.textContent;tb.hidden=!backOf(q);LK.put(q);requestAnimationFrame(()=>LK.fit())};show(k);SND.tick();
   if(window.FAST&&!window.LOOKS){LK.off();return}
-  await new Promise(done=>{const end=()=>{removeEventListener('keydown',key,true);tb.onclick=pb.onclick=L.onclick=null;SND.tick();done()},key=e=>{if(e.code==='Tab')return;if((e.code==='Enter'||e.code==='Space')&&document.activeElement===tb&&!tb.hidden)return e.stopPropagation();e.stopPropagation();if(['Escape','Enter','Space','KeyE'].includes(e.code)){e.preventDefault();end()}};
+  await new Promise(done=>{const end=()=>{removeEventListener('keydown',key,true);tb.onclick=pb.onclick=L.onclick=null;SND.tick();done()},key=e=>{if(e.code==='Tab')return;if(e.code==='KeyT'&&!tb.hidden){e.stopPropagation();tb.click();return}if((e.code==='Enter'||e.code==='Space')&&document.activeElement===tb&&!tb.hidden)return e.stopPropagation();e.stopPropagation();if(['Escape','Enter','Space','KeyE'].includes(e.code)){e.preventDefault();end()}};
     addEventListener('keydown',key,true);tb.onclick=e=>{e.stopPropagation();SND.tick();const b=backOf(LK.k);if(b==='no'){cap.textContent='Nobody reads the back.';tb.hidden=true}else show(b)};pb.onclick=L.onclick=e=>{e.stopPropagation();if(!LK.finger)end()};pb.focus({preventScroll:true})});LK.off()};
 async function lookAt(k){if(UI.busy||UI.open||!S||!S.room||S.fight||!ITEMS[k])return;UI.hold(null);if(READ[k])return useSelf(k);await act(()=>UI.look(k))}
 {const u=useSelf;useSelf=async k=>{if(!READ[k])return u(k);UI.hold(null);peek(k);try{await u(k)}finally{LK.off()}if(!window.FAST||window.LOOKS)await act(()=>UI.look(k))}}

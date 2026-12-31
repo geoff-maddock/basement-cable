@@ -16,7 +16,7 @@ function title(){const w=G.world;S=null;UI.goal=UI.goal;$('#hud').hidden=true;$(
 G.start=()=>title();World.prototype.onReady=()=>title();
 $('#say').onclick=()=>UI.skip&&UI.skip();
 $('#game').addEventListener('click',()=>UI.skip&&!UI.pending&&UI.skip());
-$('#b-lou').onclick=()=>askLou();$('#b-hot').onclick=()=>G.world.showAll();$('#b-menu').onclick=()=>UI.menu();
+$('#b-lou').onclick=()=>askLou();$('#b-hot').onclick=()=>G.world.showAll();$('#b-menu').onclick=()=>UI.menu();$('#b-notes').onclick=e=>{e.currentTarget.blur();Notes.open()};
 const runBtn=()=>$('#b-run').classList.toggle('on',!!SET.run);$('#b-run').onclick=e=>{SET.run=!SET.run;saveSet();SND.tick();runBtn();e.currentTarget.blur()};runBtn();$('#b-jump').onclick=e=>{e.currentTarget.blur();G.world.jump()};
 $('#alone').onclick=()=>UI.held&&useSelf(UI.held);
 $('#m-easy').onchange=e=>{SET.easy=e.target.checked;saveSet()};
@@ -29,4 +29,4 @@ for(const e of['pointerdown','keydown'])document.addEventListener(e,()=>SND.star
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();if(SND.ac)document.hidden?SND.ac.suspend():SND.ac.resume()});
 addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'){if(!$('#title').hidden||!$('#end').hidden)return;UI.open?UI.close():UI.held?UI.hold(null):UI.menu();return}
   if(!UI.open&&(e.code==='Space'||e.code==='Enter')&&UI.skip&&!UI.pending){e.preventDefault();UI.skip();return}
-  if(UI.open||!S)return;if(e.code==='Space'&&!UI.pending){e.preventDefault();G.world.jump();return}if(e.code==='KeyE'||e.code==='Enter'){G.world.useNear();return}if(e.code==='KeyH')G.world.showAll();if(e.code==='KeyL')askLou()});
+  if(e.code==='KeyN'&&!$('#notes').hidden){UI.close();return}if(UI.open||!S)return;if(e.code==='KeyN'){Notes.open();return}if(e.code==='Space'&&!UI.pending){e.preventDefault();G.world.jump();return}if(e.code==='KeyE'||e.code==='Enter'){G.world.useNear();return}if(e.code==='KeyH')G.world.showAll();if(e.code==='KeyL')askLou()});

@@ -24,7 +24,7 @@ Object.assign(World.prototype,{
   canRoam(){const d=this.actors.dale;return S&&d&&this.r&&!UI.busy&&!UI.open&&!S.fight&&!this.mode&&$('#title').hidden?d:null},
   /** Space, while exploring */
   jump(){const d=this.canRoam();if(!d||d.air)return;let[vx,vy]=wish(),go=vx||vy;if(!go&&d.path.length){const a=Math.atan2(d.path[0][1]-d.gy,d.path[0][0]-d.gx);vx=Math.cos(a);vy=Math.sin(a);go=1}if(!go){const a=d.dir*Math.PI/4;vx=Math.cos(a);vy=Math.sin(a)}
-    const fast=go&&(running()||d.dash),l=this.leap(d,vx,vy,go?fast?2.5:1.4:0,go?fast?3.2:2.2:2.2,()=>{SND.step(this.name==='street');SND.thud();if(this.name==='street')burst(this,d.sx,d.sy,9,[0xdfe8fb,0xffffff],{r:20,fall:2});if(d.path.length){const e=d.path[d.path.length-1],p=this.route(d.gx,d.gy,e[0],e[1]);d.path=p||[];if(!d.path.length&&d.arrive)d.arrive()}});
+    const fast=go&&(running()||d.dash),l=this.leap(d,vx,vy,go?fast?2.5:1.4:0,go?fast?3.2:2.2:2.2,()=>{SND.step(SNOWY(this.name));SND.thud();if(SNOWY(this.name))burst(this,d.sx,d.sy,9,[0xdfe8fb,0xffffff],{r:20,fall:2});if(d.path.length){const e=d.path[d.path.length-1],p=this.route(d.gx,d.gy,e[0],e[1]);d.path=p||[];if(!d.path.length&&d.arrive)d.arrive()}});
     romp(l.over?'over':'jump')},
   /** The nearest person or thing Jack could use from here */
   near(){const d=this.canRoam();if(!d)return null;let b=null,bd=2.1;const see=(h,x,y,k)=>{const a=Math.atan2(y-d.gy,x-d.gx)-d.dir*Math.PI/4,q=Math.hypot(x-d.gx,y-d.gy),e=q+(q>.5?(1-Math.cos(a))*.45:0)+k;if(q<2.1&&e<bd){bd=e;b=h}};

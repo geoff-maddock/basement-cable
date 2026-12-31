@@ -23,20 +23,23 @@
 <div id="game"></div>
 <div id="barks" aria-hidden="true"></div>
 <div id="tip" hidden></div>
+<div id="exits"></div>
 <div id="hud" hidden>
   <div id="goal" hidden><span></span></div>
-  <div id="corner"><button id="b-run" title="Keep running (or hold Shift)">Run</button><button id="b-jump" title="Jump (Space)">Jump</button><button id="b-lou" title="Ask Lou for a hint (L)">Ask Lou</button><button id="b-hot" title="Show everything you can click (H)">Show all</button><button id="b-menu" title="Menu (Esc)">Menu</button></div>
+  <div id="corner"><button id="b-run" title="Keep running, or hold Shift">Run<kbd>Shift</kbd></button><button id="b-jump" title="Jump">Jump<kbd>Space</kbd></button><button id="b-notes" title="Important things people told you">Notebook<kbd>N</kbd></button><button id="b-lou" title="Ask Lou for a hint (L)">Ask Lou<kbd>L</kbd></button><button id="b-hot" title="Show everything you can click">Show all<kbd>H</kbd></button><button id="b-menu" title="Menu">Menu<kbd>Esc</kbd></button></div>
   <div id="tray"><div id="bag"></div><div id="talkbag"></div></div>
 </div>
-<div id="held-row"><p id="held" hidden></p><button id="lookb" hidden>Look at it</button><button id="alone" hidden></button></div>
+<div id="held-row"><p id="held" hidden></p><button id="lookb" hidden>Look at it<kbd>R</kbd></button><button id="alone" hidden></button></div>
 <div id="bars-top"></div>
+<div id="vs" hidden></div><div id="pad" hidden></div>
 <div id="bars"><div class="bar" id="b1" hidden><span></span><b><i></i></b></div><div class="bar" id="b2" hidden><span></span><b><i></i></b></div></div><button id="skip" hidden>Skip this part</button>
 <div id="toasts" role="status"></div><div id="chat" hidden><i></i><p><b></b> <span></span></p></div>
 <div id="fade" class="on"></div>
-<div id="map" hidden><h2>Fun in Accord!</h2><div class="paper"><svg viewBox="0 0 420 230" aria-label="Map of Accord with three destinations"><path d="M20 150 C90 120 130 175 210 140 S340 120 402 150" fill="none" stroke="#b8743c" stroke-width="7"/><path d="M20 150 C90 120 130 175 210 140 S340 120 402 150" fill="none" stroke="#f3e4b8" stroke-width="1.5" stroke-dasharray="7 6"/><path d="M0 196 C60 180 90 214 150 196 S220 214 250 230 L0 230Z" fill="#7fb0c4"/><ellipse cx="346" cy="58" rx="58" ry="28" fill="#cfe4ee" stroke="#7fb0c4" stroke-width="3"/><path d="M60 88 L98 34 L136 88Z" fill="#7f9c5c"/><path d="M98 34 l0 -16 l14 6 l-14 6" fill="#b0302c"/><g stroke="#8a5a34" stroke-width="2" fill="#b0522a"><rect x="188" y="112" width="24" height="18"/><path d="M188 112l12-11 12 11z" fill="#7a2a18"/></g><g fill="#3a2416" font-family="Pixelify Sans" text-anchor="middle"><text x="200" y="95" font-size="12">Lodge Row</text><text x="98" y="106" font-size="15" font-weight="600">Heron Hill</text><text x="98" y="119" font-size="10">(private)</text><text x="86" y="184" font-size="15" font-weight="600">The Flats</text><text x="346" y="60" font-size="15" font-weight="600">Lake Contrary</text><text x="346" y="73" font-size="10">ask about the fish</text></g><g stroke="#c02828" stroke-width="3" fill="none"><circle cx="98" cy="106" r="0"/><path d="M40 98l10 10m0-10l-10 10M34 176l10 10m0-10l-10 10M270 54l10 10m0-10l-10 10"/></g></svg></div></div>
-<div id="look" hidden role="dialog" aria-label="A closer look"><div id="look-pic"></div><div id="look-foot"><p id="look-say"></p><button id="look-turn" hidden>Turn it over</button><button id="look-put">Put it away</button></div></div>
+<div id="map" hidden role="dialog" aria-label="Map of Accord"><h2>Where to?</h2><div class="travel"><img src="assets/close/map.png" alt=""><canvas id="map-fog" width="384" height="248"></canvas><canvas id="map-top" width="384" height="248"></canvas></div><button id="map-stay">Stay here<kbd>Esc</kbd></button></div>
+<div id="look" hidden role="dialog" aria-label="A closer look"><div id="look-pic"></div><div id="look-foot"><p id="look-say"></p><button id="look-turn" hidden>Turn it over<kbd>T</kbd></button><button id="look-put">Put it away<kbd>Esc</kbd></button></div></div>
+<div id="notes" hidden role="dialog" aria-label="Notebook"><div class="book"><header><h2>Things I was told</h2><div role="group" aria-label="Pages"><button data-k="told">Worth remembering</button><button data-k="side">Side stories</button><button data-k="said">Just now</button></div><button id="n-close">Close<kbd>N</kbd></button></header><div id="n-body" tabindex="0"></div></div></div>
 <div id="choices" hidden></div>
-<div id="say" hidden tabindex="0"><div id="face"></div><div id="line"><b id="who"></b><p id="words"></p></div><i id="next" hidden></i></div>
+<div id="say" hidden tabindex="0"><div id="face"></div><div id="line"><b id="who"></b><p id="words"></p></div><i id="next" hidden><kbd>Space</kbd></i></div>
 <div id="card" hidden></div>
 <section id="title">
   <div id="t-body">
@@ -53,15 +56,15 @@
   <div id="m-text" role="group" aria-label="Text size"><span>Text size</span><button data-k="">Normal</button><button data-k="large">Large</button><button data-k="larger">Larger</button></div>
   <label><input type="checkbox" id="m-easy"> Story mode: gentler fights</label>
   <div id="m-faces" role="group" aria-label="Portraits"><span>Portraits</span><button data-k="pixel"><i style="background-image:url(assets/pixfaces/dale.png)"></i>Pixel art</button><button data-k="3d"><i style="background-image:url(assets/faces/dale.png)"></i>3D</button></div>
-  <ul><li>Click: walk, talk, use. Double-click: run there</li><li>WASD or arrows: walk. Hold Shift: run</li><li>Space: jump, over anything about table height</li><li>Right-click: look. Works on things you carry, too</li><li>E: use whatever is nearest</li><li>H: show everything you can click</li><li>L: ask Lou, who will remember it</li><li>Driving: mouse or arrow keys to steer, click for the horn</li><li>In a fight: click to punch, hold for a haymaker, Space to jump, click in the air to kick, right-click or E to roll</li></ul>
-  <button id="m-resume" class="big">Back to it</button><button id="m-quit">Save and quit to title</button>
+  <ul><li>Click: walk, talk, use. Double-click: run there</li><li>WASD or arrows: walk. Hold Shift: run</li><li>Space: jump, over anything about table height</li><li>Right-click: look. Works on things you carry, too</li><li>E: use whatever is nearest</li><li>N: your notebook, with the things people told you</li><li>H: show everything you can click</li><li>L: ask Lou, who will remember it</li><li>Driving: mouse or arrow keys to steer, click for the horn</li><li>In a fight: click to punch, hold for a haymaker, Space to jump, click in the air to kick, right-click or E to roll</li></ul>
+  <button id="m-resume" class="big">Back to it<kbd>Esc</kbd></button><button id="m-quit">Save and quit to title</button>
 </div></div>
 <section id="end" hidden><div></div></section>
 <script src="js/phaser.min.js"></script>
-<script src="js/ui.js"></script><script src="js/fxmap.js"></script><script src="js/sound.js"></script><script src="js/engine.js"></script><script src="js/modes.js"></script><script src="js/drive.js"></script><script src="js/move.js"></script><script src="js/wear.js"></script><script src="js/talk.js"></script><script src="js/story.js"></script><script src="js/acts.js"></script><script src="js/act2.js"></script><script src="js/modes2.js"></script>
-<script src="js/act3.js"></script>
+<script src="js/ui.js"></script><script src="js/fxmap.js"></script><script src="js/sound.js"></script><script src="js/engine.js"></script><script src="js/modes.js"></script><script src="js/drive.js"></script><script src="js/move.js"></script><script src="js/wear.js"></script><script src="js/talk.js"></script><script src="js/story.js"></script><script src="js/acts.js"></script><script src="js/map.js"></script><script src="js/act2.js"></script><script src="js/modes2.js"></script>
+<script src="js/act3.js"></script><script src="js/extras.js"></script>
 <script src="js/modes3.js"></script>
 <script src="js/act4.js"></script><script src="js/modes4.js"></script>
-<script src="js/act5.js"></script><script src="js/modes5.js"></script><script src="js/look.js"></script><script src="js/main.js"></script>
+<script src="js/act5.js"></script><script src="js/modes5.js"></script><script src="js/modes6.js"></script><script src="js/wonders.js"></script><script src="js/spirits.js"></script><script src="js/look.js"></script><script src="js/aids.js"></script><script src="js/main.js"></script>
 </body>
 </html>

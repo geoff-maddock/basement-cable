@@ -8,13 +8,9 @@ function companion(who='june'){const w=G.world,d=A('dale');if(!d||!d.sp)return;l
 const JUNE_DEF={label:'June',look:()=>T(F('gown')?'dale: Whoever lost that dress in 1929 lost it so she could find it. That\'s the only explanation.':['dale: She\'s got my hat on straighter than I ever did.','dale: She\'s counting something. I don\'t know what. Exits, probably.'][(S.n.jl2=(S.n.jl2||0)+1)&1]),give:k=>k==='clip'?refuse('june')():k==='beer'?null:null,
   use:()=>{const L=JUNE_SAYS[S.room]||JUNE_SAYS.any;return turn('js_'+S.act+S.room,...(typeof L==='function'?L():L))}};
 /* ---- the map */
-const PLACES={street:{at:[200,121],label:'Lodge Row',mark:'truck'}};
-async function pickPlace(L){const m=$('#map'),box=m.querySelector('.paper');box.querySelectorAll('button').forEach(b=>b.remove());m.hidden=false;m.classList.add('pick');SND.wood();
-  const v=await new Promise(done=>{const end=k=>{box.querySelectorAll('button').forEach(b=>b.remove());m.classList.remove('pick');removeEventListener('keydown',key);done(k)},key=e=>{const n=+e.key-1;if(L[n])end(L[n].room);if(e.code==='Escape')end(null)};addEventListener('keydown',key);
-    L.forEach((p,i)=>{const b=el('button',p.done?'done':p.here?'here':'');b.style.left=p.at[0]/4.2+'%';b.style.top=p.at[1]/2.3+'%';b.append(el('i','',p.done?'✓':i+1),el('span','',p.label+(p.here?' (you are here)':'')));b.onclick=e=>{e.stopPropagation();SND.tick();end(p.here?null:p.room)};box.append(b)});
-    const s=el('button','stay','Stay here');s.onclick=e=>{e.stopPropagation();end(null)};box.append(s);if(window.AUTO){const o=L.filter(p=>!p.here).map(p=>[p.label,p.room]);setTimeout(()=>end(window.GOTO&&o.some(q=>q[1]===window.GOTO)?window.GOTO:window.AUTO(o)??o[0][1]),2)}});return v}
+const PLACES={street:{label:'Lodge Row',mark:'truck'}};
 async function travel(){const L=Object.entries(PLACES).filter(([k,p])=>!p.when||p.when()).map(([k,p])=>({...p,room:k,here:S.room===k,done:p.isDone&&p.isDone()}));if(L.length<2)return turn('nomap','dale: I could drive somewhere. But whatever I\'m supposed to be doing is back in that lodge.','june: Not now, Jack. One thing at a time.');const v=await pickPlace(L);if(!v){$('#map').hidden=true;return}
-  const B=TRIPS[S.act]||[],n=S.n['trip'+S.act]=(S.n['trip'+S.act]||0)+1;SND.horn();await UI.fade(1,350);$('#map').hidden=true;SND.music('road');if(B[n-1])await T(B[n-1]);else await wait(500);
+  const B=TRIPS[S.act]||[],n=S.n['trip'+S.act]=(S.n['trip'+S.act]||0)+1;if(window.FAST)SND.horn();await UI.fade(1,350);$('#map').hidden=true;SND.music('road');if(B[n-1])await T(B[n-1]);else await wait(500);
   await enter(v,PLACES[v].mark||'in');await UI.fade(0,700);if(PLACES[v].arrive)await PLACES[v].arrive()}
 /* ---- "Skip this part": offered after two losses in any action scene */
 function offerSkip(win){let b=$('#skip');if(!b||!b.hidden)return;b.hidden=false;UI.toast('No shame in it: there is a button to skip this part, if you want it.',5000);b.onclick=e=>{e.stopPropagation();b.hidden=true;b.blur();win()}}
