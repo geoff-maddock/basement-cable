@@ -220,9 +220,11 @@ const actorDef=k=>S&&S.room&&(k==='june'&&S.act>1?JUNE_DEF:k==='gerald'&&S.act==
 const TUNES={hall:'hall',temple:'temple',freezer:'freezer',street:'street',diner:'diner',store:'diner'};
 function person(name,sheet,gx,gy,dir,o={}){const a=new Actor(G.world,name,sheet,gx,gy,dir);Object.assign(a,o);if(o.sit){a.anim='sit';a.fixed=1;a.dz=.18}a.draw();return a}
 const SPOT_AT=k=>{const s=G.world.r.spots[k];return s?[...s.stand,2]:null};
+/* coming in by a thing in the room rather than a named mark: stand at it, facing in */
+const markAt=k=>{const r=G.world.r,s=r.spots[k];if(!s)return null;const[x,y]=s.stand;return[x,y,(Math.round(Math.atan2(r.size[1]/2-y,r.size[0]/2-x)/(Math.PI/4))+8)%8]};
 async function enter(room,mark){
   const w=G.world;S.room=room;w.open(room);const m=w.r.marks;
-  const st={lodge:[6.2,1.6,2],diner:[26.2,1.7,2],store:[1.9,12.8,0],exit:[14.5,10.9,4],panel:[13.6,1.6,2],truck:[18.4,12.6,4],kitchen_:[8.6,1.6,2],keep_hall:G.world.r&&SPOT_AT('hall')}[mark]||m[mark]||(m.in||[6,6,1]);if(mark)person('dale',looks('dale'),...st);
+  const st=({street:{lodge:[6.2,1.6,2],diner:[26.2,1.7,2],store:[1.9,12.8,0],keep_hall:SPOT_AT('hall')},hall:{exit:[14.5,10.9,4],panel:[13.6,1.6,2],kitchen_:[8.6,1.6,2]}}[room]||{})[mark]||m[mark]||markAt(mark)||(m.in||[6,6,1]);if(mark&&!w.isFree(st[0],st[1])){const q=w.nearest(st[0],st[1]);if(q){st[0]=(q[0]+.5)/4;st[1]=(q[1]+.5)/4}}if(mark)person('dale',looks('dale'),...st);
   if(room==='hall'){
     if(!F('raid')){person('stosh','stosh',2.7,4.2,0);person('dolores','dolores',.55,9.2,0,{fixed:1});person('marge','marge',5,.15,2,{fixed:1});person('ed','ed',12.9,1.35,2,{fixed:1});person('teddy','teddy',12.85,6.9,2);
       const H=[['hart1','badg1',4.55,3.9,2],['hart2','badg2',10.64,3.9,2]];H.forEach(h=>person(...h,{sit:1}));

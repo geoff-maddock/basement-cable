@@ -2,18 +2,20 @@
 const $=s=>document.querySelector(s),/** Like setTimeout, but holds on while an action scene is paused */
 later=(f,ms)=>setTimeout(()=>{if(!UI.paused())return f();const iv=setInterval(()=>{if(!UI.paused()){clearInterval(iv);f()}},50)},ms),wait=ms=>new Promise(r=>later(r,ms*(window.FAST?.02:1)));
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const NAMES={dale:'Jack',june:'June',walt:'Walt',stosh:'Stosh',dolores:'Dolores',marge:'Marge',ed:'Big Ed',teddy:'Teddy',dot:'Dot',gus:'Gus',grade:'Mr. Grade',yield_:'Mr. Yield',merge:'Mr. Merge',lou:'Lou, on the CB',hart1:'Ray Hartley',hart2:'Roy Hartley',all:'Everybody',snowman:'Snowman',goat:'The goat',voice:'A voice below'};
-const TINT={dale:'#ffcf6a',june:'#ff8f8f',walt:'#d9b8ff',stosh:'#9fe0bf',dolores:'#a9d8f0',marge:'#9fe6dc',ed:'#ff9c9c',teddy:'#ffb27a',dot:'#ffa0c8',gus:'#a8ecff',grade:'#ff9a4a',yield_:'#ff7a5a',merge:'#ffc05a',lou:'#b6ff9a'};
-const VOICE={dale:150,june:290,walt:125,stosh:95,dolores:330,marge:215,ed:75,teddy:250,dot:270,gus:140,grade:62,yield_:56,merge:70,lou:118,hart1:130,hart2:135,goat:180,snowman:400,voice:50};
+const NAMES={dale:'Jack',june:'June',walt:'Walt',stosh:'Stosh',dolores:'Dolores',marge:'Marge',ed:'Big Ed',teddy:'Teddy',dot:'Dot',gus:'Gus',grade:'Mr. Grade',yield_:'Mr. Yield',merge:'Mr. Merge',lou:'Lou, on the CB',hart1:'Ray Hartley',hart2:'Roy Hartley',all:'Everybody',snowman:'Snowman',goat:'The goat',voice:'A voice below',petrakis:'Mrs. Petrakis'};
+const TINT={dale:'#ffcf6a',june:'#ff8f8f',walt:'#d9b8ff',stosh:'#9fe0bf',dolores:'#a9d8f0',marge:'#9fe6dc',ed:'#ff9c9c',teddy:'#ffb27a',dot:'#ffa0c8',gus:'#a8ecff',grade:'#ff9a4a',yield_:'#ff7a5a',merge:'#ffc05a',lou:'#b6ff9a',petrakis:'#e8d08a'};
+const VOICE={dale:150,june:290,walt:125,stosh:95,dolores:330,marge:215,ed:75,teddy:250,dot:270,gus:140,grade:62,yield_:56,merge:70,lou:118,hart1:130,hart2:135,goat:180,snowman:400,voice:50,petrakis:310};
 /* *words between stars* are what happens, not what is said */
 const put=(p,t)=>{p.replaceChildren(...t.split('*').map((q,i)=>i%2?el('em','',q):document.createTextNode(q)))};
+/** Change a button's words and keep the key drawn on it */
+const label=(b,t)=>{const k=b.querySelector('kbd');b.replaceChildren(document.createTextNode(t));if(k)b.append(k)};
 const UI={
   busyTalk(){return !$('#say').hidden||!$('#choices').hidden},
   skip:null,busy:0,said:0,
   /** The menu is up in the middle of an action scene */
   paused(){return !!(this.open&&S&&S.fight)},
   /** One line of dialogue. mood: 's' smiling, 'w' worried. Resolves when the player clicks on. */
-  say(who,text,mood){this.said++;this.speaker=who;
+  say(who,text,mood){this.said++;this.speaker=who;if(S){(S.log=S.log||[]).push([who,text]);if(S.log.length>60)S.log.shift()}
     return new Promise(done=>{
       const box=$('#say'),p=$('#words'),f=$('#face');box.hidden=false;box.style.setProperty('--c',TINT[who]||'#e8dcc0');$('#who').textContent=who==='all'&&text[0]==='*'?'':NAMES[who]||who;
       const has=FACES.includes(who);f.hidden=!has&&who!=='lou';f.className=who==='lou'?'cb':'';f.style.backgroundImage=has?faceUrl(looks(who)):who==='lou'?`url(${this.cb||(this.cb=icon('cb').toDataURL())})`:'';f.style.backgroundPositionX='';
@@ -61,7 +63,7 @@ const UI={
   },
   hold(k){this.held=k;this.inv();const h=$('#held');h.hidden=!k;if(k)h.textContent=ITEMS[k]?`Using: ${ITEMS[k].name}. ${ITEMS[k].hint||'Click a person or thing.'}`:`Big Talk ready. Say it to a witness, under a lodge roof.`;if(k&&ITEMS[k])$('#alone').hidden=!ITEMS[k].self,$('#alone').textContent=k==='fez'&&S.wear==='fez'?'Take it off':ITEMS[k].self||'';else $('#alone').hidden=true},
   async menu(){if(this.open)return;this.open=1;G.world&&G.world.tip(null);if(this.paused())G.world.tweens.pauseAll();SND.tick();$('#menu').hidden=false;$('#m-music').sync();$('#m-sfx').sync();$('#m-easy').checked=SET.easy;setFaces(SET.faces);$('#m-resume').focus({preventScroll:true});$('#menu').scrollTop=0},
-  close(){if(this.paused())G.world.tweens.resumeAll();this.open=0;$('#menu').hidden=true}
+  close(){if(this.paused())G.world.tweens.resumeAll();this.open=0;$('#menu').hidden=true;$('#notes').hidden=true}
 };
 /* Little pictures for the things you carry, drawn as pixels */
 const ICONS={

@@ -2,6 +2,7 @@
    Grid: gx runs down-right, gy runs down-left, one unit is a metre. Depth is gx+gy. */
 const FACES=['dale','june','walt','stosh','dolores','marge','ed','teddy','dot','gus','grade'];
 const PEOPLE=['dale','june','walt','stosh','dolores','marge','ed','teddy','dot','gus','badg1','badg2','badg3','raider','bruiser','grade','yield_','merge'];
+const SNOWY=n=>n==='street'||n==='flats';
 const ROOMS=['hall','temple','freezer','street','diner','store'];
 const EXTRA=[]; // loose things that later acts bring with them
 const G={world:null};
@@ -30,7 +31,7 @@ class Actor{
       while(go>0&&this.path.length){const[x,y]=this.path[0],dx=x-this.gx,dy=y-this.gy,d=Math.hypot(dx,dy);if(d>.02)this.face(x,y);if(d<=go){this.gx=x;this.gy=y;this.path.shift();go-=d}else{this.gx+=dx/d*go;this.gy+=dy/d*go;go=0}}
       if(!this.path.length){this.dash=0;this.play('idle');if(this.arrive)this.arrive()}}
     const o=Math.floor(this.t*(FPS[this.anim]||5));this.t+=dt;const n=Math.floor(this.t*(FPS[this.anim]||5));
-    if((this.anim==='walk'||this.anim==='run')&&n!==o&&n%4===0&&this.name==='dale')SND.step(this.w.name==='street');
+    if((this.anim==='walk'||this.anim==='run')&&n!==o&&n%4===0&&this.name==='dale')SND.step(SNOWY(this.w.name));
     if(this.then&&n>=this.n){const f=this.then;this.then=null;f()}
     this.draw()}
   draw(){const[m,key]=this.src,an=m.anims[this.anim]||m.anims.idle||m.anims.all,f=Math.floor(this.t*(FPS[this.anim]||5)),i=this.fix!=null?this.fix:this.then||this.once?Math.min(f,an[1]-1):f%an[1],k=an[0]+(m.dirs===1?0:this.dir*an[1])+i,r=m.frames[k],p=this.w.px(this.gx,this.gy);
@@ -96,10 +97,11 @@ class World extends Phaser.Scene{
   /* ---- weather and light */
   flakes(n,k){this.wind=k;for(let i=0;i<n;i++){const s=this.keep(this.add.image(0,0,'dot').setDepth(800).setScale(i%5?.5:1).setAlpha(.35+.5*Math.random()));Object.assign(s,{ax:Math.random()*900,ay:Math.random()*560,v:(26+Math.random()*44)*k,w:Math.random()*6})}this.snow=this.bits.filter(b=>b.v)}
   ambient(n){
-    this.snow=null;if(n==='street'&&!(S&&S.f.dawn))this.flakes(170,1);
+    this.snow=null;if(n==='street'&&!(S&&S.f.dawn))this.flakes(170,1);if(n==='flats')this.flakes(130,1);
     this.glows=[];const g=(gx,gy,z,c,s,a,f=0)=>{const p=this.px(gx,gy,z),o=this.keep(this.add.image(p.x,p.y,'glow').setTint(c).setBlendMode('ADD').setScale(s).setAlpha(a).setDepth(700));o.a=a;o.f=f;this.glows.push(o)};
     if(n==='temple'){for(const[x,y,z]of[[1.7,.3,1.95],[13.4,.3,1.95],[.3,2,1.95],[.3,11.2,1.95],[4.3,4.3,1.45],[10.7,4.3,1.45],[4.3,10.6,1.45],[10.7,10.6,1.45]])g(x,y,z,0xff8a30,.62,.34,1);g(7.23,.7,3.2,0xff4020,.22,.5,.4);g(7.77,.7,3.2,0xff4020,.22,.5,.4)}
     if(n==='street'&&!(S&&S.f.dawn)){for(const[x,y]of[[3.2,2.8],[11,2.8],[22.6,2.8],[29.8,2.9],[5.6,12.6],[24,12.4]])g(x,y,3.4,0xffc060,.75,.30);if(!(S&&S.act>3))g(26.2,.1,3.95,0xff4a90,1.5,.20,.5);if(!(S&&S.act>3))g(9,.1,3.35,0x50c8ff,.8,.26,.6),g(18.6,14.6,1.2,0xfff0c0,.7,.25)}
+    if(n==='flats'){for(const[x,y]of[[7.2,3.5],[14.9,3.5],[.8,7.4],[18,11]])g(x,y,3.2,0xffc060,.7,.28);g(11.2,.1,4,0xff4a90,1.4,.2,.4);g(11.2,1,1.4,0xfff0c0,1.6,.2);g(16.4,.1,3.4,0xffd060,.4,.2);g(16,9.9,1,0xfff0c0,.7,.3)}
     if(n==='laundry'){this.dust('bubble');g(5.6,.3,2.3,0xff7ab0,.9,.2,.3)}if(n==='pump'){g(1.4,.4,2.1,0xffb050,.6,.3,1);g(12.6,.4,2.1,0xffb050,.6,.3,1);g(8.9,.5,3.3,0x60ffd0,.8,.18,.4)}
     if(n==='grave'||n==='ice'||n==='golf')this.flakes(n==='golf'?110:80,1);if(n==='grave'){g(14.6,5.8,1.3,0xff8a30,.8,.35,1);g(10.4,1.7,2.4,0xffc870,1.1,.22);g(8.9,12,3.4,0xffc060,.7,.3);g(12.4,5.2,3.4,0xffc060,.7,.3)}
     if(n==='club'){g(8.4,.7,.9,0xff8a30,1.1,.34,1);g(5.6,4.6,2.1,0xffe0a0,1,.2);g(9.8,7.4,2.1,0xffe0a0,1,.2)}

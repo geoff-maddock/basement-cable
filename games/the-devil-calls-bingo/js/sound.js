@@ -3,7 +3,7 @@
 const SND={
   ac:null,buf:{},pos:{},
   /* what you hear behind the music: by place, unless the tune says otherwise */
-  BG:{hall:'hall',temple:'cave',freezer:'ice',street:'wind',diner:'diner',store:'diner',laundry:'laundry',pump:'deep',grave:'night',club:'hall',golf:'deep',ice:'ice',tunnel:'cave',kitchen:'diner',social:'hall',corridor:'deep',vault:'deep',banquet:'hall',arena:'deep'},
+  BG:{hall:'hall',temple:'cave',freezer:'ice',street:'wind',diner:'diner',store:'diner',laundry:'laundry',pump:'deep',grave:'night',flats:'wind',club:'hall',golf:'deep',ice:'ice',tunnel:'cave',kitchen:'diner',social:'hall',corridor:'deep',vault:'deep',banquet:'hall',arena:'deep'},
   TUNEBG:{road:'truck',chase:'truck',backing:'truck',title:'night',lake:'wind',cave:'cave',dawn:'night',last:'wind'},
   start(){if(this.ac){this.ac.state!=='running'&&!document.hidden&&this.ac.resume&&this.ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=this.ac=new A(),G=(v,to)=>{const g=a.createGain();g.gain.value=v;g.connect(to);return g};
     const c=a.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=8;c.ratio.value=8;c.attack.value=.003;c.release.value=.18;this.out=G(1,c);c.connect(G(.8,a.destination));this.musv=G(0,this.out);this.mus=G(1,this.musv);this.fx=G(0,this.out);this.bg=G(.5,this.fx);this.apply(1);
