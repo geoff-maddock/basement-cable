@@ -24,6 +24,8 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 11 | [Full Count](https://geoff-maddock.github.io/full-count/) | World Series thriller |
 | 12 | [Unreal Estate](https://geoff-maddock.github.io/unreal-estate/) | Cozy building toy |
 | 13 | [Noise Complaint](https://geoffreymaddock.com/games/noise-complaint.html) | Sci-fi point and click |
+| 14 | [Unnatural Selection](https://geoff-maddock.github.io/unnatural-selection/) | Creature building lab |
+| 15 | [The Devil Calls Bingo](https://geoff-maddock.github.io/basement-cable/games/the-devil-calls-bingo/) | Isometric trucker adventure |
 | 20 | [critter.rave](https://geoffreymaddock.com/visualizers/critter-rave.html) | ASCII warehouse party |
 | 21 | [Illusions](https://geoffreymaddock.com/visualizers/illusions.html) | 24 mixes, 24 visualizers |
 | 22 | [Breakcore / Hardsound](https://geoffreymaddock.com/visualizers/breakcore-hardsound.html) | 12 mixes, 12 visualizers |
@@ -37,7 +39,7 @@ On a keyboard, type a channel number to jump to it, move with the arrow keys, an
 | 62 | [BxC Collective](https://geoffreymaddock.com/events/bxc/) | Breakcore and live hardware |
 | 63 | [ILLUSIONS: The Ritual](https://geoffreymaddock.com/events/illusions/) | Dark dance nights, since 2011 |
 
-The Mailman, Toward the Wrong Light, Final Frontier and Time Quest are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
+The Mailman, Toward the Wrong Light, Final Frontier, Time Quest and The Devil Calls Bingo are in this repo. The other channels are links to where each one already lives, so there is one copy to update and saved games carry on.
 
 ## Run it yourself
 

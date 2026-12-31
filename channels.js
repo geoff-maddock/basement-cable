@@ -155,6 +155,30 @@ const channelGroups = [
         post: 'https://geoffreymaddock.com/blog/noise-complaint/',
         isNew: true,
       },
+      {
+        number: 14,
+        title: 'Unnatural Selection',
+        kind: 'Creature building lab',
+        blurb:
+          'Build a creature out of any heads, limbs, wings and skins you like, then sew, solder, zip or slime it together. Throw the switch, watch it walk off, and print it as an old engraving.',
+        href: 'https://geoff-maddock.github.io/unnatural-selection/',
+        cover: 'covers/unnatural-selection.jpg',
+        coverAlt:
+          'Unnatural Selection: three patched-together creatures in a lab lined with specimen jars, a lion with a goat on its back, a toothy deep-sea fish dripping slime and a skull-faced stag with chrome legs',
+        isNew: true,
+      },
+      {
+        number: 15,
+        title: 'The Devil Calls Bingo',
+        kind: 'Isometric trucker adventure',
+        blurb:
+          'Four hundred folding chairs, one signature, and something under the bingo hall. Talk, brawl and drive through a snowed-in Ohio town of feuding lodges.',
+        href: 'games/the-devil-calls-bingo/index.html',
+        cover: 'covers/the-devil-calls-bingo.jpg',
+        coverAlt:
+          'The Devil Calls Bingo, in blackletter over five bingo balls, the last with horns: a grinning trucker in a red cap and a bingo caller in a green visor on a snowy street at night, with a pale man in a green hat behind them',
+        isNew: true,
+      },
     ],
   },
   {

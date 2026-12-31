@@ -1,0 +1,8 @@
+// Helpers for driving the game headlessly
+const {chromium}=require('playwright');
+const path=require('path'),fs=require('fs'),http=require('http');
+const ROOT=path.join(__dirname,'../..'),OUT=path.join(__dirname,'out')+path.sep;fs.mkdirSync(OUT,{recursive:true});
+const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};let up=null;
+/** Serves the repo for as long as the test runs */
+const site=()=>up||(up=new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{a.writeHead(e?404:200,{'content-type':TYPES[path.extname(f)]||'application/octet-stream'});a.end(d)})}).listen(0,'127.0.0.1',()=>{s.unref();r(`http://127.0.0.1:${s.address().port}/games/the-devil-calls-bingo/index.html`)})}));
+exports.boot=async(o={})=>{const b=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:o.w||1280,height:o.h||720}});p.errs=[];p.on('pageerror',e=>{p.errs.push(e.message+' '+(e.stack||'').split('\n')[1]);console.log('ERR',e.message,(e.stack||'').split('\n').slice(1,3).join('|'))});p.on('console',m=>{if(m.type()==='error')console.log('CON',m.text().slice(0,400))});if(o.init)await p.addInitScript(o.init);await p.goto(await site());await p.waitForFunction(()=>{const b=document.querySelector('#t-go');return b&&!b.disabled},{timeout:60000});return{b,p,shot:n=>p.screenshot({path:OUT+n+'.png'})}};
