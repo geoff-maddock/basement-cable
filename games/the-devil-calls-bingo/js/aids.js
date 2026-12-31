@@ -8,6 +8,7 @@ const EXITS={
   flats:[['truck','To the truck',()=>S.act!==4],['wash',0]],
   laundry:[['out','Way out'],['hatch',0,()=>F('knock')||F('hatch')]],pump:[['ladder','Way out']],
   grave:[['out','To the truck'],['club',0]],club:[['out','Way out']],ice:[['truck','To the truck',()=>S.act!==4]],
+  deep:[['kitchen','To the kitchen']],
   tunnel:[['out','Way back',()=>!F('found_walt')]],
   kitchen:[['out','Upstairs',()=>F('grip_possum')],...['badger','muskrat','heron','walleye'].map(k=>['door_'+k,0,()=>S.act===3])],
   social:[['doors','Way out',()=>S.act===3],['hatch',0,()=>S.act===3||S.act===4]],
@@ -66,7 +67,13 @@ const dn=k=>()=>!!F(k),past=n=>()=>S.act>n,NOTES=[
   [4,'dale',dn('see'),'My file says, "See what he calls himself." I know what I call myself. I say it on the radio every night, right after the name of the truck.',()=>F('bfile')||S.act>4],
   [4,'dale',dn('q_joke'),'Father Mike never finished the one about the two Muskrats and the ladder. He\'s the only one who knew how it ended.',()=>F('broke')||S.act>4],
   [4,'dale',dn('q_snow'),'Lenny Kowalczyk said he\'d bring Walt\'s snowblower back Saturday. That was seventeen years ago.',()=>F('broke')||S.act>4],
-  [4,'gerald',dn('no_vail'),'He\'s never sworn to anything, sir. Not once. He gets other people to.']];
+  [4,'gerald',dn('no_vail'),'He\'s never sworn to anything, sir. Not once. He gets other people to.'],
+  [1,'june',dn('snow_ok'),'You get the talent, and you get the customers. And you get the competition. *So whatever I say out loud, I get all of it.*'],
+  [2,'hank',dn('hank_ok'),'LIFETIME. GUARANTEE. *It covers anything that falls off.*',past(4)],
+  [3,'nana',dn('nana1'),'If you\'ve started anything with people tonight, you finish it. A favor half done is a door left open, and that\'s how he gets in. *There\'s a page in here for those: Side stories.*',()=>STORIES.every(s=>s.done())],
+  [3,'stosh',dn('act3done'),'Every lodge got a letter saying the others were coming to rob them, and nobody signed it. *Somebody wanted them all angry at once.*',dn('walt4')],
+  [4,'walt',dn('walt4'),'I typed those letters. He told me what to put. Get them cross, miss a Thursday or two, and I\'d be the fella who got the whole town back around one table.',past(4)],
+  [4,'fine',dn('fine_ok'),'"Reverse of receipt. Whoever signs accepts the goods as delivered, and every..." *And then it wouldn\'t say. It says he never reads it either.*',past(5)]];
 const Notes={page:'told',
   list(){return NOTES.map((n,i)=>({i,act:n[0],who:n[1],text:n[3],done:!!(n[4]&&n[4]()),on:!!n[2]()})).filter(n=>n.on&&n.act<=S.act)},
   fresh(){const seen=S.nb||[];return this.list().filter(n=>!n.done&&!seen.includes(n.i))},
@@ -77,6 +84,7 @@ const Notes={page:'told',
   show(k){this.page=k;const B=$('#n-body');B.replaceChildren();for(const b of document.querySelectorAll('#notes [data-k]'))b.classList.toggle('on',b.dataset.k===k);
     if(k==='told'){if(S.goal){const g=el('p','now');g.append(el('b','','Right now'),document.createTextNode(S.goal));B.append(g)}const L=this.list(),live=L.filter(n=>!n.done).reverse(),old=L.filter(n=>n.done).reverse();if(!L.length)B.append(el('p','none','Nobody\'s told you anything worth writing down yet. Go and talk to somebody.'));
       for(const n of live)B.append(this.row(n.who,n.text,this.new_&&this.new_.has(n.i)?'new':''));if(old.length){B.append(el('h3','','Taken care of'));for(const n of old)B.append(this.row(n.who,n.text,'done'))}}
+    else if(PAGES[k])PAGES[k].call(this,B);
     else{const L=(S.log||[]);if(!L.length)B.append(el('p','none','It\'s been quiet.'));for(const[w,t]of L)B.append(this.row(w,t,'said'));}
     B.scrollTop=k==='said'?B.scrollHeight:0;B.focus({preventScroll:true})}};
 $('#n-close').onclick=()=>UI.close();for(const b of document.querySelectorAll('#notes [data-k]'))b.onclick=()=>{SND.tick();Notes.show(b.dataset.k)};$('#notes').onclick=e=>{if(e.target.id==='notes')UI.close()};
@@ -93,6 +101,10 @@ setInterval(()=>Pad.tick(),110);
 const last_=n=>()=>md().rd!==n,read_=()=>F('scores'),HOW={
   runGoat:['Stay on the goat',[[['Mouse','← →'],'Lean the other way to stay level'],[['Click','Space'],'Grab on when the ring closes']]],
   runBrawl:['The brawl',[[MOVE,'Move'],[['Click'],'Punch. The third in a row hits harder',null,()=>!!jk().chair||!!jk().air],[['Hold','let go'],'Haymaker, three times as hard',()=>md().ch>.32,()=>!!jk().chair||!!jk().air],[['Click'],'Throw the chair!',()=>1,()=>!jk().chair],[['Space'],'Jump',null,()=>!!jk().air],[['Click'],'Flying kick, now!',()=>1,()=>!jk().air],[['Right-click','E'],'Roll clear when you see the !',()=>(md().foes||[]).some(f=>f.st==='wind')],[['Shift'],'Run']]],
+  runSnow:['The snow war',[[MOVE,'Move. Keep out of the red circles'],[['Click','E'],'Throw a snowball'],[['Hold','let go'],'A packed one: three times as hard',()=>md().ch>.4],[['Space'],'Jump over one']]],
+  runHank:['The Muffler Man',[[MOVE,'Move. He steps where you are',null,()=>md().rd>1],[['Hydrant'],'Stand by it, wait for the red circle, then get clear',()=>1,()=>md().rd>1],[['Hold E','Hold click'],'Pull off the vest, up close',()=>1,last_(2)],[[...MOVE],'Get clear when the red circle fills',null,last_(2)],[['Space'],'Jump']]],
+  runLink:['The Long Link',[[MOVE,'Move. Get round behind it'],[['Hold E','Hold click'],'Grab the tail, and hang on',()=>1],[['!'],'It\'s about to charge. Let go and dodge'],[['Space'],'Jump over the ham']]],
+  runFine:['The Fine Print',[[MOVE,'Stand between the lines'],[['Space'],'Jump over the words'],[['E','Click'],'Stamp it when it stops for breath',()=>!!$('#aim.go')]]],
   runMop:['Hold back the river',[[MOVE,'Move'],[['Click','Space'],'Sweep the wave back']]],
   runPipes:['Follow the knock',[[['Eyes'],'Watch the pipe that knocks'],[['Click'],'Pick it after they\'ve moved']]],
   runDuel:['The duel',[[['Eyes'],'Watch what he does, then answer it'],[['1','2','3'],'Pick your answer',()=>!$('#choices').hidden],[['Ceiling'],'He\'s swinging high. Duck',null,()=>!read_()],[['Cuffs'],'He\'s on one leg. Kick it',null,()=>!read_()],[['Father'],'That\'s the poke. Step aside',null,()=>!read_()]]],

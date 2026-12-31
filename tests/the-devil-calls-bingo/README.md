@@ -43,6 +43,8 @@ These play the game in a headless browser. They serve the repo themselves.
 | `fights.js`, `controls.js` | Pictures of the health meters and the controls panel in each action scene |
 | `pieces.js` | Every way to hand over the three pieces ends Act Two |
 | `cave.js` | Plays the cave-in with real keys and mouse; `easy`, and a screen size, are optional |
+| `strange.js` | Plays the snow war, the Muffler Man, the sausage dragon or the Fine Print from its story start (`snow`, `hank`, `link`, `fine`), with `keys` or `auto`; `easy`, and a screen size, are optional |
+| `strange_lose.js` | Loses each of those four twice, then uses the skip button |
 | `punch.js` | Each punch, the bars and the number shown agree |
 | `cover.js` | Draws the channel cover |
 
