@@ -39,7 +39,7 @@ const PITCH={
     fail:'ed: That\'s a lot of talking. I\'m going to look at the ceiling now.'},
   snowman:{who:'the snowman',need:4,
     charm:[['You\'ve got great bones. Well. Sticks.','snowman: ...Thank you. They are ash.',1],['I look at you, and I see a fella who deserves a little more of himself.','snowman: ...I have been feeling thin.',2]],
-    fast:[['There\'s a guy up the street who\'ll take all I\'ve got. I\'m only telling you because I like you.','snowman: ...What guy?',2],['I can\'t say. Tall. Top hat.','snowman: ...It is always the ones with the top hats.',1]],
+    fast:[['There\'s a guy up the street who\'ll take all I\'ve got. I\'m only telling you because I like you.','snowman: ...What guy?',2],['I can\'t say. Tall. Straw hat.','snowman: ...It is always the ones with the top hats.',1]],
     one:[['This isn\'t snow, friend. This is you, to go.','snowman: ...Ha.',1],['Act now, before spring.','snowman: *It gets ten degrees colder.* ...We do not say that word.',-1]],
     muscle:[['Buy the snow, or I go and get a hair dryer.','snowman: ...You would need to plug it in.',-1],['I\'ve got a very long cord.','snowman: ...You do not.',0]],
     beer:'snowman: *It runs slowly down through the middle of him.* ...Refreshing.',
