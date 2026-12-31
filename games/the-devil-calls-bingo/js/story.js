@@ -235,7 +235,7 @@ async function enter(room,mark){
   if(room==='diner'){person('dot','dot',1.05,3.6,0,{fixed:1});if(!F('freed')){const g=person('gus','gus',9.5,1.0,4,{sit:1});g.sp.setAlpha(.82)}}
   if(room==='store')person('teddy','teddy',6.6,.75,2,{fixed:1});
   if(S.act>1&&!F('alone')&&mark)companion();if(SETUP[room])SETUP[room](mark);
-  w.frameCam(1);SND.music(TUNES[room]);UI.inv();save();if(!F('t_move')&&!window.FAST){const iv=setInterval(()=>{if(!S||F('t_move'))return clearInterval(iv);if(G.world.canRoam()){set('t_move');clearInterval(iv);UI.toast('Jack can run and jump: hold Shift to run, press Space to jump. Double-click runs too, and WASD walks.',7500)}},600)}}
+  w.frameCam(1);SND.music(TUNES[room]);UI.inv();if(!UI.busy)save(); /* in a scene, the save from before it stands, so a reload can't land halfway through one */if(!F('t_move')&&!window.FAST){const iv=setInterval(()=>{if(!S||F('t_move'))return clearInterval(iv);if(G.world.canRoam()){set('t_move');clearInterval(iv);UI.toast('Jack can run and jump: hold Shift to run, press Space to jump. Double-click runs too, and WASD walks.',7500)}},600)}}
 async function go(room,mark){SND.wood();await UI.fade(1,300);await enter(room,mark);if(room==='diner'&&!F('dv')){set('dv')}await UI.fade(0,350)}
 /* ---------- Lou, who gives hints */
 async function askLou(){if(UI.busy||!S.room||S.fight||S.step==='temple')return;await act(async()=>{SND.squelch();let h;

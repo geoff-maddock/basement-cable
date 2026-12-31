@@ -41,6 +41,7 @@ These play the game in a headless browser. They serve the repo themselves.
 | `map.js`, `aids.js` | The fog map; the signs, notebook and shortcuts, on three screen sizes |
 | `arrive.js`, `spots.js` | Jack arrives in the open, in the right place; everything in a room can be reached |
 | `fights.js`, `controls.js` | Pictures of the health meters and the controls panel in each action scene |
+| `pieces.js` | Every way to hand over the three pieces ends Act Two |
 | `punch.js` | Each punch, the bars and the number shown agree |
 | `cover.js` | Draws the channel cover |
 
