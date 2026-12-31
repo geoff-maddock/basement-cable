@@ -6,7 +6,8 @@ const ROOMS=['hall','temple','freezer','street','diner','store'];
 const EXTRA=[]; // loose things that later acts bring with them
 const G={world:null};
 let S=null; // the saved game
-const SET=Object.assign({music:true,sfx:true,easy:false,faces:'pixel'},(()=>{try{return JSON.parse(localStorage.getItem('lodgewar.set'))||{}}catch(e){return{}}})());
+const SET=Object.assign({mvol:70,svol:70,easy:false,faces:'pixel',text:''},(()=>{try{const o=JSON.parse(localStorage.getItem('lodgewar.set'))||{};if(o.music===false&&o.mvol==null)o.mvol=0;if(o.sfx===false&&o.svol==null)o.svol=0;delete o.music;delete o.sfx;return o}catch(e){return{}}})());
+const setText=k=>{SET.text=k;k?document.documentElement.dataset.text=k:delete document.documentElement.dataset.text;for(const b of document.querySelectorAll('#m-text button'))b.setAttribute('aria-pressed',b.dataset.k===k)};
 /* two sets of portraits, pixel art and 3D: same names, same four pictures in a row */
 const faceUrl=k=>`url(assets/${SET.faces==='3d'?'faces':'pixfaces'}/${k}.png)`;
 const setFaces=k=>{SET.faces=k;document.body.classList.toggle('pix',k!=='3d');for(const e of document.querySelectorAll('#face,#chat i,#seating i')){const b=e.style.backgroundImage,m=b.match(/faces\/(\w+)\.png/);if(m)e.style.backgroundImage=faceUrl(m[1])}for(const b of document.querySelectorAll('#m-faces button'))b.setAttribute('aria-pressed',b.dataset.k===k)};

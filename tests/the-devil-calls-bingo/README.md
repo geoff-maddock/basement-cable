@@ -13,7 +13,7 @@ The game is in `games/the-devil-calls-bingo/`. It is plain scripts on Phaser 4 (
 | `js/talk.js`, `js/wear.js`, `js/move.js` | Ways of talking, clothes, running and jumping |
 | `js/look.js` | Close-up pictures of items and papers |
 | `js/engine.js`, `js/ui.js`, `js/acts.js` | Rooms and walking; dialogue and the bag; what every act shares |
-| `js/sound.js` | Music and sounds, made as they play |
+| `js/sound.js`, `js/fxmap.js` | Plays the 32 tunes, backgrounds and effects in `assets/music/` (credits in its LICENSE.txt), with a simple synth as the fallback |
 | `js/main.js` | Loading, title, keys, menu |
 | `assets/pixfaces/`, `assets/faces/` | Pixel art and 3D portraits (Menu, Portraits) |
 
@@ -33,6 +33,8 @@ These play the game in a headless browser. They serve the repo themselves.
 | `fuzz.js` | Clicks at random and reports errors and hangs |
 | `look.js`, `look2.js` | Every close-up picture, and every way to open one |
 | `faces.js` | The portrait setting |
+| `sound.js` | Every tune, background and effect loads and can be measured; volume and picking up where a tune left off |
+| `text.js` | The text sizes on three screens |
 | `cover.js` | Draws the channel cover |
 
 Set `CHROME` to use a browser that is already installed. Pictures go in `out/`.

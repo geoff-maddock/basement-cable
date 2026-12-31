@@ -49,14 +49,16 @@
 </section>
 <div id="menu" hidden role="dialog" aria-label="Menu"><div>
   <h2>Pulled over</h2>
-  <label><input type="checkbox" id="m-music"> Music</label><label><input type="checkbox" id="m-sfx"> Sounds</label><label><input type="checkbox" id="m-easy"> Story mode: gentler fights</label>
+  <label class="vol"><span>Music</span><input type="range" id="m-music" min="0" max="100" step="5"><output></output></label><label class="vol"><span>Sounds</span><input type="range" id="m-sfx" min="0" max="100" step="5"><output></output></label>
+  <div id="m-text" role="group" aria-label="Text size"><span>Text size</span><button data-k="">Normal</button><button data-k="large">Large</button><button data-k="larger">Larger</button></div>
+  <label><input type="checkbox" id="m-easy"> Story mode: gentler fights</label>
   <div id="m-faces" role="group" aria-label="Portraits"><span>Portraits</span><button data-k="pixel"><i style="background-image:url(assets/pixfaces/dale.png)"></i>Pixel art</button><button data-k="3d"><i style="background-image:url(assets/faces/dale.png)"></i>3D</button></div>
   <ul><li>Click: walk, talk, use. Double-click: run there</li><li>WASD or arrows: walk. Hold Shift: run</li><li>Space: jump, over anything about table height</li><li>Right-click: look. Works on things you carry, too</li><li>E: use whatever is nearest</li><li>H: show everything you can click</li><li>L: ask Lou, who will remember it</li><li>Driving: mouse or arrow keys to steer, click for the horn</li><li>In a fight: click to punch, hold for a haymaker, Space to jump, click in the air to kick, right-click or E to roll</li></ul>
   <button id="m-resume" class="big">Back to it</button><button id="m-quit">Save and quit to title</button>
 </div></div>
 <section id="end" hidden><div></div></section>
 <script src="js/phaser.min.js"></script>
-<script src="js/ui.js"></script><script src="js/sound.js"></script><script src="js/engine.js"></script><script src="js/modes.js"></script><script src="js/drive.js"></script><script src="js/move.js"></script><script src="js/wear.js"></script><script src="js/talk.js"></script><script src="js/story.js"></script><script src="js/acts.js"></script><script src="js/act2.js"></script><script src="js/modes2.js"></script>
+<script src="js/ui.js"></script><script src="js/fxmap.js"></script><script src="js/sound.js"></script><script src="js/engine.js"></script><script src="js/modes.js"></script><script src="js/drive.js"></script><script src="js/move.js"></script><script src="js/wear.js"></script><script src="js/talk.js"></script><script src="js/story.js"></script><script src="js/acts.js"></script><script src="js/act2.js"></script><script src="js/modes2.js"></script>
 <script src="js/act3.js"></script>
 <script src="js/modes3.js"></script>
 <script src="js/act4.js"></script><script src="js/modes4.js"></script>

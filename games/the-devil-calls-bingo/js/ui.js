@@ -60,7 +60,7 @@ const UI={
     $('#hud').hidden=!S.room||S.fight
   },
   hold(k){this.held=k;this.inv();const h=$('#held');h.hidden=!k;if(k)h.textContent=ITEMS[k]?`Using: ${ITEMS[k].name}. ${ITEMS[k].hint||'Click a person or thing.'}`:`Big Talk ready. Say it to a witness, under a lodge roof.`;if(k&&ITEMS[k])$('#alone').hidden=!ITEMS[k].self,$('#alone').textContent=k==='fez'&&S.wear==='fez'?'Take it off':ITEMS[k].self||'';else $('#alone').hidden=true},
-  async menu(){if(this.open)return;this.open=1;G.world&&G.world.tip(null);if(this.paused())G.world.tweens.pauseAll();SND.tick();$('#menu').hidden=false;$('#m-music').checked=SET.music;$('#m-sfx').checked=SET.sfx;$('#m-easy').checked=SET.easy;setFaces(SET.faces);$('#m-resume').focus()},
+  async menu(){if(this.open)return;this.open=1;G.world&&G.world.tip(null);if(this.paused())G.world.tweens.pauseAll();SND.tick();$('#menu').hidden=false;$('#m-music').sync();$('#m-sfx').sync();$('#m-easy').checked=SET.easy;setFaces(SET.faces);$('#m-resume').focus({preventScroll:true});$('#menu').scrollTop=0},
   close(){if(this.paused())G.world.tweens.resumeAll();this.open=0;$('#menu').hidden=true}
 };
 /* Little pictures for the things you carry, drawn as pixels */
