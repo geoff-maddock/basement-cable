@@ -124,7 +124,7 @@ const channelGroups = [
         kind: 'World Series thriller',
         blurb:
           'A threat goes off at the last out of Game Seven. Follow the clues, question suspects, and go undercover as a player to stop it. Needs a keyboard and mouse.',
-        href: 'games/full-count/index.html',
+        href: 'https://geoff-maddock.github.io/full-count/',
         cover: 'covers/full-count.jpg',
         coverAlt:
           'Full Count: an undercover agent in a cap talks into a radio at home plate of a night ballpark, with the Pittsburgh skyline and a yellow bridge behind the outfield',
